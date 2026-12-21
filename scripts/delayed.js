@@ -1,30 +1,21 @@
 // add delayed functionality here
 import { getMetadata, loadScript } from './aem.js';
 
-// Adobe Target - start
-
-window.targetGlobalSettings = {
-  bodyHidingEnabled: false,
-};
-
-function loadAT() {
-  loadScript(`${window.hlx.codeBasePath}/scripts/at-lsig.js`);
-}
-// Adobe Target - end
+// Adobe Target is not loaded site-wide: scripts/at-lsig.js is the RefDemo account
+// (clientCode adobedemoapac73), not WKND Fly's (D8, D35). The promotion block still
+// loads it itself on pages that use that block.
 
 /**
- * Finds and embeds custom JS and css
+ * Finds and embeds custom JS listed in the "js-files" page metadata (comma separated)
  */
 function embedCustomLibraries() {
-  const externalLibs = getMetadata('js-files');
-  const libsArray = externalLibs?.split(',').map((url) => url.trim());
-
-  libsArray.forEach((url) => {
-    loadScript(`${url}`);
-  });
+  getMetadata('js-files')
+    .split(',')
+    .map((url) => url.trim())
+    .filter(Boolean)
+    .forEach((url) => loadScript(url));
 }
 
 if (!window.location.hostname.includes('localhost')) {
-  loadAT();
   embedCustomLibraries();
 }

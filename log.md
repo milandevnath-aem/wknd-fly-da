@@ -44,6 +44,43 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-21 — Task 8 (QA, performance, a11y, handover)
+
+### Checks run
+- Lighthouse (Chrome DevTools, mobile) on live home / France / WKND Club, before fixes: Accessibility 98 / 100 / 98, Best Practices 96 / 96 / 96, SEO 61 / 69 / 69. PageSpeed Insights API was over its daily keyless quota, so the local Lighthouse was used; it has no performance score.
+  - SEO: `x-robots-tag: noindex` on every `*.aem.live` / `*.aem.page` host (Edge Delivery default for non-production hosts); goes away on the production domain. "Read more" link text is source content.
+  - A11y: heading order h1 → h4 (home cards, WKND Club icon cards).
+  - Best practices: console errors `/config/placeholders.json` 404 and an unhandled `Event` rejection.
+- Performance trace (mobile, Slow 4G, CPU ×4) on live home: LCP 3.46 s, CLS 0. The hero image (LCP) was lazy, low priority and only requested at 2.8 s, because the hero is the 2nd section and the 1st (flight search) waited for `airports.json`.
+- Overflow sweep, all 31 pages at 375 and 768 px: no horizontal scroll.
+- Visual parity at 375 (home, source vs ours): same order and look; difference accepted below.
+- Keyboard: focus order header → flight search → content → footer; collapsed mobile menu links are not tabbable.
+
+### Fixes
+- `scripts/delayed.js`: `js-files` metadata missing gave `loadScript('')`, which loaded the page itself as a script (the `Event` error). Empty entries are skipped now. Adobe Target (`at-lsig.js`, RefDemo client `adobedemoapac73`) is no longer loaded site-wide (D35).
+- `/config/placeholders` sheet (DA, previewed + published): one row `theme` = empty. The inherited JSON-theme loader reads it on every page; the 404 is gone (live returns the sheet).
+- `scripts/scripts.js` `loadEager`: the page's first image is set `loading=eager`, `fetchpriority=high` before section 1 loads (D36).
+- `blocks/flight-search`: the form renders at once; airport options are filled when `airports.json` arrives, so later sections (the hero) no longer wait for it. URL `?from=&to=` still preselects (checked WAW/CDG).
+- Theme: `body` scrolls as a normal page again (the base made it a 100vh scroll box for the parallax the theme had turned off); header still sticky (top 0 after scrolling 1500 px).
+- Theme: keyboard focus ring `2px solid` accent (white on navy band / footer) for links, buttons and form fields; the base sets `outline: none` everywhere.
+- Importer: heading levels normalised (no skipped levels; siblings keep one level). Re-imported and previewed `/index`, `/en/special-offers`, `/en/wknd-club`, `/en/checkout` after checking DA still held the importer's version (no author edits lost). Card titles keep their size (`cards.css` sets 20 px for any level).
+
+### Decisions
+- **D35** Adobe Target not loaded site-wide: the shipped `at-lsig.js` is the RefDemo account, so WKND visitors' data went to a foreign Target client. Add WKND's own Target/Launch later (D8). The `promotion` block (unused) still loads it when placed.
+- **D36** Early fetch of the first image in `loadEager` instead of reordering content: the source puts the flight search above the hero.
+- **D37** Accepted differences: at 375 px the home offer row stacks its two images full width (source: two narrow images beside the text); home section intro "Looking for inspiration?" is an h2 now (was h4), slightly larger.
+
+### Not verified yet
+- These fixes are local until pushed; live Lighthouse/trace numbers after the push are still to be taken. The 4 re-imported pages are on preview, not yet republished to live.
+- DA org security (plan step 6, D12) not done: needs the owner's decision on who gets access.
+
+## Handover
+
+- **Live:** https://main--wknd-fly-da--milandevnath-aem.aem.live/ (pages under `/en/...`; search `/en/search`; sitemap `/sitemap.xml`; index `/query-index.json`). **Preview:** same on `aem.page`. **Edit:** https://da.live/#/milandevnath-aem/wknd-fly-da
+- **Authoring:** blocks and variants are in the DA Library (Panels → Blocks); theme is the page metadata `theme | wknd-fly-theme`. Flights and promotions are structured content under `/data/` (D3); airports in `/data/airports` sheet.
+- **Re-import / rebuild:** `python tools/importer/pages-to-da.py [page …]` (source pages → DA, preview; `--dry-run --out DIR`), `python tools/importer/library-to-da.py` (library), `node tools/importer/cf-to-da.mjs` (data). They overwrite DA docs: check for author edits first.
+- **Open items:** form submit and prefill blocked by CORS on AEM Publish (Task 5); confirmation page not wired to checkout (D30); Harshal's forms need publishing to live; images still sideloaded from the source host (D22, D29); `npm run lint:css` fails on inherited RefDemo CSS; DA org not secured (D12); production domain + noindex.
+
 ## 2026-12-21 — Task 7 pushed, pages published, index live
 
 - `main` at `e1fdb3c`, then `866ba8c`: the `site` index include `/index` did not match the home page's web path, so `'/'` was added.

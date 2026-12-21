@@ -255,6 +255,20 @@ def convert_section(sec, page, warn):
     return out, styles
 
 
+def fix_heading_order(sections):
+    """No skipped levels (a11y): each heading is at most one level below the one before.
+    The source jumps h1 -> h4 (home cards, WKND Club icons)."""
+    stack = []  # (source level, new level) of the open headings; siblings keep one level
+    for sec in sections:
+        for h in sec.iter('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            n = int(h.tag[1])
+            while stack and stack[-1][0] >= n:
+                stack.pop()
+            level = stack[-1][1] + 1 if stack else min(n, 2)
+            stack.append((n, level))
+            h.tag = f'h{level}'
+
+
 def head_meta(page):
     url = f'{SRC}/' if page == 'index' else f'{SRC}/{page}'
     doc = html.fromstring(fetch(url))
@@ -284,6 +298,7 @@ def convert(page):
         if styles:
             d.append(block('section-metadata', [['style', ', '.join(dict.fromkeys(styles))]]))
         sections.append(d)
+    fix_heading_order(sections)
     meta = head_meta(page)
     sections[-1].append(block('metadata', [[k, v] for k, v in meta.items()]))
     body = ''.join(html.tostring(s, encoding='unicode') for s in sections)

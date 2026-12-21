@@ -10,14 +10,10 @@ function field(name, text, control) {
   return div({ class: `flight-search-field flight-search-${name}` }, label({ for: control.id }, text), control);
 }
 
-function airportSelect(airports, placeholder, selected) {
-  const el = select(
-    { required: '' },
-    option({ value: '' }, placeholder),
-    ...airports.map((x) => option({ value: x.code }, `${x.city} (${x.code})`)),
-  );
+/** Adds the airport options to a select and picks `selected` once they are there. */
+function fillAirports(el, airports, selected) {
+  el.append(...airports.map((x) => option({ value: x.code }, `${x.city} (${x.code})`)));
   el.value = selected || '';
-  return el;
 }
 
 function checkbox(name, text) {
@@ -30,18 +26,27 @@ function checkbox(name, text) {
  * flights block reads as ?from=&to=. Optional author row: `results | /path`.
  * @param {Element} block
  */
-export default async function decorate(block) {
+export default function decorate(block) {
   const config = readBlockConfig(block);
   const params = new URLSearchParams(window.location.search);
-  const airports = (await fetchAirports()).toSorted((x, y) => x.city.localeCompare(y.city));
   const results = config.results || '/en/flights';
+  const from = select({ required: '' }, option({ value: '' }, 'From'));
+  const to = select({ required: '' }, option({ value: '' }, 'To'));
+
+  // Not awaited: the form shows at once and the page's next sections (often the LCP
+  // hero) don't wait for airports.json; the options arrive a moment later.
+  fetchAirports().then((list) => {
+    const airports = list.toSorted((x, y) => x.city.localeCompare(y.city));
+    fillAirports(from, airports, params.get('from'));
+    fillAirports(to, airports, params.get('to'));
+  });
 
   block.replaceChildren(form(
     { action: results, method: 'get' },
     div(
       { class: 'flight-search-fields' },
-      field('from', 'From', airportSelect(airports, 'From', params.get('from'))),
-      field('to', 'To', airportSelect(airports, 'To', params.get('to'))),
+      field('from', 'From', from),
+      field('to', 'To', to),
       field('date', 'Date', input({ type: 'date', value: params.get('date') || '' })),
       button({ type: 'submit', class: 'button primary' }, 'Search'),
     ),

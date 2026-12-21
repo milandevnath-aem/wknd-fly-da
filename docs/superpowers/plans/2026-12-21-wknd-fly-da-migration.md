@@ -178,10 +178,10 @@ Use skill `aem-edge-delivery-services:page-import` per page, output DA HTML via 
 
 ### Task 8: QA, performance, handover
 
-- [ ] **Step 1:** Visual parity per template at 375/768/1440 (screenshots side by side source vs `.aem.page`); log differences accepted.
-- [ ] **Step 2:** PageSpeed Insights on home, a destination page, wknd-club: target 100 mobile; fix LCP (hero image eager, fonts swap).
-- [ ] **Step 3:** a11y: heading order, alt text, form labels, focus states.
-- [ ] **Step 4:** Feature branch → PR to `main` with preview link `https://<branch>--wknd-fly-da--milandevnath-aem.aem.page/`; `gh pr checks` green.
+- [x] **Step 1:** Visual parity per template at 375/768/1440 (screenshots side by side source vs `.aem.page`); log differences accepted.
+- [x] **Step 2:** PageSpeed Insights on home, a destination page, wknd-club: target 100 mobile; fix LCP (hero image eager, fonts swap).
+- [x] **Step 3:** a11y: heading order, alt text, form labels, focus states.
+- [x] **Step 4 (replaced):** work was merged straight to `main` at each "push and merge" (user's call), so no PR. Feature branch → PR to `main` with preview link `https://<branch>--wknd-fly-da--milandevnath-aem.aem.page/`; `gh pr checks` green.
 - [ ] **Step 5:** Publish all pages to live; final `log.md` entry with live URLs.
 - [ ] **Step 6:** Secure the DA org (D12): permissions rows CONFIG write and `/ + **` write for the owner and all teammates; verify each can open da.live.
 

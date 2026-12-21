@@ -85,6 +85,16 @@ body.wknd-fly-theme a.button.secondary::after {
   content: none;
 }
 
+/* keyboard focus ring (a11y): the base removes outlines from every link and button */
+body.wknd-fly-theme :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--main-accent-color);
+  outline-offset: 2px;
+}
+
+body.wknd-fly-theme :is(.section.dark, footer) :is(a, button, input, select):focus-visible {
+  outline-color: #fff;
+}
+
 /* ---- 3. sections ---- */
 
 /* Section Metadata "style | dark": white text on the WKND navy band */
@@ -244,6 +254,15 @@ body.wknd-fly-theme header nav .nav-hamburger button {
 /* hero: no parallax (the base scales .hero-wrapper; the source site has a static hero) */
 body.wknd-fly-theme main .hero-container > .hero-wrapper {
   transform: none;
+}
+
+/* ...and without parallax the page scrolls normally again: the base makes <body> a 100vh
+   scroll box with perspective, which breaks window scrolling, scroll restoration and the
+   mobile address bar collapsing. */
+html body.wknd-fly-theme {
+  height: auto;
+  overflow: visible; /* html keeps overflow-x: hidden */
+  perspective: none;
 }
 
 /* hero: "Hero (left)" boxed text, "Hero (right)" plain text; "short" = 500px (home) */

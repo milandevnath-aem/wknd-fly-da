@@ -348,6 +348,13 @@ async function loadEager(doc) {
   if (main) {
     decorateMain(main);
     document.body.classList.add('appear');
+    // The LCP image is often in the 2nd section (home: flight search band, then the hero),
+    // which waitForFirstImage does not reach: fetch the page's first image right away.
+    const lcpImage = main.querySelector('img');
+    if (lcpImage) {
+      lcpImage.loading = 'eager';
+      lcpImage.fetchPriority = 'high';
+    }
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
 
