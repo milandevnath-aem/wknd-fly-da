@@ -44,6 +44,10 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-21 — Task 5 pushed and merged to main
+
+- `main` fast-forwarded to `879657d` and pushed over HTTPS (D23). Code Sync serves `blocks/form/form.js`, `functions.js`, `blocks/trip-summary/*`, `scripts/form-data-layer.js` and theme section 7 on aem.page; old `blocks/form/form-fields.js` now 404.
+
 ## 2026-12-21 — Task 4 pushed and merged to main
 
 - `main` fast-forwarded to the Task 4 commits and pushed over HTTPS (D23). Code Sync served `blocks/flights`, `blocks/flight-search` and theme section 6 on aem.page.
