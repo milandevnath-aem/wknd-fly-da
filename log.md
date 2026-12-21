@@ -44,6 +44,10 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-21 — Task 6 pushed and merged to main
+
+- `main` fast-forwarded to `dc95360` and pushed over HTTPS (D23). aem.page serves the theme with the split/center section styles; `/en/sign-in` shows image x0 w560 + form w840 at 1440. `tools/importer/` not served (404).
+
 ## 2026-12-21 — Task 6 (content migration)
 
 ### Changes
