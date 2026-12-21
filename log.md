@@ -9,6 +9,16 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
 
+## 2026-12-21 — Pushed and merged to main
+
+- `main` fast-forwarded to `da14de0` (5 commits from `wknd-fly-migration`), both pushed to GitHub. Code Sync served the new code on aem.page within ~40s.
+- **D23** The SSH key on this machine belongs to GitHub account `MilanTeknopoint`, which cannot write to `milandevnath-aem/wknd-fly-da`. Pushed over HTTPS (`https://github.com/milandevnath-aem/wknd-fly-da.git`, Git Credential Manager). The `origin` remote is still SSH; pushing via `origin` fails until the remote or the SSH key changes.
+- Test page in DA `/drafts/task3-test` (noindex), previewed: https://main--wknd-fly-da--milandevnath-aem.aem.page/drafts/task3-test
+  - body has `wknd-fly-theme`; header and footer load from DA `/nav`, `/footer`; footer navy.
+  - `structured-teaser` renders `/data/promotions/fragment-one`: title, image from `/data/promotions/media_1c7d….jpg` (loaded), CTA `/en/wknd-club`. Teaser change verified.
+- Flights index: the admin index API recognises index `flights` but reports "requested path returned a 301 or 404" for the docs: the indexer reads the **published** page. `/data/flights/query-index.json` stays 404 until `/data/flights/*` is published to live.
+- Known: `/config/placeholders.json` 404 on every page (inherited RefDemo `scripts/placeholders.js`, no placeholders sheet yet).
+
 ## 2026-12-21 — Task 3 (structured data): content in DA, index waits for main
 
 ### Changes
