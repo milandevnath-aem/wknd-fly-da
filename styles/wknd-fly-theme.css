@@ -12,6 +12,7 @@
  *   4. footer: navy, logo and links on one row, copyright below
  *   5. header: white bar, black links, outlined "Sign in" (the sign-in link in the nav tools)
  *   6. blocks: hero (left, right, short), structured teaser, cards (default, icons), columns (offer, image rows)
+ *   7. forms: AEM Forms block; "Form (join-us)", "(sign-in)", "(registration)", "(checkout)"
  *
  * Block looks are added by the tasks that build them (plan Tasks 4, 5).
  */
@@ -396,3 +397,214 @@ body.wknd-fly-theme main .cards.icons > ul > li img {
   height: 120px;
   object-fit: contain;
 }
+
+/* ---- 7. forms ---- */
+
+/* base: the block's own variables, then the few rules it has no variable for */
+body.wknd-fly-theme main .form {
+  --form-columns: 12;
+  --form-field-horz-gap: 16px;
+  --form-field-vert-gap: 16px;
+  --form-input-padding: 12px 16px;
+  --form-input-font-size: 16px;
+  --form-input-border-color: #cbd5e1;
+  --form-label-color: #334155;
+  --form-label-font-size: 15px;
+  --form-label-font-weight: 500;
+  --form-fieldset-legend-font-size: 20px;
+  --form-button-font-size: 15px;
+  --form-button-padding: 16px 32px;
+  --form-button-background-color: #2874f0;
+  --form-button-background-hover-color: #1d5fcc;
+
+  font-family: 'Adobe Clean', sans-serif;
+}
+
+/* the block CSS puts a white card around every form; WKND variants set their own */
+body.wknd-fly-theme main div.form-wrapper {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+body.wknd-fly-theme main .form input:not([type='checkbox'], [type='radio']),
+body.wknd-fly-theme main .form select {
+  height: auto;
+  border-radius: 6px;
+}
+
+body.wknd-fly-theme main .form .plain-text-wrapper[class*='field-heading-'] :is(p, h2) {
+  margin: 0;
+  color: #1e293b;
+}
+
+/* phones: one field per row, whatever Column Span the form gives a field */
+@media (width < 600px) {
+  body.wknd-fly-theme main .form form .field-wrapper {
+    grid-column: 1 / -1;
+  }
+}
+
+/* the block CSS colours the submit button with --main-accent-color !important */
+body.wknd-fly-theme main .form button[type='submit'] {
+  --main-accent-color: var(--form-button-background-color);
+  --main-accent-hover: var(--form-button-background-hover-color);
+
+  border-radius: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* "Form (join-us)": grey panel, small uppercase title, toggle consent, pill button */
+body.wknd-fly-theme main .form.join-us {
+  --form-input-padding: 5px 14px;
+  --form-input-border-color: #ccc;
+  --form-label-color: #333;
+  --form-label-font-size: 14px;
+  --form-field-vert-gap: 8px;
+  --form-button-background-color: var(--main-accent-color);
+  --form-button-background-hover-color: var(--main-accent-color);
+  --form-button-padding: 10px 24px;
+
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  border-radius: 12px;
+  background: #f5f5f5;
+}
+
+body.wknd-fly-theme main .form.join-us .plain-text-wrapper[class*='field-heading-'] :is(p, h2) {
+  color: #1a1a1a;
+  font-family: 'Adobe Clean Bold', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body.wknd-fly-theme main .form.join-us .checkbox-wrapper {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+body.wknd-fly-theme main .form.join-us .checkbox-wrapper input {
+  position: relative;
+  flex: 0 0 44px;
+  height: 24px;
+  margin: 2px 0 0;
+  border-radius: 12px;
+  background: #ccc;
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+body.wknd-fly-theme main .form.join-us .checkbox-wrapper input::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  transition: transform 0.2s;
+}
+
+body.wknd-fly-theme main .form.join-us .checkbox-wrapper input:checked {
+  background: var(--main-accent-color);
+}
+
+body.wknd-fly-theme main .form.join-us .checkbox-wrapper input:checked::before {
+  transform: translateX(20px);
+}
+
+body.wknd-fly-theme main .form.join-us .checkbox-wrapper label {
+  flex: 1;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body.wknd-fly-theme main .form.join-us .button-wrapper {
+  text-align: center;
+}
+
+body.wknd-fly-theme main .form.join-us button[type='submit'] {
+  border-radius: 20px;
+}
+
+/* "Form (sign-in)": centred card, large light title, full-width button */
+body.wknd-fly-theme main .form.sign-in {
+  --form-input-padding: 14px 16px;
+
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  border-radius: 12px;
+}
+
+body.wknd-fly-theme main .form.sign-in .plain-text-wrapper[class*='field-heading-'] :is(p, h2) {
+  font-family: 'Adobe Clean', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+}
+
+body.wknd-fly-theme main .form.sign-in button[type='submit'] {
+  width: 100%;
+}
+
+/* "Form (registration)": wide form, bold left title, two columns from the form's own col-6 */
+body.wknd-fly-theme main .form.registration {
+  --form-button-padding: 16px 60px;
+
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+body.wknd-fly-theme main .form.registration .plain-text-wrapper[class*='field-heading-'] :is(p, h2) {
+  font-family: 'Adobe Clean Bold', sans-serif;
+  font-size: 36px;
+}
+
+body.wknd-fly-theme main .form.registration button[type='submit'] {
+  border-radius: 4px;
+}
+
+/* "Form (checkout)": each panel is a white card */
+body.wknd-fly-theme main .form.checkout {
+  --form-input-padding: 8px 12px;
+  --form-input-border-color: #ccc;
+  --form-label-font-size: 14px;
+  --form-button-background-color: #131313;
+  --form-button-background-hover-color: #333;
+}
+
+body.wknd-fly-theme main .form.checkout fieldset {
+  padding: 24px 32px;
+  border: 0.8px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+body.wknd-fly-theme main .form.checkout legend {
+  color: #131313;
+  font-family: 'Adobe Clean Bold', sans-serif;
+}
+
+body.wknd-fly-theme main .form.checkout .plain-text-wrapper[class*='field-heading-'] {
+  padding: 16px 32px;
+  background: #131313;
+}
+
+body.wknd-fly-theme main .form.checkout .plain-text-wrapper[class*='field-heading-'] :is(p, h2) {
+  color: #fff;
+  font-family: 'Adobe Clean Bold', sans-serif;
+  font-size: 28px;
+}
+

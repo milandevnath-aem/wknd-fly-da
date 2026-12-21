@@ -9,6 +9,41 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | — | none open | | |
 
+## 2026-12-21 — Task 5 (AEM Forms)
+
+### Changes
+- `blocks/form/*` replaced by the AEM Forms (Adaptive Forms) block from `harshal759/luma-site-da` branch `aem-forms`: the POC block plus the change that reads the form URL from the link `title`. `form.css` is the clean POC file (the Luma branch adds Luma-only sections; the source WKND site uses the same POC file unchanged).
+- `blocks/form/functions.js`: the Luma custom functions (all five WKND forms call `trackSubmit(event, email)` on Submit). WKND has no Launch yet, so `fireLaunchEvent` sends a DOM `CustomEvent` on `document` instead of importing Luma's `custom-events.js` (Luma-specific; it calls an undefined product helper). `scripts/form-data-layer.js` copied as is (generic; keeps password/card fields out of the data layer; only used when `window.updateDataLayer` exists).
+- Vendored code excluded from lint: `blocks/form/rules/` in `.eslintignore`, `blocks/form/form.css` and `blocks/form/components/**/*.css` in `.stylelintignore`.
+- Theme section 7 "forms": WKND look via the block's own `--form-*` variables, plus block variants matching the source pages:
+  - `Form (join-us)`: grey 480px panel, 20px uppercase title, 37px fields, consent as a toggle, pill button.
+  - `Form (sign-in)`: 480px card, 32/400 centred title, 55px fields, full-width `#2874f0` button.
+  - `Form (registration)`: 900px, 36/600 title, the form's own 6+6 name columns.
+  - `Form (checkout)`: each panel a white bordered card, black title band, black button.
+  - Phones (<600px): one field per row whatever the field's Column Span.
+- New block `trip-summary` (checkout sidebar): reads the trip the flights block saved (`project_selected_flights`) plus `?flight=<id>`, lists flights and the total. In the same section as `Form (checkout)` it becomes a sticky 344px right column at ≥900px.
+- Drafts: `drafts/en/wknd-club`, `sign-in`, `registration`, `checkout` (form links to `https://main--luma-site--harshal759.aem.page/forms/wknd-fly-forms/<name>`).
+
+### Forms (fields as published, all submit via REST endpoint + `trackSubmit`)
+| Form | Fields |
+|---|---|
+| join-us | first/last name, email, phone, loyaltyConsent, submit |
+| sign-in | email, password, alt link "Create an account" → `/en/registration` |
+| create-account | first/last (6+6), email, phone, member (select), birth date, 4 consent checkboxes |
+| checkout | panels upgrade / preferences (3 selects) / passenger (8 fields) / payment (4 fields) |
+| flight-search | not used (D5: `flight-search` block) |
+
+### Decisions
+- **D26** Per-page form looks are block variants (`Form (join-us)` etc.), as the source uses one block per form. One shared base in the theme.
+- **D27** The POC CSS colours submit buttons with `--main-accent-color !important`; the theme sets that variable on the button itself instead of fighting `!important`.
+
+### Checks
+- 1440: join-us block 480 wide, fields 37px, toggle 44×24, button 101×43 (source 104×41); sign-in fields 55 (source 54), button `#2874f0`; registration block x=262 w=900, names 402+402 at x=302/720 (source identical); checkout panels as cards, summary shows WAW→AMS $550.00 from `?flight=WAW-AMS-1`.
+- 375/768: no horizontal scroll; phone = one field per row.
+- Fallback (Review Focus 3): a dead or unreachable form URL leaves the author's link in the block, no form, one error from the block loader.
+- Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
+- Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
+
 ## 2026-12-21 — Task 4 pushed and merged to main
 
 - `main` fast-forwarded to the Task 4 commits and pushed over HTTPS (D23). Code Sync served `blocks/flights`, `blocks/flight-search` and theme section 6 on aem.page.

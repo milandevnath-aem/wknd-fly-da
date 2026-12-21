@@ -1,2 +1,4 @@
 helix-importer-ui
 *.min.js
+# vendored AEM Forms rule engine
+blocks/form/rules/

@@ -141,13 +141,13 @@ Port from `harshal759/wknd-fly`, replacing GraphQL/I/O Runtime calls with `scrip
 | `checkout` | `/en/checkout` | `Form` | per AEM form; reads `?id=` flight via `fetchFlights` for the summary |
 | `flight-search` | `/` (home), `/en/my-trips` | `Flight Search` (D5) | From, To, Date, 3 checkboxes, Search |
 
-- [ ] **Step 1:** Open each form in UE; check field names, submit action, custom functions path. Record in log.
+- [x] **Step 1:** Open each form in UE; check field names, submit action, custom functions path. Record in log.
 - [x] **Step 2:** Forms already on preview via `harshal759/luma-site` (D2). Remaining: publish to live before go-live; `curl <live form url>` → 200.
-- [ ] **Step 3:** Port form block; draft `drafts/en/wknd-club.plain.html` with form link; form renders locally (CORS header must allow `localhost:3000` and `*.aem.page`).
-- [ ] **Step 4:** Fallback when fetch fails: block keeps an `<a>` to the form URL and logs once (Review Focus 3).
-- [ ] **Step 5:** Style to match source (heading, 2-column name row via `colspan`, 25px radius button). Measure computed sizes vs source; differences ≤ 1px.
-- [ ] **Step 6:** Submit action: keep the forms' existing submit (do not submit real data during tests); success → `/en/confirmation`.
-- [ ] **Step 7:** Commit `feat(form): aem forms block with wknd styling`.
+- [x] **Step 3:** Port form block; draft `drafts/en/wknd-club.plain.html` with form link; form renders locally (CORS header must allow `localhost:3000` and `*.aem.page`).
+- [x] **Step 4:** Fallback when fetch fails: block keeps an `<a>` to the form URL and logs once (Review Focus 3).
+- [x] **Step 5:** Style to match source (heading, 2-column name row via `colspan`, 25px radius button). Measure computed sizes vs source; differences ≤ 1px.
+- [ ] **Step 6 (open: submit to Publish untested, CORS; confirmation page not wired):** Submit action: keep the forms' existing submit (do not submit real data during tests); success → `/en/confirmation`.
+- [x] **Step 7:** Commit `feat(form): aem forms block with wknd styling`.
 
 ### Task 6: Content migration (pages)
 

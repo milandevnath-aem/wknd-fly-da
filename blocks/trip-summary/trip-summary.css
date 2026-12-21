@@ -1,0 +1,84 @@
+main .trip-summary {
+  display: grid;
+  gap: 24px;
+}
+
+main .trip-summary > div {
+  padding: 24px 32px;
+  border: 0.8px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+main .trip-summary h3 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+main .trip-summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .trip-summary li + li {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 0.8px solid #e0e0e0;
+}
+
+main .trip-summary p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+main .trip-summary .trip-summary-route {
+  font-weight: 600;
+}
+
+main .trip-summary .trip-summary-total {
+  background: #f8f9fa;
+}
+
+main .trip-summary .trip-summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 15px;
+}
+
+main .trip-summary .trip-summary-grand {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 0.8px solid #e0e0e0;
+  font-weight: 600;
+}
+
+/* checkout layout: the form, with the summary as a sticky column on the right */
+@media (width >= 900px) {
+  main .section.trip-summary-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 344px;
+    gap: 40px;
+    align-items: start;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  main .section.trip-summary-container > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main .section.trip-summary-container > .trip-summary-wrapper {
+    position: sticky;
+    top: 100px;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  main .section.trip-summary-container > :not(.trip-summary-wrapper) {
+    grid-column: 1;
+  }
+}

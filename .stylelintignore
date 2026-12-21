@@ -1,0 +1,3 @@
+# vendored AEM Forms block CSS (WKND look lives in styles/wknd-fly-theme.css)
+blocks/form/form.css
+blocks/form/components/**/*.css
