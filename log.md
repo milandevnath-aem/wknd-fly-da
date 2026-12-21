@@ -7,7 +7,29 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 
 | ID | Question | Recommendation | Status |
 |---|---|---|---|
-| D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
+| — | none open | | |
+
+## 2026-12-21 — Task 4 (site blocks and variants)
+
+### Changes
+- New block `flights` (`blocks/flights/*`): flight cards from `/data/flights/query-index.json`. Contract: `Flights` with optional row `destination | <country, city or airport codes>`; without it, a page under `/destinations/<x>` uses the slug; otherwise `?from=&to=` (search results). Empty states: "No flights … right now." / "Choose where you fly from and to." + "Back to search". **Select** stores the flight in localStorage `project_selected_flights` and goes to `/en/checkout?flight=<id>`.
+- `scripts/flights.js`: `destinationCodes(airports, destination)` (slug match on country/city, or a comma list of codes). 3 new tests (7 total, pass).
+- New block `flight-search` (`blocks/flight-search/*`): From/To selects from `/data/airports.json`, date, 3 checkboxes, **Search** = native GET form to `/en/flights` (optional row `results | /path`). Put it in a section with `style | dark` for the navy band.
+- `hero.js`: DA variants `Hero (left)` / `Hero (right)` map to the inherited `image-background-text-left/right` classes. `Hero (left, short)` = 500px home hero.
+- `structured-teaser.js`: renders `subtitle` as its own line when the doc has a `description` too.
+- `wknd-fly-theme.css` section 6 "blocks": hero (box inset `max(40px, (100% - 940px)/2)`, 600px box, h1 32px → 45px at ≥900, p 20/300), teaser (in content width, 50/50, 400px, grey text box, accent rule under title, text-link CTA), cards (soft shadow, 15/24 text), `Cards (icons)` (no tile, 120px contained icon, centred), `Columns (offer)` (20/20/60, 220px images, radius 20, h2 26px), image-only columns 3:2 crop.
+
+### Decisions
+- **D5 (closed)** Flight search is a small custom block, not the AEM form `flight-search`. The form submits to a REST endpoint (httpbin) and would need custom functions for airport options and the redirect; a native GET form does both in ~50 lines with no runtime dependency on the luma-site forms. The AEM form stays available for Task 5 if needed.
+- **D24** Keep the inherited (UE-style) blocks; WKND looks live in theme section 6 as variants scoped to `body.wknd-fly-theme`.
+- **D25** The theme turns off the inherited RefDemo hero parallax (`.hero-wrapper` scaled ×2 on a 1px-perspective body): it shifted the hero and overlapped the next section; the source site has a static hero.
+- The source site's live `flights` block is broken (shows raw config), so its look comes from the source CSS in `harshal759/wknd-fly`.
+
+### Checks
+- `drafts/blocks-test` at 1440 vs source: hero box x=242 w=600 (source 242/600), cards 365 wide with shadow, offer images 218×220 (source 227×220), search form x=278 w=868 (source 278/868). Teaser checked with its rendered markup (structured content only loads on aem.page).
+- 375 and 768: no horizontal scroll; search fields stack (1 col / 2 col).
+- Search WAW → CDG lands on `/drafts/en/flights?from=WAW&to=CDG` with 1 flight; US destination page 5 flights; empty states OK.
+- stylelint, eslint (LF), `node --test test/flights/flights.test.mjs` pass.
 
 ## 2026-12-21 — Flights published, index built
 

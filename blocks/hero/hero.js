@@ -1,4 +1,9 @@
 export default function decorate(block) {
+  // DA variants: "Hero (left)" / "Hero (right)" = text box over the image on that side
+  ['left', 'right'].forEach((side) => {
+    if (block.classList.contains(side)) block.classList.add(`image-background-text-${side}`);
+  });
+
   // Get the enable underline setting from the block content (3rd div)
   const enableUnderline = block.querySelector(':scope div:nth-child(3) > div')?.textContent?.trim() || 'true';
 

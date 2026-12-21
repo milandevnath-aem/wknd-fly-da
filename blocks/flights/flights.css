@@ -1,0 +1,137 @@
+main .flights {
+  margin: 32px 0;
+}
+
+main .flights .flights-title {
+  margin: 0 0 8px;
+}
+
+main .flights .flights-disclaimer {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: #666;
+}
+
+main .flights .flights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .flights .flights-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+  background: #fff;
+}
+
+main .flights .flights-card p {
+  margin: 0;
+}
+
+main .flights .flights-card-image picture {
+  display: block;
+  height: 100%;
+}
+
+main .flights .flights-card-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+main .flights .flights-card-route {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+main .flights .flights-card-cities {
+  font-size: 15px;
+  font-weight: 500;
+  color: #666;
+}
+
+main .flights .flights-card-codes {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+main .flights .flights-card-line {
+  width: 80px;
+  border-top: 2px solid #ccc;
+}
+
+main .flights .flights-card-times {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+main .flights .flights-card-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 24px;
+  background: var(--light-color, #f6f6f6);
+}
+
+main .flights .flights-card-class {
+  font-size: 13px;
+  color: #666;
+}
+
+main .flights .flights-card-amount {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+main .flights .flights-card-price .button-container {
+  width: 100%;
+}
+
+main .flights .flights-card-price .button {
+  width: 100%;
+  margin: 0;
+}
+
+main .flights .flights-empty {
+  padding: 48px 32px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  text-align: center;
+}
+
+main .flights .flights-empty p {
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+@media (width >= 900px) {
+  main .flights .flights-card {
+    grid-template-columns: 160px 1fr 180px;
+  }
+
+  main .flights .flights-card-image img {
+    height: 100%;
+    min-height: 140px;
+  }
+
+  main .flights .flights-card-price {
+    align-items: flex-end;
+  }
+}

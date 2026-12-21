@@ -1,6 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import {
-  a, div, h2, img, p,
+  a, div, h2, h3, img, p,
 } from '../../scripts/dom-helpers.js';
 
 const SC_DELIVERY = 'https://da-sc.adobeaem.workers.dev';
@@ -105,6 +105,7 @@ export default async function decorate(block) {
 
   const { data } = json;
   const title = data.title || json.metadata?.title || path.split('/').pop();
+  const subtitle = data.description ? data.subtitle : '';
   const description = data.description || data.subtitle || '';
   const image = resolveImage(data.bannerimage || data.bannerImage || data.image || '', site, path);
   const link = data.ctalink || data.ctaLink || data.ctaurl || '';
@@ -117,6 +118,7 @@ export default async function decorate(block) {
   const body = div(
     { class: 'structured-teaser-body' },
     h2(title),
+    subtitle ? h3({ class: 'structured-teaser-subtitle' }, subtitle) : '',
     description ? p(description) : '',
     link ? p({ class: 'button-container' }, a({ class: 'button primary', href: link }, label)) : '',
   );

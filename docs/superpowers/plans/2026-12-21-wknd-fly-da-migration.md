@@ -109,7 +109,7 @@ Port from `harshal759/wknd-fly`, replacing GraphQL/I/O Runtime calls with `scrip
 | Source block | Target | Author contract (DA table) |
 |---|---|---|
 | `flights` | new `blocks/flights` | `Flights` with optional rows `destination | <code>` (destination page) ; no row = read `?from=&to=` from URL (search results on `/en/flights`) |
-| `flight-search` | AEM form `flight-search` via `form` block (Task 5) **if** the form can do autocomplete + redirect; else new `blocks/flight-search` (D5) | `Flight Search` with row `results | /en/flights` |
+| `flight-search` | new `blocks/flight-search` (D5 closed: custom block, native GET form) | `Flight Search` with row `results | /en/flights` |
 | `content-fragment` (home promo) | existing `structured-teaser` (variant `image-left`) | `Structured Teaser (image-left)` → `/data/promotions/fragment-one` |
 | `cards` variants image-top, icon-cards, cta-link, cta-button, offer | existing `cards` + variant CSS in theme | `Cards (icon)`, `Cards (offer)` |
 | `hero` text-left/right, 500px | existing `hero` + variants `(left)`, `(right)` | |
@@ -121,11 +121,11 @@ Port from `harshal759/wknd-fly`, replacing GraphQL/I/O Runtime calls with `scrip
 
 **Interfaces:** Consumes `fetchFlights`, `fetchAirports`, `filterFlights` (Task 3). `flights` dispatches the same custom event names as source (`flight.search` / `flight.select`) via `scripts/custom-events.js` copied from Luma — only if analytics is wired later; otherwise skip the dispatch (YAGNI).
 
-- [ ] **Step 1:** Draft HTML for each block contract above; run `aem up --html-folder drafts`.
-- [ ] **Step 2:** Implement `flights` (list rows: from/to, times, class, price, Book button → `/en/checkout?id=<id>`); empty-state text from placeholders key `no-flights` (Review Focus 1, 2).
-- [ ] **Step 3:** Card/hero/teaser variants CSS; verify optional rows missing (Review Focus 4).
-- [ ] **Step 4:** Visual check vs source at 375/768/1440px (Review Focus 5); `npm run lint`.
-- [ ] **Step 5:** Commit per block: `feat(flights): …`, `feat(cards): wknd variants`, …
+- [x] **Step 1:** Draft HTML for each block contract above; run `aem up --html-folder drafts`.
+- [x] **Step 2:** Implement `flights` (list rows: from/to, times, class, price, Book button → `/en/checkout?id=<id>`); empty-state text from placeholders key `no-flights` (Review Focus 1, 2).
+- [x] **Step 3:** Card/hero/teaser variants CSS; verify optional rows missing (Review Focus 4).
+- [x] **Step 4:** Visual check vs source at 375/768/1440px (Review Focus 5); `npm run lint`.
+- [x] **Step 5:** Commit per block: `feat(flights): …`, `feat(cards): wknd variants`, …
 
 ### Task 5: AEM Forms integration
 
@@ -139,7 +139,7 @@ Port from `harshal759/wknd-fly`, replacing GraphQL/I/O Runtime calls with `scrip
 | `sign-in` | `/en/sign-in` | `Form` | Email, Password, SIGN IN |
 | `create-account` | `/en/registration` | `Form` | per AEM form |
 | `checkout` | `/en/checkout` | `Form` | per AEM form; reads `?id=` flight via `fetchFlights` for the summary |
-| `flight-search` | `/` (home), `/en/my-trips` | `Form` or `Flight Search` (D5) | From, To, Date, 3 checkboxes, Search |
+| `flight-search` | `/` (home), `/en/my-trips` | `Flight Search` (D5) | From, To, Date, 3 checkboxes, Search |
 
 - [ ] **Step 1:** Open each form in UE; check field names, submit action, custom functions path. Record in log.
 - [x] **Step 2:** Forms already on preview via `harshal759/luma-site` (D2). Remaining: publish to live before go-live; `curl <live form url>` → 200.

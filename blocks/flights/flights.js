@@ -1,0 +1,104 @@
+import { createOptimizedPicture, readBlockConfig } from '../../scripts/aem.js';
+import {
+  a, div, h2, li, p, span, ul,
+} from '../../scripts/dom-helpers.js';
+import {
+  fetchAirports, fetchFlights, filterFlights, destinationCodes,
+} from '../../scripts/flights.js';
+
+// same key as the source site, so a checkout form reading the trip keeps working
+const TRIP_KEY = 'project_selected_flights';
+const CHECKOUT = '/en/checkout';
+
+/**
+ * Which flights to show:
+ * 1. a `destination` row (country, city or airport codes),
+ * 2. else a destination page path (/en/destinations/<country-or-city>),
+ * 3. else ?from=&to= search params.
+ */
+function criteria(config, airports) {
+  const page = window.location.pathname.match(/\/destinations\/([^/.]+)/)?.[1];
+  const destination = config.destination || page;
+  if (destination) {
+    const names = destination.split(',').map((s) => s.trim());
+    const place = airports.find((x) => names.includes(x.code))?.country || names[0];
+    return { codes: destinationCodes(airports, destination), title: place.replace(/-/g, ' ') };
+  }
+  const params = new URLSearchParams(window.location.search);
+  return { from: params.get('from') || '', to: params.get('to') || '' };
+}
+
+function selectFlight(flight) {
+  let trip = [];
+  try { trip = JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch { /* reset */ }
+  trip.push(flight);
+  localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
+}
+
+function card(flight) {
+  const price = Number(flight.price) || 0;
+  const image = flight.image ? new URL(flight.image).pathname : '';
+  const select = a({ class: 'button primary', href: `${CHECKOUT}?flight=${encodeURIComponent(flight.id)}` }, 'Select');
+  select.addEventListener('click', () => selectFlight(flight));
+  return li(
+    { class: 'flights-card' },
+    div({ class: 'flights-card-image' }, image ? createOptimizedPicture(image, `${flight.to}`, false, [{ width: '400' }]) : ''),
+    div(
+      { class: 'flights-card-route' },
+      p({ class: 'flights-card-cities' }, `${flight.from} (${flight.fromCode}) to ${flight.to} (${flight.toCode})`),
+      p(
+        { class: 'flights-card-codes' },
+        span(flight.fromCode),
+        span({ class: 'flights-card-line', 'aria-hidden': 'true' }),
+        span(flight.toCode),
+      ),
+      p({ class: 'flights-card-times' }, `${flight.departureTime} — ${flight.arrivalTime}`),
+    ),
+    div(
+      { class: 'flights-card-price' },
+      p({ class: 'flights-card-class' }, flight.flightClass),
+      p({ class: 'flights-card-amount' }, `$${price.toFixed(2)}`),
+      p({ class: 'button-container' }, select),
+    ),
+  );
+}
+
+/**
+ * Flight list from /data/flights (DA structured content, see scripts/flights.js).
+ * Optional author row: `destination | <country, city or airport codes>`.
+ * @param {Element} block
+ */
+export default async function decorate(block) {
+  const config = readBlockConfig(block);
+  block.textContent = '';
+  const [flights, airports] = await Promise.all([fetchFlights(), fetchAirports()]);
+  const city = (code) => airports.find((x) => x.code === code.toUpperCase())?.city || code;
+  const c = criteria(config, airports);
+
+  let list;
+  let title;
+  if (c.codes) {
+    list = flights.filter((f) => c.codes.includes(f.toCode));
+    title = `Flights to ${c.title.replace(/\b\w/g, (ch) => ch.toUpperCase())}`;
+  } else {
+    list = (c.from || c.to) ? filterFlights(flights, c) : [];
+    title = c.from
+      ? `One-way connections from ${city(c.from)} to ${city(c.to)}`
+      : `Flights to ${city(c.to)}`;
+  }
+
+  if (!list.length) {
+    block.append(div(
+      { class: 'flights-empty' },
+      p(c.codes || c.to ? `No ${title.charAt(0).toLowerCase()}${title.slice(1)} right now.` : 'Choose where you fly from and to.'),
+      p({ class: 'button-container' }, a({ class: 'button secondary', href: '/' }, 'Back to search')),
+    ));
+    return;
+  }
+
+  block.append(
+    h2({ class: 'flights-title' }, title),
+    p({ class: 'flights-disclaimer' }, 'Presented fares are per passenger, including fees and taxes. Additional services and amenities may vary per flight or change over time.'),
+    ul({ class: 'flights-list' }, ...list.map(card)),
+  );
+}

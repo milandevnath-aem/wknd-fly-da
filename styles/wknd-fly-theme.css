@@ -11,6 +11,7 @@
  *   3. sections: section style "dark" (navy band, e.g. behind the flight search)
  *   4. footer: navy, logo and links on one row, copyright below
  *   5. header: white bar, black links, outlined "Sign in" (the sign-in link in the nav tools)
+ *   6. blocks: hero (left, right, short), structured teaser, cards (default, icons), columns (offer, image rows)
  *
  * Block looks are added by the tasks that build them (plan Tasks 4, 5).
  */
@@ -192,4 +193,204 @@ body.wknd-fly-theme header nav .nav-hamburger button {
   body.wknd-fly-theme header nav[aria-expanded='true'] .nav-sections {
     background-color: #fff;
   }
+}
+
+/* ---- 6. blocks ---- */
+
+/* hero: no parallax (the base scales .hero-wrapper; the source site has a static hero) */
+body.wknd-fly-theme main .hero-container > .hero-wrapper {
+  transform: none;
+}
+
+/* hero: "Hero (left)" boxed text, "Hero (right)" plain text; "short" = 500px (home) */
+body.wknd-fly-theme .hero.image-background-text-left,
+body.wknd-fly-theme .hero.image-background-text-right {
+  padding-inline: max(40px, calc((100% - 940px) / 2));
+}
+
+body.wknd-fly-theme .hero.image-background-text-left > div:nth-child(2),
+body.wknd-fly-theme .hero.image-background-text-right > div:nth-child(2) {
+  flex: 0 1 600px;
+  max-width: 600px;
+}
+
+body.wknd-fly-theme .hero.image-background-text-right > div:nth-child(2) {
+  background: none;
+}
+
+body.wknd-fly-theme .hero.image-background-text-left h1,
+body.wknd-fly-theme .hero.image-background-text-right h1 {
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+@media (width >= 900px) {
+  body.wknd-fly-theme .hero.image-background-text-left h1,
+  body.wknd-fly-theme .hero.image-background-text-right h1 {
+    font-size: 45px;
+  }
+}
+
+body.wknd-fly-theme .hero.image-background-text-left h1::after {
+  margin: 20px auto 30px;
+}
+
+body.wknd-fly-theme .hero.image-background-text-right h1::after {
+  display: none;
+}
+
+body.wknd-fly-theme .hero.image-background-text-left p,
+body.wknd-fly-theme .hero.image-background-text-right p {
+  font-family: 'Adobe Clean', sans-serif;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 32px;
+}
+
+body.wknd-fly-theme .hero.short {
+  min-height: 500px;
+}
+
+/* structured teaser (promotion): inside the content width, image | grey text box, text-link CTA */
+body.wknd-fly-theme main > .section:not([data-sec-full-width="false"]) > .structured-teaser-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+body.wknd-fly-theme main .structured-teaser {
+  gap: 0;
+  border-radius: 0;
+}
+
+body.wknd-fly-theme main .structured-teaser .structured-teaser-body {
+  padding: 40px 24px;
+}
+
+body.wknd-fly-theme main .structured-teaser h2 {
+  width: fit-content;
+  margin: 0 0 16px;
+  font-size: 30px;
+}
+
+body.wknd-fly-theme main .structured-teaser h2::after {
+  content: '';
+  display: block;
+  width: 128px;
+  height: 5px;
+  margin: 20px auto 0;
+  background-color: var(--main-accent-color);
+}
+
+body.wknd-fly-theme main .structured-teaser .structured-teaser-subtitle {
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: #666;
+}
+
+body.wknd-fly-theme main .structured-teaser .structured-teaser-body p {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+body.wknd-fly-theme main .structured-teaser .button.primary {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+body.wknd-fly-theme main .structured-teaser .button.primary::after {
+  content: '\f105';
+  display: inline;
+  float: none;
+  margin-left: 8px;
+  font-family: 'Font Awesome 5 Solid', sans-serif;
+}
+
+@media (width >= 900px) {
+  body.wknd-fly-theme main .structured-teaser {
+    grid-template-columns: 1fr 1fr;
+    height: 400px;
+  }
+
+  body.wknd-fly-theme main .structured-teaser .structured-teaser-media {
+    align-self: stretch;
+    overflow: hidden;
+  }
+
+  body.wknd-fly-theme main .structured-teaser .structured-teaser-media img {
+    aspect-ratio: auto;
+  }
+
+  body.wknd-fly-theme main .structured-teaser .structured-teaser-body {
+    padding: 60px;
+  }
+}
+
+/* columns: image-only cells share one 3:2 crop */
+body.wknd-fly-theme main .columns > div > .columns-img-col img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* "Columns (offer)": two rounded images and the offer text, 20/20/60 */
+body.wknd-fly-theme main .columns.offer > div > div img {
+  border-radius: 20px;
+}
+
+body.wknd-fly-theme main .columns.offer h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 36px;
+}
+
+body.wknd-fly-theme main .columns.offer p {
+  margin: 8px 0;
+  line-height: 26px;
+}
+
+@media (width >= 900px) {
+  body.wknd-fly-theme main .columns.offer > div {
+    align-items: center;
+    gap: 24px;
+  }
+
+  body.wknd-fly-theme main .columns.offer > div > div {
+    flex: 1 1 20%;
+  }
+
+  body.wknd-fly-theme main .columns.offer > div > div:last-child {
+    flex: 3 1 60%;
+  }
+
+  body.wknd-fly-theme main .columns.offer > div > .columns-img-col img {
+    aspect-ratio: auto;
+    height: 220px;
+  }
+}
+
+/* cards: white tiles with a soft shadow, 15px text */
+body.wknd-fly-theme main .cards > ul > li {
+  border: 0.8px solid var(--light-color);
+  border-radius: 4px;
+  box-shadow: 0 3px 20px rgb(0 0 0 / 6.3%);
+}
+
+body.wknd-fly-theme main .cards > ul > li .cards-card-body p {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* "Cards (icons)": icon on top, centred title, no tile */
+body.wknd-fly-theme main .cards.icons > ul > li {
+  border: 0;
+  box-shadow: none;
+  text-align: center;
+}
+
+body.wknd-fly-theme main .cards.icons > ul > li img {
+  height: 120px;
+  object-fit: contain;
 }
