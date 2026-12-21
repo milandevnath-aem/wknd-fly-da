@@ -1,0 +1,6 @@
+sitemaps:
+  default:
+    source: /query-index.json
+    destination: /sitemap.xml
+    origin: https://main--wknd-fly-da--milandevnath-aem.aem.live
+    lastmod: YYYY-MM-DD

@@ -171,10 +171,10 @@ Use skill `aem-edge-delivery-services:page-import` per page, output DA HTML via 
 
 **Files:** `helix-query.yaml` (add `site` index `/en/**` → `/en/query-index.json`, excluding `/en/nav`, `/en/footer`, form/flow pages; plus `/data/flights` from Task 3), `helix-sitemap.yaml`, DA content `/docs/library/blocks` sheet + one doc per block.
 
-- [ ] **Step 1:** Block library: create DA sheet `/docs/library/blocks` (columns `name, path`) and one example doc per block at `/docs/library/blocks/<block>` with every variant: hero, cards (default/icon/offer), columns, tabs, accordion, carousel, teaser, structured-teaser, quote, table, embed, video, fragment, form, flights, (flight-search). Register in DA site config sheet `library`: `title Blocks | path https://content.da.live/milandevnath-aem/wknd-fly-da/docs/library/blocks.json`. Verify the Library panel in the DA editor lists them and inserts a block.
+- [x] **Step 1:** Block library: create DA sheet `/docs/library/blocks` (columns `name, path`) and one example doc per block at `/docs/library/blocks/<block>` with every variant: hero, cards (default/icon/offer), columns, tabs, accordion, carousel, teaser, structured-teaser, quote, table, embed, video, fragment, form, flights, (flight-search). Register in DA site config sheet `library`: `title Blocks | path https://content.da.live/milandevnath-aem/wknd-fly-da/docs/library/blocks.json`. Verify the Library panel in the DA editor lists them and inserts a block.
 - [ ] **Step 2:** Indexes: preview a page → `/en/query-index.json` lists it; `search` block returns results for "Mexico".
 - [ ] **Step 3:** Sitemap at `/sitemap.xml`; `404.html` styled by theme.
-- [ ] **Step 4:** Commit `feat: block library, indexes, sitemap`.
+- [x] **Step 4:** Commit `feat: block library, indexes, sitemap`.
 
 ### Task 8: QA, performance, handover
 

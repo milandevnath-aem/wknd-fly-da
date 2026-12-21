@@ -1,6 +1,37 @@
 version: 1
 
 indices:
+  site:
+    include:
+      - '/index'
+      - '/en/**'
+    exclude:
+      - '/en/sign-in'
+      - '/en/registration'
+      - '/en/checkout'
+      - '/en/confirmation'
+      - '/en/flights'
+      - '/en/search'
+    target: /query-index.json
+    properties:
+      title:
+        select: head > meta[property="og:title"]
+        value: attribute(el, "content")
+      description:
+        select: head > meta[name="description"]
+        value: attribute(el, "content")
+      image:
+        select: head > meta[property="og:image"]
+        value: attribute(el, "content")
+      header:
+        select: main :is(h1, h2)
+        value: textContent(el)
+      robots:
+        select: head > meta[name="robots"]
+        value: attribute(el, "content")
+      lastModified:
+        select: none
+        value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
   flights:
     include:
       - '/data/flights/**'

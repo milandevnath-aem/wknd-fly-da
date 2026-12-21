@@ -44,6 +44,25 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-21 — Task 7 (block library, index, sitemap)
+
+### Changes
+- Block library builder `tools/importer/library-to-da.py` (not served): one DA doc per block at `/docs/library/blocks/<block>` with every variant and a `library-metadata` name/description, the sheet `/docs/library/blocks` (`name, path`), and the DA **site** config sheet `library` (`Blocks` → `https://content.da.live/milandevnath-aem/wknd-fly-da/docs/library/blocks.json`). Site config did not exist before (404), so nothing was overwritten; org config untouched.
+  - 14 blocks: Hero (left short, right), Cards (default, icons), Columns (default, offer), Structured Teaser, Flight Search, Flights, Form (join-us, sign-in, registration, checkout), Trip Summary, Search, Accordion, Table, Quote, Embed, Video.
+- `helix-query.yaml`: index `site` → `/query-index.json` (what the `search` block reads by default): `/index` and `/en/**`, minus sign-in, registration, checkout, confirmation, flights, search. Properties title, description, image, header (first h1/h2), robots, lastModified.
+- `helix-sitemap.yaml`: `/sitemap.xml` from `/query-index.json`, origin `main--wknd-fly-da--milandevnath-aem.aem.live`.
+- `404.html`: `theme | wknd-fly-theme` meta, so the error page gets the WKND header, footer and fonts.
+
+### Decisions
+- **D33** Not in the library: `tabs`, `carousel`, `teaser`, `fragment`. The first three are inherited Universal Editor blocks that read fixed cell positions (5 or 4 cells per row), awkward to author in DA and unused on WKND Fly (D24); `fragment` has no fragment pages to point at yet.
+- **D34** One site index at `/query-index.json` instead of the plan's `/en/query-index.json`: the `search` block reads `/query-index.json` when it has no link, so pages need no extra config.
+
+### Checks
+- All 14 library docs previewed; every block `loaded` on aem.page (Embed loads when scrolled into view).
+- DA editor (Chrome, new canvas editor) → Panels → Blocks lists all 14; Hero expands to "Hero (left, short)" and "Hero (right)". Inserting was not tried, to leave pages unchanged.
+- 404 on localhost: body `wknd-fly-theme`, navy footer.
+- Open: `/query-index.json`, search for "Mexico" and `/sitemap.xml` need this on `main` **and** the pages published to live (the indexer reads published pages, see Task 3 note).
+
 ## 2026-12-21 — Task 6 pushed and merged to main
 
 - `main` fast-forwarded to `dc95360` and pushed over HTTPS (D23). aem.page serves the theme with the split/center section styles; `/en/sign-in` shows image x0 w560 + form w840 at 1440. `tools/importer/` not served (404).
