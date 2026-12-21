@@ -48,7 +48,7 @@
 **Files:** Modify: `README.md` (site URLs), `/log.md`
 
 - [x] **Step 1:** Confirm AEM Code Sync app installed on `milandevnath-aem/wknd-fly-da`: `curl -s -o /dev/null -w "%{http_code}" https://main--wknd-fly-da--milandevnath-aem.aem.page/` → `200` or `404` (not `401/500`).
-- [ ] **Step 2:** In DA, open `https://da.live/#/milandevnath-aem/wknd-fly-da`. Confirm org/site exists and content source is DA (Admin API `GET https://admin.hlx.page/config/milandevnath-aem/sites/wknd-fly-da.json` shows `content.source.type = markup` pointing at `content.da.live`). Use `aem-edge-delivery-services:da-auth` for the token.
+- [x] **Step 2:** In DA, open `https://da.live/#/milandevnath-aem/wknd-fly-da`. Confirm org/site exists and content source is DA (Admin API `GET https://admin.hlx.page/config/milandevnath-aem/sites/wknd-fly-da.json` shows `content.source.type = markup` pointing at `content.da.live`). Use `aem-edge-delivery-services:da-auth` for the token.
 - [x] **Step 3:** Remove RefDemo leftovers not used by WKND Fly from `README.md`/`package.json` name only (`@aemxsc/refdemo-da` → `wknd-fly-da`). Keep all blocks (block library needs them).
 - [x] **Step 4:** `npm install`, start `aem up --no-open --forward-browser-logs` in background; `curl http://localhost:3000/` responds.
 - [ ] **Step 5:** Commit `chore: set up wknd-fly-da project`.
@@ -72,11 +72,11 @@
 
 **Files:** Modify: `blocks/header/header.{js,css}`, `blocks/footer/footer.css`, theme section 3. DA content: `/nav`, `/footer`.
 
-- [ ] **Step 1:** Create DA `/nav` from source `/en/nav.plain.html`: brand (logo image linking `/`), sections (Destinations, Travel Info, Special Offers, WKND Club), tools (Sign in → `/en/sign-in`, search). Language switcher: **skip** (only `en` exists, log D6).
-- [ ] **Step 2:** Create DA `/footer` from `/en/footer.plain.html`: section 1 logo + links (Section Metadata `sec-item-widths | 50,50` if supported by `scripts.js`; else add `decorateSectionWidths` from Luma `scripts.js` — it is 13 lines), section 2 disclaimer.
+- [x] **Step 1:** Create DA `/nav` from source `/en/nav.plain.html`: brand (logo image linking `/`), sections (Destinations, Travel Info, Special Offers, WKND Club), tools (Sign in → `/en/sign-in`, search). Language switcher: **skip** (only `en` exists, log D6).
+- [x] **Step 2:** Create DA `/footer` from `/en/footer.plain.html`: section 1 logo + links (Section Metadata `sec-item-widths | 50,50` if supported by `scripts.js`; else add `decorateSectionWidths` from Luma `scripts.js` — it is 13 lines), section 2 disclaimer.
 - [x] **Step 3:** Style: header white, `#000` text, nav height 64px, logo height 36.5px, outlined Sign-in button (1px `rgba(0,0,0,.4)`, radius 4px); footer white. Mobile hamburger at < 900px.
 - [x] **Step 4:** Verify desktop 1440px + mobile 375px against source screenshots; nav keyboard-accessible (Tab/Escape).
-- [ ] **Step 5:** Commit `feat(header,footer): wknd fly header and footer`.
+- [x] **Step 5:** Commit `feat(header,footer): wknd fly header and footer`.
 
 ### Task 3: Structured data (replaces content fragments)
 

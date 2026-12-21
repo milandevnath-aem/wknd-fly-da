@@ -9,13 +9,12 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
 
-## 2026-12-21 — Task 2 (header, footer): code done, DA content pending
+## 2026-12-21 — Task 2 (header, footer) done
 
 ### Changes
 - `styles/wknd-fly-theme.css` sections 4 (footer) and 5 (header). `header.js`, `footer.js` and their CSS are unchanged.
   - Header: white bar 71px, logo 36.5px high, nav links black 18px with the accent underline on hover, tools = search icon + "Sign in" outlined (0.8px `rgb(0 0 0 / 40%)`, radius 4px, padding 10px, Adobe Clean Bold 16px), hamburger/close icon black, mobile menu white.
   - Footer: navy `#01153a` (the source footer is navy, not white as the first inventory said), row 1 = logo | links (50/50 from 900px), row 2 = copyright 15px Adobe Clean Light, 35% wide from 900px.
-- `drafts/nav.plain.html`, `drafts/footer.plain.html`, `drafts/media/wknd-fly-logo.png` (653×237, 9 KB), `drafts/media/wknd-fly-logo-white.png` (6 KB): the content to create in DA as `/nav` and `/footer`. `drafts/theme-test.html` points at them with metadata `nav`/`footer`.
 
 ### DA content model (author contract)
 - `/nav`: section 1 = linked logo image (link `/`); section 2 = bullet list of links (Destinations, Travel Info, Special Offers, WKND Club); section 3 = one paragraph with `:search:` icon linked to `/en/search` and a link "Sign in" → `/en/sign-in`.
@@ -38,8 +37,12 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - 375px: hamburger and close icon black, menu opens white with black links, Escape closes it, no horizontal scroll, footer stacks.
 - `npx stylelint styles/wknd-fly-theme.css` clean.
 
-### Pending
-- Create `/nav` and `/footer` in DA and upload the two logos, then preview. Needs a DA token: `npx github:adobe-rnd/da-auth-helper token` was blocked by the session's permission check and needs the user's approval (or the docs can be created by hand in da.live).
+### DA content (done)
+- DA token via `npx github:adobe-rnd/da-auth-helper token` (user approved; cached at `~/.aem/da-token.json`).
+- Uploaded `/media/wknd-fly/wknd-fly-logo.png` (8,993 B) and `/media/wknd-fly/wknd-fly-logo-white.png` (6,330 B) to DA. `content.da.live` answers 401 without a token for this org; preview still ingests them.
+- Created DA docs `/nav` and `/footer` (content model above), previewed: `https://main--wknd-fly-da--milandevnath-aem.aem.page/nav` and `/footer` → 200. Logos delivered from Media Bus (`./media_1a53….png`, `./media_1db9….png`), no `about:error`. This also proves the DA → aem.page content link works (Task 0 Step 2 closed).
+- Not published to live yet (go-live in Task 8).
+- `drafts/nav.plain.html`, `drafts/footer.plain.html`, `drafts/media/*` removed: DA is the source of truth. `drafts/theme-test.html` now loads the real `/nav` and `/footer`; localhost renders them (logo, 4 links, search icon, Sign in 67px, footer logo + 5 links, white bar, navy footer) with no header/footer errors.
 
 ## 2026-12-21 — Task 1 (theme) done
 
