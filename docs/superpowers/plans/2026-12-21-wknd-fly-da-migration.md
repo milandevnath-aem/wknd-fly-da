@@ -99,8 +99,8 @@
 - [x] **Step 2:** Write failing test `filterFlights` — `filterFlights([{fromCode:'WAW',toCode:'AMS'},{fromCode:'WAW',toCode:'CDG'}], {from:'waw', to:'AMS'})` returns 1 row; `{to:'CDG'}` returns 1; no match returns `[]`. Run `node --test test/flights` → FAIL.
 - [x] **Step 3:** Implement `scripts/flights.js`; rerun → PASS.
 - [x] **Step 4:** Write `cf-to-da.mjs`: reads CF JSON from AEM author (`/content/dam/wknd-fly/en/fragments/<folder>/<name>/jcr:content/data/master.json`, cookie/token passed via env var, never committed), downloads `bannerimage` binaries, PUTs images to DA `/media/` and documents to DA source API (`https://admin.da.live/source/milandevnath-aem/wknd-fly-da/data/...`), writes `/data/airports` sheet from `destination_mapping` (parse `{ code: 'WAW', city: 'Warsaw', country: 'Poland' }` strings). Run it; check 19 flights + 3 promotions + airports in DA.
-- [ ] **Step 5:** Preview + publish `/data/**` (bulk preview via admin API); `curl https://main--wknd-fly-da--milandevnath-aem.aem.page/data/flights/query-index.json` → `total: 19`; `/data/airports.json` has the airport rows.
-- [ ] **Step 6:** Commit `feat(data): structured flights, airports, promotions`.
+- [x] **Step 5:** Preview + publish `/data/**` (bulk preview via admin API); `curl https://main--wknd-fly-da--milandevnath-aem.aem.page/data/flights/query-index.json` → `total: 19`; `/data/airports.json` has the airport rows.
+- [x] **Step 6:** Commit `feat(data): structured flights, airports, promotions`.
 
 ### Task 4: Site-specific blocks and variants
 

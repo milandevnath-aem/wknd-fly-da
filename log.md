@@ -9,6 +9,12 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
 
+## 2026-12-21 — Flights published, index built
+
+- Published `/data/flights/*` (18 docs) to live at the user's request (ahead of go-live, needed by the indexer).
+- `/data/flights/query-index.json` on aem.page and aem.live: `total: 18`, all properties filled. `price` comes back as a string ("550") in the index; parse it in the flights block.
+- Still preview-only: `/nav`, `/footer`, `/data/promotions/*`, `/data/airports.json`, `/drafts/task3-test`.
+
 ## 2026-12-21 — Pushed and merged to main
 
 - `main` fast-forwarded to `da14de0` (5 commits from `wknd-fly-migration`), both pushed to GitHub. Code Sync served the new code on aem.page within ~40s.
@@ -16,7 +22,7 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Test page in DA `/drafts/task3-test` (noindex), previewed: https://main--wknd-fly-da--milandevnath-aem.aem.page/drafts/task3-test
   - body has `wknd-fly-theme`; header and footer load from DA `/nav`, `/footer`; footer navy.
   - `structured-teaser` renders `/data/promotions/fragment-one`: title, image from `/data/promotions/media_1c7d….jpg` (loaded), CTA `/en/wknd-club`. Teaser change verified.
-- Flights index: the admin index API recognises index `flights` but reports "requested path returned a 301 or 404" for the docs: the indexer reads the **published** page. `/data/flights/query-index.json` stays 404 until `/data/flights/*` is published to live.
+- Flights index: the admin index API recognises index `flights` but reports "requested path returned a 301 or 404" for the docs: the indexer reads the **published** page. `/data/flights/query-index.json` stays 404 until `/data/flights/*` is published to live (done, see above).
 - Known: `/config/placeholders.json` 404 on every page (inherited RefDemo `scripts/placeholders.js`, no placeholders sheet yet).
 
 ## 2026-12-21 — Task 3 (structured data): content in DA, index waits for main
