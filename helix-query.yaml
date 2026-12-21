@@ -3,6 +3,7 @@ version: 1
 indices:
   site:
     include:
+      - '/'
       - '/index'
       - '/en/**'
     exclude:
