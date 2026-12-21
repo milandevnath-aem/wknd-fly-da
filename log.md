@@ -9,6 +9,29 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
 
+## 2026-12-21 — Task 1 (theme) done
+
+### Changes
+- `styles/wknd-fly-theme.css` (new): (1) tokens on `body.wknd-fly-theme` — accent `#1979c3`, link hover `#9a3412`, light `#f6f6f6`, nav text `#000`, navy `#01153a`, type scale h1–h6 28/23/20/18/16/16px at every width, body 18px; (2) default content — `main p` 15px, primary button (bold link) = accent pill (radius 25px, padding 10px 24px, 16px/600, 1.6px border, no chevron), secondary (italic link) = outlined pill; plain link keeps the base chevron link (= source `cta-link`); (3) Section Metadata `style | dark` = navy band, white text, 32px vertical padding.
+- `styles/styles.css`: `@import url('wknd-fly-theme.css')` at the top (after the license comment).
+- `scripts/scripts.js`: import `getAdobeImsUserDetails` from `./utils/analytics.js`. Inherited RefDemo bug: `renderWBDataLayer` called it without the import, which logged `ReferenceError: getAdobeImsUserDetails is not defined` on every page (same one-line fix as Luma).
+- `drafts/theme-test.html`: test page (served at `/drafts/theme-test` with `aem up --html-folder drafts`).
+
+### Decisions
+- **D14** Fonts: Adobe Clean Regular/Bold/Light/ExtraBold/Black woff and `styles/fonts.css` are already in the repo and identical to the source, so Task 1 Step 3 needed no work.
+- **D15** Source button styles map to DA authoring: `cta-button` → bold link (`button primary`), `cta-link` → plain link (`button`), outlined → italic link (`button secondary`). The source's `!important` rules are not copied; scoping to `body.wknd-fly-theme` is enough.
+- **D16** Header/footer colours and hero/cards sizes from the source `fly-theme.css` are left to Tasks 2 and 4, where those blocks are built.
+
+### Verification (localhost, `getComputedStyle`, source measured at 1024px)
+| | source | ours |
+|---|---|---|
+| h1 / h2 / h3 / h4 / h5 | 28 / 23 / 20 / 18 / 16px, Adobe Clean Bold 600, #131313 | same |
+| p / body | 15px / 18px Adobe Clean | same |
+| primary button | bg rgb(25,121,195), #fff, radius 25px, padding 10px 24px, 16px/600, border 1.6px, lh 19.2px | same |
+- 375px: no horizontal scroll, dark band text aligned with page text (24px).
+- `npx stylelint styles/wknd-fly-theme.css` clean; `eslint scripts/scripts.js` 0 errors (1 inherited `no-console` warning).
+- Remaining console errors are header/footer `firstElementChild` of null: no `/nav` and `/footer` content yet (Task 2).
+
 ## 2026-12-21 — DA linked to AEM (LiveEX3, p35437)
 
 - **D13** DA org `milandevnath-aem` is linked to AEM author `https://author-p35437-e2207568.adobeaemcloud.com` (Adobe IMS org LiveEX3, `@adobeliveex3`), the same way Harshal's `harshal759` org is for Luma. Org config sheet `https://da.live/config#/milandevnath-aem/` (`data` sheet), saved:

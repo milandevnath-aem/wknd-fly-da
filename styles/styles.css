@@ -9,6 +9,10 @@
  * OF ANY KIND, either express or implied. See the License for the specific language
  * governing permissions and limitations under the License.
  */
+
+/* WKND Fly theme, active on body.wknd-fly-theme; an @import has to come before all rules */
+@import url('wknd-fly-theme.css');
+
 /*
  :root {
   --brand-theme-color: #ff0000;

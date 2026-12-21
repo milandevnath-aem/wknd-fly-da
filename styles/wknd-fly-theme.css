@@ -1,0 +1,96 @@
+/*
+ * WKND Fly theme.
+ *
+ * Active when the page metadata has "theme | wknd-fly-theme" (the body gets that class).
+ * Values come from the source site wknd-fly.adobedemosystem.com (fly-theme over the
+ * RefDemo base), measured with getComputedStyle. styles.css stays the shared base;
+ * this file is the only place that knows the WKND Fly look.
+ *
+ *   1. tokens: brand colors and the type scale, as the base's own custom properties
+ *   2. default content: paragraphs, links, buttons
+ *   3. sections: section style "dark" (navy band, e.g. behind the flight search)
+ *
+ * Header, footer and block looks are added by the tasks that build them (plan Tasks 2, 4, 5).
+ */
+
+/* ---- 1. tokens ---- */
+
+body.wknd-fly-theme {
+  --main-accent-color: #1979c3;
+  --link-hover-color: #9a3412;
+  --light-color: #f6f6f6;
+  --nav-text-color: #000;
+  --wknd-navy: #01153a;
+  --wknd-button-radius: 25px;
+
+  /* the source uses one type scale at every width */
+  --heading-font-size-xxl: 28px;
+  --heading-font-size-xl: 23px;
+  --heading-font-size-l: 20px;
+  --heading-font-size-m: 18px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 16px;
+  --body-font-size-m: 18px;
+}
+
+/* ---- 2. default content ---- */
+
+body.wknd-fly-theme main p {
+  font-size: 15px;
+}
+
+/* bold link in DA = primary button = the source's "cta-button" pill */
+body.wknd-fly-theme a.button.primary,
+body.wknd-fly-theme button.button.primary {
+  padding: 10px 24px;
+  border: 1.6px solid var(--main-accent-color);
+  border-radius: var(--wknd-button-radius);
+  background-color: var(--main-accent-color);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+body.wknd-fly-theme a.button.primary::after {
+  content: none;
+}
+
+body.wknd-fly-theme a.button.primary:hover,
+body.wknd-fly-theme a.button.primary:focus-visible,
+body.wknd-fly-theme button.button.primary:hover,
+body.wknd-fly-theme button.button.primary:focus-visible {
+  border-color: var(--main-accent-color);
+  background-color: #fff;
+  color: var(--main-accent-color);
+  text-decoration: none;
+}
+
+/* italic link in DA = secondary button = outlined pill */
+body.wknd-fly-theme a.button.secondary,
+body.wknd-fly-theme button.button.secondary {
+  padding: 10px 24px;
+  border: 1.6px solid var(--main-accent-color);
+  border-radius: var(--wknd-button-radius);
+  color: var(--main-accent-color);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+body.wknd-fly-theme a.button.secondary::after {
+  content: none;
+}
+
+/* ---- 3. sections ---- */
+
+/* Section Metadata "style | dark": white text on the WKND navy band */
+body.wknd-fly-theme main .section.dark {
+  margin: 0;
+  padding: 32px 0;
+  background-color: var(--wknd-navy);
+  color: #fff;
+}
+
+body.wknd-fly-theme main .section.dark :is(h1, h2, h3, h4, h5, h6, p, a:not(.button)) {
+  color: #fff;
+}

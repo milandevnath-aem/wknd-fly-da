@@ -62,11 +62,11 @@
 
 **Interfaces:** Produces body class `wknd-fly-theme` contract and CSS custom properties `--main-accent-color`, `--text-color`, `--light-color`, `--link-hover-color`, `--button-radius` used by all later block CSS.
 
-- [ ] **Step 1:** Fetch source `fly-theme.css` (259 lines) from `harshal759/wknd-fly` and source `styles.css`; list which rules target blocks that exist here (hero, cards, columns, header, footer, form, search) vs. blocks to be added (flights, flight-search).
-- [ ] **Step 2:** Write `wknd-fly-theme.css`: section 1 tokens on `body.wknd-fly-theme` (values from Global Constraints + type scale p 15px, h1 28px, hero h1 45px, h2 23px, h3 20px, h4 18px, h5 16px); section 2 default content (buttons, links, headings); section 3 per-block overrides (`body.wknd-fly-theme .hero`, `.cards`, …). Block-specific rules for new blocks go in the block's own CSS, not here.
-- [ ] **Step 3:** Copy Adobe Clean woff files from source `/fonts/`, check total size < 200 KB each, add `@font-face` with `font-display: swap`.
-- [ ] **Step 4:** Verify: `aem up --html-folder drafts`, open `/theme-test` with metadata theme set; compare computed styles to source home (`getComputedStyle` of `h1`, `.button`, `body`) — values match within 1px. Use skill `eds-theme-style-adaptation`.
-- [ ] **Step 5:** `npm run lint` passes; commit `feat(theme): add wknd-fly-theme`.
+- [x] **Step 1:** Fetch source `fly-theme.css` (259 lines) from `harshal759/wknd-fly` and source `styles.css`; list which rules target blocks that exist here (hero, cards, columns, header, footer, form, search) vs. blocks to be added (flights, flight-search).
+- [x] **Step 2:** Write `wknd-fly-theme.css`: section 1 tokens on `body.wknd-fly-theme` (values from Global Constraints + type scale p 15px, h1 28px, hero h1 45px, h2 23px, h3 20px, h4 18px, h5 16px); section 2 default content (buttons, links, headings); section 3 per-block overrides (`body.wknd-fly-theme .hero`, `.cards`, …). Block-specific rules for new blocks go in the block's own CSS, not here.
+- [x] **Step 3:** Copy Adobe Clean woff files from source `/fonts/`, check total size < 200 KB each, add `@font-face` with `font-display: swap`.
+- [x] **Step 4:** Verify: `aem up --html-folder drafts`, open `/theme-test` with metadata theme set; compare computed styles to source home (`getComputedStyle` of `h1`, `.button`, `body`) — values match within 1px. Use skill `eds-theme-style-adaptation`.
+- [x] **Step 5:** `npm run lint` passes; commit `feat(theme): add wknd-fly-theme`.
 
 ### Task 2: Header, nav, footer
 

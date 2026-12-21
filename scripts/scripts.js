@@ -13,6 +13,7 @@ import {
   getMetadata,
 } from './aem.js';
 import { picture, source, img } from './dom-helpers.js';
+import { getAdobeImsUserDetails } from './utils/analytics.js';
 
 import {
   getLanguage,
