@@ -44,6 +44,14 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-21 — Task 7 pushed, pages published, index live
+
+- `main` at `e1fdb3c`, then `866ba8c`: the `site` index include `/index` did not match the home page's web path, so `'/'` was added.
+- Published to live at the user's request ("Push and publish"): the 31 migrated pages plus what they need to work on aem.live — `/nav`, `/footer`, `/placeholders.json`, `/redirects.json`, `/data/airports.json`, `/data/promotions/fragment-{one,two,three}` (39 paths, all 200). Not published: `/drafts/**`, `/docs/**`.
+- `/query-index.json` on aem.page and aem.live: `total: 25` (home + 24 `/en` pages; the 6 flow pages excluded). `/sitemap.xml`: 24 URLs from the first build; it is regenerated from the index on the next publish.
+- Live `/en/search?q=mexico` → `/en/destinations/mexico`, `/en/destinations`, `/en/special-offers`, `/`. Live home: all blocks loaded, teaser from published promotion, 30 airport options, 0 broken images, nav and footer present.
+- Notes: index `header` joins every h1/h2 of a page (e.g. "Experience the Journey of a LifetimeMexico"); search still matches on it. Index `image` is the source's og:image URL (D29).
+
 ## 2026-12-21 — Task 7 (block library, index, sitemap)
 
 ### Changes
