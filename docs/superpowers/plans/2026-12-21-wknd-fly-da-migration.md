@@ -51,7 +51,7 @@
 - [x] **Step 2:** In DA, open `https://da.live/#/milandevnath-aem/wknd-fly-da`. Confirm org/site exists and content source is DA (Admin API `GET https://admin.hlx.page/config/milandevnath-aem/sites/wknd-fly-da.json` shows `content.source.type = markup` pointing at `content.da.live`). Use `aem-edge-delivery-services:da-auth` for the token.
 - [x] **Step 3:** Remove RefDemo leftovers not used by WKND Fly from `README.md`/`package.json` name only (`@aemxsc/refdemo-da` → `wknd-fly-da`). Keep all blocks (block library needs them).
 - [x] **Step 4:** `npm install`, start `aem up --no-open --forward-browser-logs` in background; `curl http://localhost:3000/` responds.
-- [ ] **Step 5:** Commit `chore: set up wknd-fly-da project`.
+- [x] **Step 5:** Commit `chore: set up wknd-fly-da project`.
 
 ### Task 1: WKND Fly theme
 
@@ -95,10 +95,10 @@
 - Create: `tools/importer/cf-to-da.mjs` (one-off Node script, not served — add `tools/importer/` to `.hlxignore`)
 - Test: `test/flights/flights.test.mjs` (node:test)
 
-- [ ] **Step 1:** Define DA structured-content schemas (da.live form schema) for `flight` (fields: `id, flightFromShortName, flightFromFullName, flightToShortName, flightToFullName, departureTime, arrivalTime, flightClass, flightPrice, bannerimage`) and `promotion` (`title, subtitle, description, bannerimage, ctalabel, ctaurl`) — field names identical to CF names so the importer is a straight copy.
-- [ ] **Step 2:** Write failing test `filterFlights` — `filterFlights([{fromCode:'WAW',toCode:'AMS'},{fromCode:'WAW',toCode:'CDG'}], {from:'waw', to:'AMS'})` returns 1 row; `{to:'CDG'}` returns 1; no match returns `[]`. Run `node --test test/flights` → FAIL.
-- [ ] **Step 3:** Implement `scripts/flights.js`; rerun → PASS.
-- [ ] **Step 4:** Write `cf-to-da.mjs`: reads CF JSON from AEM author (`/content/dam/wknd-fly/en/fragments/<folder>/<name>/jcr:content/data/master.json`, cookie/token passed via env var, never committed), downloads `bannerimage` binaries, PUTs images to DA `/media/` and documents to DA source API (`https://admin.da.live/source/milandevnath-aem/wknd-fly-da/data/...`), writes `/data/airports` sheet from `destination_mapping` (parse `{ code: 'WAW', city: 'Warsaw', country: 'Poland' }` strings). Run it; check 19 flights + 3 promotions + airports in DA.
+- [x] **Step 1:** Define DA structured-content schemas (da.live form schema) for `flight` (fields: `id, flightFromShortName, flightFromFullName, flightToShortName, flightToFullName, departureTime, arrivalTime, flightClass, flightPrice, bannerimage`) and `promotion` (`title, subtitle, description, bannerimage, ctalabel, ctaurl`) — field names identical to CF names so the importer is a straight copy.
+- [x] **Step 2:** Write failing test `filterFlights` — `filterFlights([{fromCode:'WAW',toCode:'AMS'},{fromCode:'WAW',toCode:'CDG'}], {from:'waw', to:'AMS'})` returns 1 row; `{to:'CDG'}` returns 1; no match returns `[]`. Run `node --test test/flights` → FAIL.
+- [x] **Step 3:** Implement `scripts/flights.js`; rerun → PASS.
+- [x] **Step 4:** Write `cf-to-da.mjs`: reads CF JSON from AEM author (`/content/dam/wknd-fly/en/fragments/<folder>/<name>/jcr:content/data/master.json`, cookie/token passed via env var, never committed), downloads `bannerimage` binaries, PUTs images to DA `/media/` and documents to DA source API (`https://admin.da.live/source/milandevnath-aem/wknd-fly-da/data/...`), writes `/data/airports` sheet from `destination_mapping` (parse `{ code: 'WAW', city: 'Warsaw', country: 'Poland' }` strings). Run it; check 19 flights + 3 promotions + airports in DA.
 - [ ] **Step 5:** Preview + publish `/data/**` (bulk preview via admin API); `curl https://main--wknd-fly-da--milandevnath-aem.aem.page/data/flights/query-index.json` → `total: 19`; `/data/airports.json` has the airport rows.
 - [ ] **Step 6:** Commit `feat(data): structured flights, airports, promotions`.
 

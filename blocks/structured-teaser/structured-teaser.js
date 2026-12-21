@@ -32,9 +32,12 @@ function fragmentPath(block) {
 // only valid inside DA, so we normalise to an origin-relative path here and let
 // the browser resolve it against the current aem.page/live host. External
 // absolute delivery URLs are left untouched.
-function resolveImage(value, site) {
-  const raw = String(value || '').trim();
+function resolveImage(value, site, docPath = '/') {
+  // an image field ($ref image schema) arrives as { src, alt } with a
+  // media-bus src relative to the structured-content doc ("./media_x.jpg")
+  const raw = String(value?.src ?? value ?? '').trim();
   if (!raw) return '';
+  if (raw.startsWith('./')) return `${docPath.replace(/[^/]*$/, '')}${raw.slice(2)}`;
   const media = raw.match(/^https?:\/\/(?:www\.)?da\.live\/media#(.*)$/i);
   let path = raw;
   if (media) {
@@ -103,8 +106,8 @@ export default async function decorate(block) {
   const { data } = json;
   const title = data.title || json.metadata?.title || path.split('/').pop();
   const description = data.description || data.subtitle || '';
-  const image = resolveImage(data.bannerimage || data.bannerImage || data.image || '', site);
-  const link = data.ctalink || data.ctaLink || '';
+  const image = resolveImage(data.bannerimage || data.bannerImage || data.image || '', site, path);
+  const link = data.ctalink || data.ctaLink || data.ctaurl || '';
   const label = data.ctalabel || data.ctaLabel || 'Learn more';
 
   const media = div(

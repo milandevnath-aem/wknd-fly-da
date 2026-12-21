@@ -9,6 +9,31 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
 
+## 2026-12-21 — Task 3 (structured data): content in DA, index waits for main
+
+### Changes
+- DA schemas `/.da/forms/schemas/flight.html` and `/promotion.html` (JSON Schema in a code block, Luma's format). Field names = CF field names. `bannerimage` uses the shared image `$ref`, so it is `{ src, alt }` in JSON.
+- DA content (all previewed, 200):
+  - `/data/flights/<cf-name>` ×18, schema `flight`.
+  - `/data/promotions/fragment-{one,two,three}`, schema `promotion`. CTA links mapped from `/content/wknd-sky/language-masters/en/...html` to `/en/...`.
+  - `/data/airports.json` sheet (`code, city, country`), 14 rows, from all 4 `flight-destination-dropdown` CFs, de-duplicated by code.
+- Images: docs reference the AEM **publish** URL (`publish-p35437-e2207568.adobeaemcloud.com/content/dam/...`, public, 200); preview copied them into Media Bus. No `about:error`.
+- JSON via da-sc: `https://da-sc.adobeaem.workers.dev/preview/milandevnath-aem/wknd-fly-da/data/flights/waw-ams-1` (price is a number).
+- `helix-query.yaml`: index `flights` → `/data/flights/query-index.json` with `id, from, fromCode, to, toCode, departureTime, arrivalTime, flightClass, price, image`.
+- `scripts/flights.js`: `fetchFlights()`, `fetchAirports()`, `filterFlights(flights, {from, to})`. Test `test/flights/flights.test.mjs` (4 pass; run `node --test test/flights/flights.test.mjs`, the folder form does not glob on this Node).
+- `tools/importer/cf-export.json` + `cf-to-da.mjs` (re-runnable, `--dry-run`; token from `DA_TOKEN` or `~/.aem/da-token.json`). `tools/importer/*` added to `.hlxignore`.
+- `blocks/structured-teaser`: reads image objects (`{ src }`, `./media_…` resolved against the doc folder) and `ctaurl`.
+
+### Decisions
+- **D20** CF export done in the user's signed-in AEM author session (browser `fetch` of `master.json`), saved as `cf-export.json`, instead of the importer calling AEM with a token. Why: no AEM token on disk; the data is small (6 KB) and now versioned. `@LastModifiedBy` metadata (editor emails) dropped.
+- **D21** Not migrated: CF `waw-tqo-1-1` (broken test data: id " waw-tqo-1", from " waw"). So 18 flights, not 19. CF `waw-waw-1/2` kept under their CF names although they are WAW→TQO and TQO→WAW.
+- **D22** Images via AEM publish URLs sideloaded on preview, not uploaded to DA `/media`. Why: fewer steps; Media Bus keeps its own copy. Risk: if the AEM env is removed, re-preview would fail; upload to `/media` then.
+
+### Pending
+- Index: `helix-query.yaml` is read from `main`, so `/data/flights/query-index.json` stays 404 until this branch is merged, then re-preview `/data/flights/*` and check `total: 18`.
+- Teaser change can only be checked on aem.page (it resolves the site from the host).
+- Publish `/data/**` to live with go-live (Task 8).
+
 ## 2026-12-21 — Task 2 (header, footer) done
 
 ### Changes

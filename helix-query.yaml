@@ -1,0 +1,38 @@
+version: 1
+
+indices:
+  flights:
+    include:
+      - '/data/flights/**'
+    target: /data/flights/query-index.json
+    properties:
+      id:
+        select: div > div > div:has(#id) > div:last-child
+        value: textContent(el)
+      from:
+        select: div > div > div:has(#flightfromfullname) > div:last-child
+        value: textContent(el)
+      fromCode:
+        select: div > div > div:has(#flightfromshortname) > div:last-child
+        value: textContent(el)
+      to:
+        select: div > div > div:has(#flighttofullname) > div:last-child
+        value: textContent(el)
+      toCode:
+        select: div > div > div:has(#flighttoshortname) > div:last-child
+        value: textContent(el)
+      departureTime:
+        select: div > div > div:has(#departuretime) > div:last-child
+        value: textContent(el)
+      arrivalTime:
+        select: div > div > div:has(#arrivaltime) > div:last-child
+        value: textContent(el)
+      flightClass:
+        select: div > div > div:has(#flightclass) > div:last-child
+        value: textContent(el)
+      price:
+        select: div > div > div:has(#flightprice) > div:last-child
+        value: textContent(el)
+      image:
+        select: head > meta[property="og:image"]
+        value: attribute(el, "content")

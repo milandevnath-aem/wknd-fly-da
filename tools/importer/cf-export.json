@@ -1,0 +1,61 @@
+{
+  "source": "author-p35437-e2207568 /content/dam/wknd-fly/en/fragments, exported 2026-12-21 (master variation, @-metadata dropped)",
+  "flightFields": ["id", "flightFromShortName", "flightFromFullName", "flightToShortName", "flightToFullName", "departureTime", "arrivalTime", "flightClass", "flightPrice", "bannerimage"],
+  "flights": [
+    ["waw-ams-1", "WAW-AMS-1", "WAW", "Warsaw", "AMS", "Amsterdam", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/netherlands-col1.jpg"],
+    ["waw-ams-2", "WAW-AMS-2", "WAW", "Warsaw", "AMS", "Amsterdam", "8:30 AM", "6:45 PM", "Business", 625, "/content/dam/wknd-fly/en/images/netherlands-flight1.jpg"],
+    ["waw-cdg-1", "WAW-CDG-1", "WAW", "Warsaw", "CDG", "Paris", "11:00 AM", "9:15 PM", "Standard", 590, "/content/dam/wknd-fly/en/images/france-hero.jpg"],
+    ["waw-cun-1", "WAW-CUN-1", "WAW", "Warsaw", "CUN", "Cancún", "1:00 PM", "2:00 PM", "Standard", 120, "/content/dam/wknd-fly/en/images/240_F_281135225_yvl9J8EtB52Ia5YAFIMPrEsNISH6pOTe.jpg"],
+    ["waw-del-1", "WAW-DEL-1", "WAW", "Warsaw", "DEL", "Delhi", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/1000_F_222315662_asJtxPM7cwugZWB2dKbFJg7xsmvYKjvk.jpg"],
+    ["waw-hnd-1", "WAW-HND-1", "WAW", "Warsaw", "HND", "Tokyo", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/japan-col1.jpg"],
+    ["waw-jfk-1", "WAW-JFK-1", "WAW", "Warsaw", "JFK", "New York", "9:00 AM", "1:30 PM", "Standard", 450, "/content/dam/wknd-fly/en/images/usa-col1.jpg"],
+    ["waw-jfk-2", "WAW-JFK-2", "WAW", "Warsaw", "JFK", "New York", "3:00 PM", "7:30 PM", "Business", 480, "/content/dam/wknd-fly/en/images/usa-col1.jpg"],
+    ["waw-las-1", "WAW-LAS-1", "WAW", "Warsaw", "LAS", "Las Vegas", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/las-vegas-col1.jpg"],
+    ["waw-lhr-1", "WAW-LHR-1", "WAW", "Warsaw", "LHR", "London", "2:00 PM", "11:30 PM", "Standard", 720, "/content/dam/wknd-fly/en/images/240_F_213657501_Wm6Avpv6dSqw8k5crkHwR57jXBpZR1ao.jpg"],
+    ["waw-lhr-2", "WAW-LHR-2", "WAW", "Warsaw", "LHR", "London", "6:00 AM", "3:30 PM", "Standard", 650, "/content/dam/wknd-fly/en/images/united-kingdom/240_F_211353580_PmDaRwSfuIZJMF3FIGKDqJ12Zcdh0h2G.jpg"],
+    ["waw-mbj-1", "WAW-MBJ-1", "WAW", "Warsaw", "MBJ", "Montego Bay", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/240_F_113604536_p8Koxo80FEJCFUwgVEfr7Nr59WHyWx2B.jpg"],
+    ["waw-ord-1", "WAW-ORD-1", "WAW", "Warsaw", "ORD", "Chicago", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/chicago-col1.jpg"],
+    ["waw-sfr-1", "WAW-SFR-1", "WAW", "Warsaw", "SFR", "San Francisco", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/usa-col2.jpg"],
+    ["waw-tqo-1", "WAW-TQO-1", "WAW", "Warsaw", "TQO", "Tulum", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/Bv1LKIfKB-cmp-aKTjUoX5Xj-src.jpeg"],
+    ["waw-txl-1", "WAW-TXL-1", "WAW", "Warsaw", "TXL", "Berlin", "5:15 PM", "3:30 AM", "Standard", 550, "/content/dam/wknd-fly/en/images/240_F_240928058_fcgjwam2IqWHQb3Fu6fCRZzooriArRtN.jpg"],
+    ["waw-waw-1", "WAW-TQO-1", "WAW", "Warsaw", "TQO", "Tulum", "10:00 AM", "8:15 PM", "Standard", 680, "/content/dam/wknd-fly/en/images/240_F_91108597_Sic5O92gNUaqprGw2avFvijEkzzhSMNk.jpg"],
+    ["waw-waw-2", "TQO-WAW-2", "TQO", "Tulum", "WAW", "Warsaw", "2:00 PM", "10:15 PM", "Business", 720, "/content/dam/wknd-fly/en/images/240_F_91108597_Sic5O92gNUaqprGw2avFvijEkzzhSMNk.jpg"]
+  ],
+  "skipped": {
+    "waw-tqo-1-1": "test data with broken fields (id ' waw-tqo-1', from ' waw')",
+    "models": ["brand-theme", "mobile-app-theme", "dynamic-media-template-model", "mobile-configurations"]
+  },
+  "airports": [
+    ["WAW", "Warsaw", "Poland"], ["LHR", "London", "United Kingdom"], ["CDG", "Paris", "France"],
+    ["ORD", "Chicago", "United States"], ["LAS", "Las Vegas", "United States"], ["JFK", "New York", "United States"],
+    ["SFR", "San Francisco", "United States"], ["MBJ", "Montego Bay", "Jamaica"], ["AMS", "Amsterdam", "Netherlands"],
+    ["TXL", "Berlin", "Germany"], ["HND", "Tokyo", "Japan"], ["CUN", "Cancún", "Mexico"], ["DEL", "Delhi", "India"],
+    ["TQO", "Tulum", "Mexico"]
+  ],
+  "promotions": {
+    "fragment-one": {
+      "title": "Join WKND Fly Club",
+      "subtitle": "Introducing WKND Fly Club",
+      "description": "The new and improved flight loyalty program. Whether you're a seasoned traveler or just starting to explore the world, WKND Fly Club is the perfect program for you. With WKND Fly Club, every flight you take earns you points that can be redeemed for exciting rewards, including free flights, upgrades, and more. Plus, as a WKND Fly Club member, you'll enjoy exclusive benefits and perks like priority boarding, extra baggage allowance, and access to airport lounges.",
+      "bannerimage": "/content/dam/wkndfly-template/en/images/homepage/image4.jpg",
+      "ctalabel": "Check Now",
+      "ctaurl": "/content/wknd-sky/language-masters/en/wknd-club.html"
+    },
+    "fragment-two": {
+      "title": "Lorem Ipsum",
+      "subtitle": "What is it?",
+      "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      "bannerimage": "/content/dam/wknd-fly/en/images/image2.jpg",
+      "ctalabel": "Check Now",
+      "ctaurl": "/content/wknd-sky/language-masters/en"
+    },
+    "fragment-three": {
+      "title": "Lorem Ipsum",
+      "subtitle": "What is it?",
+      "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      "bannerimage": "/content/dam/wknd-fly/en/images/image2.jpg",
+      "ctalabel": "Check Now",
+      "ctaurl": "/content/wknd-sky/language-masters/en"
+    }
+  }
+}
