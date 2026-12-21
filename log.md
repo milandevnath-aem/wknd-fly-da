@@ -44,6 +44,31 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-21 — Task 6 (content migration)
+
+### Changes
+- New importer `tools/importer/pages-to-da.py` (Python + lxml, not served): reads the source page's `.plain.html` (the source is EDS too), maps each xwalk block to our DA block, writes DA HTML, PUTs it to DA and previews. `--dry-run --out DIR` writes the HTML only. Token from `~/.aem/da-token.json`, never written.
+  - Mapping: `hero` → `Hero (left|right[, short])` from its `image-background-text-*` / `500px` props; `cards` → `Cards` / `Cards (icons)` (CTA style `cta-button` = bold link, empty rows dropped, an image-less text "card" → default content); offer rows (`fly-img`, 2 images + card) → `Columns (offer)`; `columns` kept; `content-fragment` → `Structured Teaser` `/data/promotions/<name>`; `flight-search` → `Flight Search` in a `dark` section; `flights` → `Flights` (slug picks the destination); `join-us` / `sign-in` / `user-registration` / `checkout` → `Form (<variant>)` with Harshal's form URL (checkout gets `Trip Summary` first); `search` → `Search`.
+  - Section metadata: `bg-light` → `light`, `sec-alignment center` → `center`, `sec-item-widths 60,40 / 40,60` → `split-60-40` / `split-40-60`; other xwalk props dropped. Headings in blocks: h1 → h2.
+  - Page metadata from the source head: `title`, `description`, `image` (og:image) + `theme | wknd-fly-theme`.
+- Content in DA, all previewed (31 pages): batch A `/index`; B `/en/{destinations,special-offers,travel-info,wknd-club}`; C 13 destinations; D 3 articles; E `/en/{sign-in,registration,checkout,confirmation,flights}`; F `/en/{baggage-and-travel-fees,covid-19-requirements,terms-and-conditions}`, `/en/destinations/united-states/us-travel-req`; G `/en/search`, sheets `/placeholders` (site-name, hostname = our AEM author, search and breadcrumb labels) and `/redirects` (`/web/wknd-fly/wknd-club` → `/en/wknd-club`, 301 checked).
+- Theme section 3: section styles `center`, `split-60-40` (content width, 3fr/2fr, gap 24) and `split-40-60` (full width, image fills its column), side by side from 900px.
+
+### Decisions
+- **D28** Articles (`europian-destination`, `adrenaline-rush`, `culinary-passport`) get no `Flights` block. Why: the source block there has no destination and shows "No flights found".
+- **D29** Images are sideloaded on preview from the source's own media URLs (`wknd-fly.adobedemosystem.com/.../media_*.jpg`), like D22. Risk: if the source site goes away before a re-preview, images fail; Media Bus keeps the copies already taken.
+- **D30** `/en/confirmation` = `Trip Summary` only. Why: the source confirmation block reads the booking made at checkout submit, which is not wired (Task 5 open item).
+- **D31** Not migrated: `/en/my-trips`, `/en/flight-status`, `/en/airport-info` — they 404 on the source.
+- **D32** Page text kept as on the source, including pages with no h1 (destinations, articles, legal) and two h1s on `/en/special-offers`. Left for Task 8 (SEO/a11y).
+
+### Checks
+- Home vs source at 1440: flight search band, hero, cards, teaser, offer row as built in Task 4.
+- All 31 pages in the browser (aem.page): theme on, every block `loaded`, 0 broken images.
+- WKND Club split: text x144 w667 + form w445 (source 682/454). Sign-in: image x0 w560 full height + form w840 (source 570/855).
+- Link check: every href on all pages + nav/footer → 200, except the 4 form links, which the pipeline makes relative (`/forms/...`); the form block still loads them from `luma-site` (200, form rendered).
+- Console: `/config/placeholders.json` 404 (optional RefDemo theme JSON, harmless); forms log a CORS error on AEM Publish prefill (`/adobe/forms/af/data/...`) — form renders; same gap as submit.
+- `/en/search` has the block but no site index yet (Task 7).
+
 ## 2026-12-21 — Task 5 pushed and merged to main
 
 - `main` fast-forwarded to `879657d` and pushed over HTTPS (D23). Code Sync serves `blocks/form/form.js`, `functions.js`, `blocks/trip-summary/*`, `scripts/form-data-layer.js` and theme section 7 on aem.page; old `blocks/form/form-fields.js` now 404.

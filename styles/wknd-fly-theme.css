@@ -8,7 +8,7 @@
  *
  *   1. tokens: brand colors and the type scale, as the base's own custom properties
  *   2. default content: paragraphs, links, buttons
- *   3. sections: section style "dark" (navy band, e.g. behind the flight search)
+ *   3. sections: section styles "dark" (navy band), "center", "split-60-40", "split-40-60"
  *   4. footer: navy, logo and links on one row, copyright below
  *   5. header: white bar, black links, outlined "Sign in" (the sign-in link in the nav tools)
  *   6. blocks: hero (left, right, short), structured teaser, cards (default, icons), columns (offer, image rows)
@@ -97,6 +97,49 @@ body.wknd-fly-theme main .section.dark {
 
 body.wknd-fly-theme main .section.dark :is(h1, h2, h3, h4, h5, h6, p, a:not(.button)) {
   color: #fff;
+}
+
+/* "style | center": centred text (source sec-alignment center) */
+body.wknd-fly-theme main .section.center .default-content-wrapper {
+  text-align: center;
+}
+
+/* "style | split-60-40" / "split-40-60": the section's two parts side by side from 900px.
+   60-40 stays in the content width (text + form, WKND Club); 40-60 is full width with
+   the image filling its column (sign-in). Phones and tablets stack. */
+@media (width >= 900px) {
+  body.wknd-fly-theme main .section:is(.split-60-40, .split-40-60) {
+    display: grid;
+    gap: 24px;
+  }
+
+  body.wknd-fly-theme main .section:is(.split-60-40, .split-40-60) > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.wknd-fly-theme main .section.split-60-40 {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  body.wknd-fly-theme main .section.split-40-60 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding: 0;
+  }
+
+  body.wknd-fly-theme main .section.split-40-60 > .default-content-wrapper :is(p, picture, img) {
+    height: 100%;
+    margin: 0;
+  }
+
+  body.wknd-fly-theme main .section.split-40-60 > .default-content-wrapper img {
+    width: 100%;
+    object-fit: cover;
+  }
 }
 
 /* ---- 4. footer ---- */

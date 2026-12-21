@@ -163,9 +163,9 @@ Use skill `aem-edge-delivery-services:page-import` per page, output DA HTML via 
 | F Text/legal | `/en/baggage-and-travel-fees`, `/en/covid-19-requirements`, `/en/destinations/united-states/us-travel-req`, `/en/terms-and-conditions`, `/en/airport-info` |
 | G System | `/placeholders` sheet (site-name, `no-flights`, …), `/redirects` sheet (`/web/wknd-fly/wknd-club → /en/wknd-club`), `/en/search` |
 
-- [ ] **Step 1:** Do batch A end-to-end (import → DA → preview → compare); fix blocks before batching the rest.
-- [ ] **Step 2:** Batches B–G; after each batch bulk-preview and run a link check (`curl` every `href` on previewed pages → no 404).
-- [ ] **Step 3:** Log each batch (pages, issues) in `log.md`.
+- [x] **Step 1:** Do batch A end-to-end (import → DA → preview → compare); fix blocks before batching the rest.
+- [x] **Step 2:** Batches B–G; after each batch bulk-preview and run a link check (`curl` every `href` on previewed pages → no 404).
+- [x] **Step 3:** Log each batch (pages, issues) in `log.md`.
 
 ### Task 7: Block library, indexes, SEO
 
