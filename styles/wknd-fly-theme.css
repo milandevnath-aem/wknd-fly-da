@@ -312,15 +312,17 @@ body.wknd-fly-theme main .structured-teaser .button.primary::after {
 @media (width >= 900px) {
   body.wknd-fly-theme main .structured-teaser {
     grid-template-columns: 1fr 1fr;
-    height: 400px;
+    min-height: 400px;
   }
 
   body.wknd-fly-theme main .structured-teaser .structured-teaser-media {
+    position: relative;
     align-self: stretch;
-    overflow: hidden;
   }
 
   body.wknd-fly-theme main .structured-teaser .structured-teaser-media img {
+    position: absolute;
+    inset: 0;
     aspect-ratio: auto;
   }
 

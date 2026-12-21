@@ -9,6 +9,11 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | — | none open | | |
 
+## 2026-12-21 — Task 4 pushed and merged to main
+
+- `main` fast-forwarded to the Task 4 commits and pushed over HTTPS (D23). Code Sync served `blocks/flights`, `blocks/flight-search` and theme section 6 on aem.page.
+- Teaser checked on aem.page `/drafts/task3-test` with the real promotion: its text is longer than one 400px box, which hid the CTA. Fix: teaser is `min-height: 400px` and the image fills the row. Pushed in the same merge.
+
 ## 2026-12-21 — Task 4 (site blocks and variants)
 
 ### Changes
