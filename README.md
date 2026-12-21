@@ -1,18 +1,23 @@
-# RefDemo 2.0 - Document Authoring
+# WKND Fly - Document Authoring
 
-This repository is the Document Authoring (DA) reference demo framework for
-Adobe Experience Manager Edge Delivery Services. It combines the AEM
-boilerplate structure with DA-specific blocks and tools for testing and
-demonstrating authoring workflows.
+WKND Fly airline demo site on AEM Edge Delivery Services with Document Authoring (DA),
+migrated from https://wknd-fly.adobedemosystem.com/. Built on the
+[RefDemo-DA](https://github.com/AEMXSC/RefDemo-DA) framework.
+
+Migration plan: `docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md`.
+Changes and decisions: `log.md`.
 
 ## Environments
 
-- Preview: https://main--refdemo-da--aemxsc.aem.page/
-- Live: https://main--refdemo-da--aemxsc.aem.live/
-- Repository: https://github.com/AEMXSC/RefDemo-DA
+- Preview: https://main--wknd-fly-da--milandevnath-aem.aem.page/
+- Live: https://main--wknd-fly-da--milandevnath-aem.aem.live/
+- DA: https://da.live/#/milandevnath-aem/wknd-fly-da
+- Repository: https://github.com/milandevnath-aem/wknd-fly-da
+- AEM Forms (published to Edge Delivery through `harshal759/luma-site`):
+  `https://main--luma-site--harshal759.aem.page/forms/wknd-fly-forms/<form>`
 
-Feature branch URLs use `https://<branch>--refdemo-da--aemxsc.aem.page/`
-and `https://<branch>--refdemo-da--aemxsc.aem.live/`.
+Feature branch URLs use `https://<branch>--wknd-fly-da--milandevnath-aem.aem.page/`
+and `https://<branch>--wknd-fly-da--milandevnath-aem.aem.live/`.
 
 ## Documentation
 

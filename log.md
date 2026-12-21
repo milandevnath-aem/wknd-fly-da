@@ -1,0 +1,77 @@
+# WKND Fly DA migration log
+
+Track of changes and decisions. Newest entry on top. Each entry: date, what changed / was decided, why, links.
+Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md)
+
+## Open decisions
+
+| ID | Question | Recommendation | Status |
+|---|---|---|---|
+| D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
+
+## 2026-12-21 — DA linked to AEM (LiveEX3, p35437)
+
+- **D13** DA org `milandevnath-aem` is linked to AEM author `https://author-p35437-e2207568.adobeaemcloud.com` (Adobe IMS org LiveEX3, `@adobeliveex3`), the same way Harshal's `harshal759` org is for Luma. Org config sheet `https://da.live/config#/milandevnath-aem/` (`data` sheet), saved:
+
+  | key | value |
+  |---|---|
+  | `aem.repositoryId` | `author-p35437-e2207568.adobeaemcloud.com` |
+  | `editor.path` | `/milandevnath-aem/wknd-fly-da/data=https://da.live/form#` |
+
+  - `aem.repositoryId` turns on the AEM Assets browser in the DA editor; site `wknd-fly-da` shows it as "Inherited from org" (Config → Integrations → AEM Assets). Other AEM Assets options left at default, as in Luma.
+  - `editor.path` opens documents under `/data` (flights, promotions — D3) in the DA structured-content form editor.
+  - Not set: `editor.path` to Universal Editor (`experience.adobe.com/#/@adobeliveex3/aem/editor/canvas/...`) — Harshal uses that only for xwalk sites; ours is DA-authored.
+- **Access caveat**: the asset browser signs in with the author's own Adobe ID. The admin.hlx.page profile shows owner org `09FD31525E3D92E70A495F96@AdobeOrg` (DEPT), so the author needs a profile in the LiveEX3 org with AEM Assets access on p35437 (the account already reaches that author in Chrome). To check when the first page is authored (Task 6): open a doc, AEM Assets panel → pick LiveEX3 → browse `/content/dam/wknd-fly`.
+- Preview/publish status for `/` (pasted from admin.hlx.page): preview and live 404 (no content yet); the signed-in user has read/write/delete on preview, live and code.
+
+## 2026-12-21 — Task 0 (setup) done
+
+### Checks
+- **Code Sync** works: `https://main--wknd-fly-da--milandevnath-aem.aem.page/scripts/scripts.js` → 200. No content previewed yet (`/` and `/nav.plain.html` → 404).
+- **DA**: signed in at da.live (Chrome). Site `milandevnath-aem/wknd-fly-da` exists, is empty, and its Config page opens (no blocks library yet → Task 7, "Set up blocks" creates `/docs/library/blocks.json`). Preview of `/` reports `failed to load /index.md from content-bus: 404` — consistent with no previewed content; the DA → preview link is proven when the first page previews (Task 2/6).
+- **Security note**: DA warns "This organization is considered a public sandbox" — `milandevnath-aem` has no authorization set, so anyone can edit its content. Not changed. Securing is optional (no effect on preview/publish, forms or code). **D12**: deferred to handover (Task 8): then set `da.live/config/permissions#/milandevnath-aem/` rows CONFIG write + `/ + **` write for the owner plus every teammate who needs DA access (comma-separated emails or `{orgId}/{group}`).
+- **Lint**: `npm run lint` fails on code inherited from RefDemo-DA, not on our changes: CRLF line endings from the Windows checkout (`core.autocrlf=true`, no `.gitattributes`), vendor bundles `scripts/at-lsig.js` and `deps/lit/dist/index.js` (not in `.eslintignore`), plus `tools/*` and `blocks/promotion`. Decision **D11**: leave the inherited debt alone; every file we add or change must lint clean (`npx eslint <files>`). Revisit with a `.gitattributes` (`* text=auto eol=lf`) and `.eslintignore` entries if the PR check needs a clean full lint.
+- **Dev server**: `npx -y @adobe/aem-cli up --no-open --forward-browser-logs` → `http://localhost:3000`, proxying the `main` preview.
+
+### Decisions
+- **D2 (revised at user request: reuse the AEM forms Harshal published)** No new forms repo. All five WKND forms are already published to Edge Delivery preview through `harshal759/luma-site` (its `paths.json` maps `/content/forms/af/:/forms/`, `af-forms` index, CORS `Access-Control-Allow-Origin: *`):
+  - `https://main--luma-site--harshal759.aem.page/forms/wknd-fly-forms/{join-us,sign-in,create-account,checkout,flight-search}` → 200 each
+  - `.aem.live` → 404 for all (not published to live yet; needed before our site goes live)
+  - join-us definition: fields heading, firstName, lastName, email, phone, consent, submitButton; `customFunctionsPath` `/blocks/form/functions.js`; REST submit `https://httpbin.org/post`.
+  - Our `blocks/form` will be the AEM Forms block from `harshal759/luma-aem-forms` and must ship a `functions.js` at `/blocks/form/functions.js`.
+  - The earlier choice of a new `milandevnath-aem/wknd-fly-forms` repo is dropped.
+- **Task 3 note**: structured content in DA needs org config `editor.path | /milandevnath-aem/wknd-fly-da/data=https://da.live/form#` (pattern from README "Content Assistant structured content").
+
+### Changes
+- `package.json`: name `wknd-fly-da`, description, repo URLs → `milandevnath-aem/wknd-fly-da`.
+- `README.md`: title, intro, environments (preview/live/DA/forms URLs).
+- `npm install` (package-lock name updated).
+
+## 2026-12-21 — Inventory and plan
+
+### Inventory
+
+- **Source site** `https://wknd-fly.adobedemosystem.com/` is itself EDS (xwalk, Universal Editor), content from AEM author `p189874-e1977911`. Body class `fly-theme`. Only `en` published; home is `/`, other pages `/en/...`. No sitemap/query-index.
+- **Target AEM** `author-p35437-e2207568` has a copy at `/content/wknd-fly/language-masters/en` (41 pages incl. nav/footer/placeholders), EDS config → `harshal759/wknd-fly`.
+- **Source block code**: `harshal759/wknd-fly` (`flights`, `flight-search`, `content-fragment`, `join-us`, `sign-in`, `checkout`, `confirmation`, `create-account`, `map`, `decisioning-container`, `content-card`; theme `styles/industry-specific/fly-theme/fly-theme.css`).
+- **Blocks per page (AEM)**: home = flight-search, hero, cards, contentfragment, decisioning-container, content-card; destinations/* = flights, columns; wknd-club = hero, cards, join-us; sign-in, registration (create-account), checkout, confirmation, map, search.
+- **AEM Forms** (exist): `/content/forms/af/wknd-fly-forms/{join-us,sign-in,create-account,checkout,flight-search}`; forms folder has no EDS config yet. Source site's join-us/sign-in use form JSON hard-coded in block JS, not these forms.
+- **Content fragments** (`/content/dam/wknd-fly/en/fragments`): `flight-details` ×19 (fields id, flightFrom/ToShortName, flightFrom/ToFullName, departureTime, arrivalTime, flightClass, flightPrice, bannerimage), `flight-destination-dropdown` ×4 (`destination_mapping` list of `{code, city, country}`), `cta` promotions ×3 (title, subtitle, description, bannerimage, ctalabel, ctaurl), `brand-theme` ×2, `mobile-app-theme`, `mobile-configurations`, `dynamic-media-template-model`. Source fetched them via GraphQL persisted queries + I/O Runtime proxies.
+- **Theme tokens**: accent `#1979c3`, text `#131313`, light `#f6f6f6`, link hover `#9a3412`, button radius 25px, Adobe Clean fonts, header/footer white.
+- **This repo** (RefDemo-DA fork): has hero, cards, columns, tabs, accordion, carousel, teaser, structured-teaser (already reads DA structured content via `da-sc.adobeaem.workers.dev`), promotion, quote, table, embed, video, fragment, search, modal, form (sheet-based boilerplate). `scripts.js` already loads a theme-token JSON from config `theme` and sets body class from metadata `theme`.
+- **Luma reference** (`harshal759/luma-aem-forms`): theme = `styles/luma-theme.css` `@import`ed in `styles.css`, scoped `body.luma-theme`; AEM Forms block reads form URL from link `title`; product data = DA structured content `/products-structured-content/**` + `helix-query.yaml` index + `scripts/products.js`.
+
+### Decisions
+
+- **D1** Theme name `wknd-fly-theme` (request said `wknd-fly-thme` in one place — typo). File `styles/wknd-fly-theme.css`, `@import`ed from `styles.css`, all selectors under `body.wknd-fly-theme`; each page's Metadata block carries `theme | wknd-fly-theme`. Why: same pattern as Luma, one file owns the brand.
+- **D3** CF data → DA: flights and promotions as DA structured-content docs (`/data/flights/*`, `/data/promotions/*`), airports as DA sheet `/data/airports.json`; flights indexed via `helix-query.yaml`. Field names kept identical to the CF fields so the import is a straight copy. Why: no runtime dependency on AEM/I/O Runtime; follows Luma products pattern; promotions reuse existing `structured-teaser` block.
+- **D4** Not migrated: `brand-theme` / `mobile-app-theme` / `mobile-configurations` / `dynamic-media-template` CFs. Why: brand look lives in `wknd-fly-theme.css`; mobile CFs serve the mobile app, not the site. Revisit if runtime theme switching is wanted (scripts.js already supports a theme JSON via config `theme`).
+- **D6** Language switcher dropped; only `en`. Why: source fr/es/de/ja all 404.
+- **D7** `/en/map` skipped. Why: not linked from nav/footer. Add later if needed.
+- **D8** Target/martech blocks (`decisioning-container`, `content-card`) and Launch skipped. Why: out of scope of content migration; source loads a Launch dev build.
+- **D9** URLs kept identical to source (home `/`, rest `/en/...`), nav/footer at `/nav`, `/footer`.
+- **D10** UE instrumentation and `_*.json` component models not ported into new blocks. Why: DA authoring doesn't use them.
+
+### Changes
+
+- Added plan `docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md` and this log. No code changed yet.

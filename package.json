@@ -1,8 +1,8 @@
 {
-  "name": "@aemxsc/refdemo-da",
+  "name": "wknd-fly-da",
   "private": true,
   "version": "1.3.0",
-  "description": "Starter project for Adobe Helix",
+  "description": "WKND Fly site on AEM Edge Delivery Services with Document Authoring",
   "scripts": {
     "lint:js": "eslint .",
     "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\"",
@@ -16,14 +16,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aemxsc/refdemo-da.git"
+    "url": "git+https://github.com/milandevnath-aem/wknd-fly-da.git"
   },
   "author": "Adobe",
   "license": "Apache License 2.0",
   "bugs": {
-    "url": "https://github.com/aemxsc/refdemo-da/issues"
+    "url": "https://github.com/milandevnath-aem/wknd-fly-da/issues"
   },
-  "homepage": "https://github.com/aemxsc/refdemo-da#readme",
+  "homepage": "https://github.com/milandevnath-aem/wknd-fly-da#readme",
   "devDependencies": {
     "@babel/eslint-parser": "7.28.6",
     "eslint": "8.57.1",
