@@ -44,6 +44,12 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-21 — Task 8 pushed, pages republished, live re-measured
+
+- `main` at `19aff9e`; republished `/index`, `/en/special-offers`, `/en/wknd-club`, `/en/checkout` (headings h2 on live).
+- Lighthouse mobile, live, after: Accessibility 100 / 100 / 100 (home / France / WKND Club, was 98 / 100 / 98); Best Practices 100 / 100 / 96 (was 96 / 96 / 96; WKND Club keeps the AEM Publish prefill CORS error, Task 5); SEO 61 / 69 / 69 unchanged (noindex on `*.aem.live`).
+- Trace home (mobile, Slow 4G, CPU ×4): LCP 3.29 s (was 3.46 s), CLS 0. Hero image requested at 0.92 s (was 2.79 s); the rest is render delay (2.36 s): the hero section is shown only after section 1 (flight search JS + CSS) and the hero's own JS + CSS load, one after the other. Next step if needed: put the hero in section 1 or inline its CSS; not done.
+
 ## 2026-12-21 — Task 8 (QA, performance, a11y, handover)
 
 ### Checks run
@@ -71,7 +77,7 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - **D37** Accepted differences: at 375 px the home offer row stacks its two images full width (source: two narrow images beside the text); home section intro "Looking for inspiration?" is an h2 now (was h4), slightly larger.
 
 ### Not verified yet
-- These fixes are local until pushed; live Lighthouse/trace numbers after the push are still to be taken. The 4 re-imported pages are on preview, not yet republished to live.
+- Done: pushed, republished and re-measured (see entry above).
 - DA org security (plan step 6, D12) not done: needs the owner's decision on who gets access.
 
 ## Handover
