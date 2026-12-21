@@ -9,6 +9,38 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | D5 | Flight search: AEM form or custom block? | Try the existing AEM form `flight-search` first (airport options from `/data/airports.json` via a custom function); fall back to porting the source `flight-search` block if autocomplete/redirect can't be done in the form. | open |
 
+## 2026-12-21 — Task 2 (header, footer): code done, DA content pending
+
+### Changes
+- `styles/wknd-fly-theme.css` sections 4 (footer) and 5 (header). `header.js`, `footer.js` and their CSS are unchanged.
+  - Header: white bar 71px, logo 36.5px high, nav links black 18px with the accent underline on hover, tools = search icon + "Sign in" outlined (0.8px `rgb(0 0 0 / 40%)`, radius 4px, padding 10px, Adobe Clean Bold 16px), hamburger/close icon black, mobile menu white.
+  - Footer: navy `#01153a` (the source footer is navy, not white as the first inventory said), row 1 = logo | links (50/50 from 900px), row 2 = copyright 15px Adobe Clean Light, 35% wide from 900px.
+- `drafts/nav.plain.html`, `drafts/footer.plain.html`, `drafts/media/wknd-fly-logo.png` (653×237, 9 KB), `drafts/media/wknd-fly-logo-white.png` (6 KB): the content to create in DA as `/nav` and `/footer`. `drafts/theme-test.html` points at them with metadata `nav`/`footer`.
+
+### DA content model (author contract)
+- `/nav`: section 1 = linked logo image (link `/`); section 2 = bullet list of links (Destinations, Travel Info, Special Offers, WKND Club); section 3 = one paragraph with `:search:` icon linked to `/en/search` and a link "Sign in" → `/en/sign-in`.
+- `/footer`: section 1 = white logo paragraph + paragraph of links (Home, Destinations, Travel Info, Special Offers, WKND Club); section 2 = copyright paragraph.
+
+### Decisions
+- **D17** Header search = icon link to `/en/search` (a page with the `search` block), not the source's overlay search. Why: the source overlay needs custom header JS; a link keeps `header.js` stock. Revisit if an inline search box is wanted.
+- **D18** Language switcher not built (D6). Footer links stay visible on mobile (the source hides them); better for navigation.
+- **D19** No generic `sec-item-widths` section metadata yet: the footer layout is in the theme. Add it in Task 4 if the home page (20/20/60) needs it.
+
+### Verification (localhost, 1280px vs source at 1280px)
+| | source | ours |
+|---|---|---|
+| nav bar | #fff, 71px | #fff, 71px |
+| logo | 100×36.5 | 101×36.5 |
+| nav links | #000, 18px Adobe Clean 500 | same |
+| Sign in | 67×41, 0.8px rgba(0,0,0,.4), radius 4px | 67×41, same |
+| footer | rgb(1,21,58), links start at x≈656 | rgb(1,21,58), x=644 |
+| copyright | 15px Adobe Clean Light, lh 24px, 378px | same, 398px |
+- 375px: hamburger and close icon black, menu opens white with black links, Escape closes it, no horizontal scroll, footer stacks.
+- `npx stylelint styles/wknd-fly-theme.css` clean.
+
+### Pending
+- Create `/nav` and `/footer` in DA and upload the two logos, then preview. Needs a DA token: `npx github:adobe-rnd/da-auth-helper token` was blocked by the session's permission check and needs the user's approval (or the docs can be created by hand in da.live).
+
 ## 2026-12-21 — Task 1 (theme) done
 
 ### Changes

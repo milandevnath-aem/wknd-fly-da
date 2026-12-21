@@ -9,8 +9,10 @@
  *   1. tokens: brand colors and the type scale, as the base's own custom properties
  *   2. default content: paragraphs, links, buttons
  *   3. sections: section style "dark" (navy band, e.g. behind the flight search)
+ *   4. footer: navy, logo and links on one row, copyright below
+ *   5. header: white bar, black links, outlined "Sign in" (the sign-in link in the nav tools)
  *
- * Header, footer and block looks are added by the tasks that build them (plan Tasks 2, 4, 5).
+ * Block looks are added by the tasks that build them (plan Tasks 4, 5).
  */
 
 /* ---- 1. tokens ---- */
@@ -93,4 +95,101 @@ body.wknd-fly-theme main .section.dark {
 
 body.wknd-fly-theme main .section.dark :is(h1, h2, h3, h4, h5, h6, p, a:not(.button)) {
   color: #fff;
+}
+
+/* ---- 4. footer ---- */
+
+body.wknd-fly-theme footer {
+  background-color: var(--wknd-navy);
+}
+
+body.wknd-fly-theme footer .footer p {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+body.wknd-fly-theme footer .footer a {
+  margin-right: 4px;
+  font-size: 16px;
+}
+
+body.wknd-fly-theme footer .footer .section:first-child .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (width >= 900px) {
+  body.wknd-fly-theme footer .footer .section:last-child p {
+    max-width: 35%;
+  }
+
+  body.wknd-fly-theme footer .footer .section:first-child .default-content-wrapper {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  body.wknd-fly-theme footer .footer .section:first-child .default-content-wrapper > p {
+    flex: 1 1 50%;
+  }
+}
+
+/* ---- 5. header ---- */
+
+body.wknd-fly-theme header .nav-wrapper {
+  background-color: #fff;
+  color: var(--nav-text-color);
+}
+
+body.wknd-fly-theme header nav,
+body.wknd-fly-theme header nav[aria-expanded='true'] {
+  min-height: 71px;
+  height: auto;
+  padding-block: 0;
+}
+
+body.wknd-fly-theme header nav .nav-brand img {
+  width: auto;
+  height: 36.5px;
+}
+
+body.wknd-fly-theme header nav .nav-sections ul > li > a {
+  color: var(--nav-text-color);
+}
+
+body.wknd-fly-theme header nav .nav-tools p {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+body.wknd-fly-theme header nav .nav-tools a:hover {
+  color: var(--main-accent-color);
+  text-decoration: none;
+}
+
+body.wknd-fly-theme header nav .nav-tools a::after {
+  display: none;
+}
+
+body.wknd-fly-theme header nav .nav-tools a[href*='/sign-in'] {
+  padding: 10px;
+  border: 0.8px solid rgb(0 0 0 / 40%);
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+body.wknd-fly-theme header nav .nav-sections ul > li > a:hover {
+  color: var(--main-accent-color);
+}
+
+/* the hamburger and close icons are drawn in currentcolor */
+body.wknd-fly-theme header nav .nav-hamburger button {
+  color: var(--nav-text-color);
+}
+
+@media (width < 900px) {
+  body.wknd-fly-theme header nav[aria-expanded='true'] .nav-sections {
+    background-color: #fff;
+  }
 }

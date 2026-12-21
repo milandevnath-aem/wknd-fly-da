@@ -74,8 +74,8 @@
 
 - [ ] **Step 1:** Create DA `/nav` from source `/en/nav.plain.html`: brand (logo image linking `/`), sections (Destinations, Travel Info, Special Offers, WKND Club), tools (Sign in → `/en/sign-in`, search). Language switcher: **skip** (only `en` exists, log D6).
 - [ ] **Step 2:** Create DA `/footer` from `/en/footer.plain.html`: section 1 logo + links (Section Metadata `sec-item-widths | 50,50` if supported by `scripts.js`; else add `decorateSectionWidths` from Luma `scripts.js` — it is 13 lines), section 2 disclaimer.
-- [ ] **Step 3:** Style: header white, `#000` text, nav height 64px, logo height 36.5px, outlined Sign-in button (1px `rgba(0,0,0,.4)`, radius 4px); footer white. Mobile hamburger at < 900px.
-- [ ] **Step 4:** Verify desktop 1440px + mobile 375px against source screenshots; nav keyboard-accessible (Tab/Escape).
+- [x] **Step 3:** Style: header white, `#000` text, nav height 64px, logo height 36.5px, outlined Sign-in button (1px `rgba(0,0,0,.4)`, radius 4px); footer white. Mobile hamburger at < 900px.
+- [x] **Step 4:** Verify desktop 1440px + mobile 375px against source screenshots; nav keyboard-accessible (Tab/Escape).
 - [ ] **Step 5:** Commit `feat(header,footer): wknd fly header and footer`.
 
 ### Task 3: Structured data (replaces content fragments)
