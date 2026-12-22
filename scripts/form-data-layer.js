@@ -79,7 +79,7 @@ export function syncFormDataLayer(form, fieldMap) {
 
 // Fields that must never reach the data layer (Launch and the Web SDK read it),
 // whatever the form calls them.
-const SENSITIVE_FIELD = /(^|\.)(pass(word|code|phrase)?|pwd|secret|cvv|cvc|cardnumber|securitycode)$/i;
+const SENSITIVE_FIELD = /(^|\.)(pass(word|code|phrase)?|pwd|secret|cvv|cvc|cardnumber|cardexpiration|expiry|securitycode)$/i;
 
 /**
  * Builds a nested data layer update from the submitted form data

@@ -14,6 +14,9 @@ import {
 } from './aem.js';
 import { picture, source, img } from './dom-helpers.js';
 import { getAdobeImsUserDetails } from './utils/analytics.js';
+// window.dataLayer + window.updateDataLayer (the form custom functions push to it), as on
+// the WKND Fly source site. Starts on its own; reads its seed from the "datalayer" placeholder.
+import './datalayer.js';
 
 import {
   getLanguage,

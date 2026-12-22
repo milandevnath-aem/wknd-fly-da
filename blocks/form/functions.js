@@ -1,13 +1,5 @@
 import { buildDataLayerUpdatesFromData } from '../../scripts/form-data-layer.js';
-
-// WKND Fly has no Launch yet: form events go out as DOM events on document
-// (detail = form data layer updates) for analytics to pick up later.
-function dispatchCustomEvent(eventName, detail) {
-  const name = eventName && String(eventName).trim();
-  if (!name) return false;
-  document.dispatchEvent(new CustomEvent(name, { detail }));
-  return true;
-}
+import { dispatchCustomEvent } from '../../scripts/custom-events.js';
 
 /**
  * Get Full Name

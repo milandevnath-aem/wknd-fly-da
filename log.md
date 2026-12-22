@@ -44,6 +44,30 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-22 — Form data layer working (all 4 forms)
+
+### Problem
+- The form custom functions (`trackSubmit` → `pushFormToDataLayer`, `setCreateAccountConsent`) call `window.updateDataLayer`, but this site never defined it, so every form push was dropped silently. `fireLaunchEvent` only sent a bare DOM event.
+
+### Changes
+- `scripts/datalayer.js` and `scripts/custom-events.js`: ported from the WKND Fly source site (`harshal759/wknd-fly`; same files as Luma). `datalayer.js` keeps `window.dataLayer`, defines `window.updateDataLayer` (deep merge), persists it in localStorage (`project_dataLayer`, 30 days) and fires `dataLayerUpdated`. Seed = `datalayer` placeholder (none set, as on the source) → `{}` plus `page.title/name`. Lint: file-level disables for Launch conventions (`_satellite`, `_dataLayer*`), console, func-names; one unused variable removed; one function moved above its first use.
+- `scripts/scripts.js` imports `./datalayer.js` (starts itself). `scripts/delayed.js` starts the custom events (page-view, replay) when Launch is ready or after 1 s, as the source does.
+- `blocks/form/functions.js`: `fireLaunchEvent` and the wizard events use `dispatchCustomEvent` from `custom-events.js` (queued in sessionStorage `project_launch_event_queue` until Launch `_satellite` exists, then replayed as DOM events with a data layer snapshot) instead of the local stub.
+- `scripts/form-data-layer.js`: card expiry is also kept out of the data layer (`cardexpiration|expiry` added next to password, cvv, card number).
+
+### Tested (localhost, clean storage, real Submit click; submit itself then fails on AEM Publish CORS, after the data layer step)
+| Form | Event queued | Data layer after submit |
+|---|---|---|
+| join-us (`/en/wknd-club`) | `join.wkndclub` | person.name, personalEmail, mobilePhone, loyaltyConsent |
+| sign-in | `signin` | personalEmail only (password excluded) |
+| create-account (`/en/registration`) | `registration` | person (name, birthDate, wkndFlyMember), personalEmail, mobilePhone, consents.marketing.*, createAccountConsent |
+| checkout | `flight.booking` | person, personalEmail, mobilePhone, travelPreferences, loyaltyId, consents, payment.nameOnCard; card number / cvv / expiry excluded |
+- `page-view` queued on every page; identity stored (`com.adobe.reactor.dataElements.Profile - Email`).
+- Known form quirk (form block, not data layer): an optional drop-down's placeholder option ("Select…", "Not Specified") renders with its label as value; picking it explicitly makes validation fail silently. Untouched drop-downs are null and valid.
+
+### Decisions
+- **D39** Data layer = the source site's own `datalayer.js` / `custom-events.js`, unchanged in behaviour, so the WKND Launch rules keep their data elements. Launch itself is not loaded (D8, D35): events wait in the session queue and replay once a Launch script is added (page metadata `js-files`).
+
 ## 2026-12-22 — WKND forms moved from luma-site to aem-forms
 
 ### Changes
