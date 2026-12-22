@@ -44,6 +44,22 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-22 — WKND forms moved from luma-site to aem-forms
+
+### Changes
+- AEM author p35437 (user approved): `repo` changed `luma-site` → `aem-forms` (owner `harshal759`) in the 5 Edge Delivery configs `/conf/forms/wknd-fly-{join-us,sign-in,create-account,checkout,flight-search}/settings/cloudconfigs/edge-delivery-service-configuration`. Each form under `/content/forms/af/wknd-fly-forms/*` points to its config via `sling:configRef`. Same pattern as Harshal's `secur-*` forms, which already publish to `aem-forms`.
+- Previewed the 5 forms on `harshal759/aem-forms` (admin API with the DA IMS token): `https://main--aem-forms--harshal759.aem.page/forms/wknd-fly-forms/<form>` → 200. Form definitions identical to the luma-site copies (join-us compared field by field).
+- `harshal759/aem-forms` already had what the forms need (commit `4dab743`): `paths.json` `/content/forms/af/:/forms/`, `trackSubmit` and the other custom functions, `form-data-layer.js`. No code change there.
+- DA: form links on `/en/wknd-club`, `/en/sign-in`, `/en/registration`, `/en/checkout` switched to aem-forms (only the URL replaced, in the current DA source), previewed and published. Live check: 5 / 2 / 10 / 20 fields render, loaded from `main--aem-forms--harshal759.aem.page`.
+- Importer constant `FORMS` in `tools/importer/pages-to-da.py` now points to aem-forms.
+
+### Decisions
+- **D38** WKND forms publish through `harshal759/aem-forms` (the forms host for the demo forms) instead of `luma-site`. Links stay on `aem.page`, as before: the forms are not on `aem-forms` live yet. Revert = set `repo` back to `luma-site` in the 5 configs and swap the links back.
+
+### Unchanged
+- Form prefill/submit still blocked by CORS on AEM Publish (the forms run on our page's origin, so the fix is still the publish CORS config).
+- The luma-site copies of the forms still exist on its preview; not deleted.
+
 ## 2026-12-21 — Task 8 pushed, pages republished, live re-measured
 
 - `main` at `19aff9e`; republished `/index`, `/en/special-offers`, `/en/wknd-club`, `/en/checkout` (headings h2 on live).
@@ -85,6 +101,7 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - **Live:** https://main--wknd-fly-da--milandevnath-aem.aem.live/ (pages under `/en/...`; search `/en/search`; sitemap `/sitemap.xml`; index `/query-index.json`). **Preview:** same on `aem.page`. **Edit:** https://da.live/#/milandevnath-aem/wknd-fly-da
 - **Authoring:** blocks and variants are in the DA Library (Panels → Blocks); theme is the page metadata `theme | wknd-fly-theme`. Flights and promotions are structured content under `/data/` (D3); airports in `/data/airports` sheet.
 - **Re-import / rebuild:** `python tools/importer/pages-to-da.py [page …]` (source pages → DA, preview; `--dry-run --out DIR`), `python tools/importer/library-to-da.py` (library), `node tools/importer/cf-to-da.mjs` (data). They overwrite DA docs: check for author edits first.
+- **Forms host:** `harshal759/aem-forms` since 2026-12-22 (D38).
 - **Open items:** form submit and prefill blocked by CORS on AEM Publish (Task 5); confirmation page not wired to checkout (D30); Harshal's forms need publishing to live; images still sideloaded from the source host (D22, D29); `npm run lint:css` fails on inherited RefDemo CSS; DA org not secured (D12); production domain + noindex.
 
 ## 2026-12-21 — Task 7 pushed, pages published, index live

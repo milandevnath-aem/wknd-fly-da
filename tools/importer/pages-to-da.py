@@ -26,7 +26,7 @@ from lxml.html import builder as E
 ORG, REPO = 'milandevnath-aem', 'wknd-fly-da'
 SRC = 'https://wknd-fly.adobedemosystem.com'
 UA = 'wknd-fly-importer/1.0'  # default Python-urllib UA is refused (403)
-FORMS = 'https://main--luma-site--harshal759.aem.page/forms/wknd-fly-forms/'
+FORMS = 'https://main--aem-forms--harshal759.aem.page/forms/wknd-fly-forms/'
 
 PAGES = [
     'index',
