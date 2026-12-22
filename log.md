@@ -44,6 +44,11 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - Not tested: submitting (no real data sent). Submit goes to AEM Publish `p35437` like the Luma POC; from `*.aem.page` it likely fails on CORS (same known gap as Luma). Success → `/en/confirmation` not wired.
 - Repo-wide `npm run lint:css` still fails on inherited RefDemo CSS (carousel, footer, header, hero, fonts, slider, styles) — pre-existing, not touched here.
 
+## 2026-12-22 — /en/checkout-revamp excluded from DA
+
+- Site comparison (ours vs `main--wknd-fly--harshal759.aem.live`) found `/en/checkout-revamp` on the source (200) and not on ours (404).
+- **D40** `/en/checkout-revamp` is not migrated: excluded from DA by decision of the site owner. `/en/checkout` stays the only checkout page. `pages-to-da.py` notes the exclusion next to `PAGES` so a re-run never adds it.
+
 ## 2026-12-22 — Form data layer working (all 4 forms)
 
 ### Problem

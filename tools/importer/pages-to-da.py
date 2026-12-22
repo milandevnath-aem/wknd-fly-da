@@ -28,6 +28,7 @@ SRC = 'https://wknd-fly.adobedemosystem.com'
 UA = 'wknd-fly-importer/1.0'  # default Python-urllib UA is refused (403)
 FORMS = 'https://main--aem-forms--harshal759.aem.page/forms/wknd-fly-forms/'
 
+# Not migrated on purpose: en/checkout-revamp (source test page, excluded from DA, D40).
 PAGES = [
     'index',
     'en/destinations', 'en/special-offers', 'en/travel-info', 'en/wknd-club',
