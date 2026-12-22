@@ -48,6 +48,7 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 
 - Site comparison (ours vs `main--wknd-fly--harshal759.aem.live`) found `/en/checkout-revamp` on the source (200) and not on ours (404).
 - **D40** `/en/checkout-revamp` is not migrated: excluded from DA by decision of the site owner. `/en/checkout` stays the only checkout page. `pages-to-da.py` notes the exclusion next to `PAGES` so a re-run never adds it.
+- **D41** UI matched to the reference site by measurement (1440px and 375px). Theme-only CSS plus three content variants, no generic block CSS changed: `Cards (compact)` (150px images, 22px titles) on travel-info, destinations, special-offers; section style `subtitle` (18px heading, the source's h4, kept as h2 for heading order) on the home inspiration section and the special-offers subtitles; an `EN` language link in `/nav` (label only, only English exists, D6). Also: primary buttons show the chevron, cards keep one-third width on short rows, icon cards 211px, sign-in card with shadow, OR divider and outlined Create-account button, registration toggles and a Sign-in line, join form hides its own heading field, phone header is a 64px bar with a centred logo, search and a person icon (`icons/user.svg`), From/To default to WAW/TQO as on the source.
 
 ## 2026-12-22 — Form data layer working (all 4 forms)
 

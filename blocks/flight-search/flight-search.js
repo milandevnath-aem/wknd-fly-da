@@ -37,8 +37,9 @@ export default function decorate(block) {
   // hero) don't wait for airports.json; the options arrive a moment later.
   fetchAirports().then((list) => {
     const airports = list.toSorted((x, y) => x.city.localeCompare(y.city));
-    fillAirports(from, airports, params.get('from'));
-    fillAirports(to, airports, params.get('to'));
+    // the source's defaults: Warsaw to Tulum until the visitor picks other airports
+    fillAirports(from, airports, params.get('from') || 'WAW');
+    fillAirports(to, airports, params.get('to') || 'TQO');
   });
 
   block.replaceChildren(form(

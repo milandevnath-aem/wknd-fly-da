@@ -17,6 +17,11 @@
  * Block looks are added by the tasks that build them (plan Tasks 4, 5).
  */
 
+/* the AEM form carries its own heading field; the source page shows the form without it */
+body.wknd-fly-theme main .form.join-us .field-heading-join-us {
+  display: none;
+}
+
 /* ---- 1. tokens ---- */
 
 body.wknd-fly-theme {
@@ -54,10 +59,6 @@ body.wknd-fly-theme button.button.primary {
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-}
-
-body.wknd-fly-theme a.button.primary::after {
-  content: none;
 }
 
 body.wknd-fly-theme a.button.primary:hover,
@@ -110,6 +111,16 @@ body.wknd-fly-theme main .section.dark :is(h1, h2, h3, h4, h5, h6, p, a:not(.but
 }
 
 /* "style | center": centred text (source sec-alignment center) */
+body.wknd-fly-theme main .section.flight-search-container {
+  padding: 56px 0 40px;
+}
+
+@media (width >= 600px) {
+  body.wknd-fly-theme main .section.flight-search-container {
+    padding: 43px 0 32px;
+  }
+}
+
 body.wknd-fly-theme main .section.center .default-content-wrapper {
   text-align: center;
 }
@@ -191,6 +202,12 @@ body.wknd-fly-theme footer .footer .section:first-child .default-content-wrapper
 
 /* ---- 5. header ---- */
 
+/* the base reserves 90px for the header; the WKND bar is 71px, so the next section
+   (the navy search band) starts right under it, as on the source */
+body.wknd-fly-theme header {
+  min-height: 71px;
+}
+
 body.wknd-fly-theme header .nav-wrapper {
   background-color: #fff;
   color: var(--nav-text-color);
@@ -201,6 +218,11 @@ body.wknd-fly-theme header nav[aria-expanded='true'] {
   min-height: 71px;
   height: auto;
   padding-block: 0;
+}
+
+body.wknd-fly-theme header nav .nav-brand a {
+  display: flex;
+  align-items: center;
 }
 
 body.wknd-fly-theme header nav .nav-brand img {
@@ -215,7 +237,7 @@ body.wknd-fly-theme header nav .nav-sections ul > li > a {
 body.wknd-fly-theme header nav .nav-tools p {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 body.wknd-fly-theme header nav .nav-tools a:hover {
@@ -234,6 +256,24 @@ body.wknd-fly-theme header nav .nav-tools a[href*='/sign-in'] {
   line-height: 1.2;
 }
 
+/* language button (nav link "EN"), smaller than Sign in */
+body.wknd-fly-theme header nav .nav-tools a[title^='Language'] {
+  padding: 4px 8px;
+  border: 0.8px solid rgb(0 0 0 / 40%);
+  border-radius: 4px;
+  font-family: 'Adobe Clean Bold', sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  margin-inline-start: 15px;
+}
+
+/* the source bar runs from the content edge: logo and tools without inner padding */
+@media (width >= 900px) {
+  body.wknd-fly-theme header nav {
+    padding-inline: 0;
+  }
+}
+
 body.wknd-fly-theme header nav .nav-sections ul > li > a:hover {
   color: var(--main-accent-color);
 }
@@ -245,7 +285,46 @@ body.wknd-fly-theme header nav .nav-hamburger button {
 
 @media (width < 900px) {
   body.wknd-fly-theme header nav[aria-expanded='true'] .nav-sections {
+    top: 64px;
     background-color: #fff;
+  }
+
+  /* phones, as the source: 64px bar, hamburger | centred 28px logo | search, person icon */
+  body.wknd-fly-theme header,
+  body.wknd-fly-theme header nav,
+  body.wknd-fly-theme header nav[aria-expanded='true'] {
+    min-height: 64px;
+  }
+
+  body.wknd-fly-theme header nav {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  body.wknd-fly-theme header nav .nav-brand {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  body.wknd-fly-theme header nav .nav-brand img {
+    height: 28px;
+  }
+
+  body.wknd-fly-theme header nav .nav-tools a[title^='Language'] {
+    display: none;
+  }
+
+  body.wknd-fly-theme header nav .nav-tools a[href*='/sign-in'] {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background-color: currentcolor;
+    color: #000;
+    font-size: 0;
+    mask: url('../icons/user.svg') center / contain no-repeat;
   }
 }
 
@@ -276,7 +355,7 @@ body.wknd-fly-theme > main {
   flex: 1 0 auto;
 }
 
-/* hero: "Hero (left)" boxed text, "Hero (right)" plain text; "short" = 500px (home) */
+/* hero: plain white text on the image, no box or underline (source overlay off); "short" = 500px (home) */
 body.wknd-fly-theme .hero.image-background-text-left,
 body.wknd-fly-theme .hero.image-background-text-right {
   padding-inline: max(40px, calc((100% - 940px) / 2));
@@ -286,10 +365,11 @@ body.wknd-fly-theme .hero.image-background-text-left > div:nth-child(2),
 body.wknd-fly-theme .hero.image-background-text-right > div:nth-child(2) {
   flex: 0 1 600px;
   max-width: 600px;
+  background: none;
 }
 
-body.wknd-fly-theme .hero.image-background-text-right > div:nth-child(2) {
-  background: none;
+body.wknd-fly-theme main > .section.hero-container {
+  margin-top: 0;
 }
 
 body.wknd-fly-theme .hero.image-background-text-left h1,
@@ -305,10 +385,7 @@ body.wknd-fly-theme .hero.image-background-text-right h1 {
   }
 }
 
-body.wknd-fly-theme .hero.image-background-text-left h1::after {
-  margin: 20px auto 30px;
-}
-
+body.wknd-fly-theme .hero.image-background-text-left h1::after,
 body.wknd-fly-theme .hero.image-background-text-right h1::after {
   display: none;
 }
@@ -454,13 +531,42 @@ body.wknd-fly-theme main .cards > ul > li {
   box-shadow: 0 3px 20px rgb(0 0 0 / 6.3%);
 }
 
+/* three cards a row; a short last row keeps that width instead of stretching */
+@media (width >= 900px) {
+  body.wknd-fly-theme main .cards > ul > li {
+    flex: 0 1 calc((100% - 40px) / 3);
+  }
+}
+
 body.wknd-fly-theme main .cards > ul > li .cards-card-body p {
   font-size: 15px;
   line-height: 24px;
 }
 
+body.wknd-fly-theme main .cards > ul > li .cards-card-body h2 {
+  font-weight: 600;
+  line-height: 22.5px;
+}
+
+/* "Cards (compact)": short 150px image, larger title (source compact-style) */
+body.wknd-fly-theme main .cards.compact > ul > li img {
+  min-height: 150px;
+  max-height: 150px;
+}
+
+body.wknd-fly-theme main .cards.compact > ul > li .cards-card-body h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+}
+
 /* "Cards (icons)": icon on top, centred title, no tile */
+body.wknd-fly-theme main .cards.icons > ul {
+  justify-content: center;
+}
+
 body.wknd-fly-theme main .cards.icons > ul > li {
+  flex: 0 1 211px;
   border: 0;
   box-shadow: none;
   text-align: center;
@@ -468,7 +574,16 @@ body.wknd-fly-theme main .cards.icons > ul > li {
 
 body.wknd-fly-theme main .cards.icons > ul > li img {
   height: 120px;
+  min-height: 0;
   object-fit: contain;
+}
+
+/* "style | subtitle": the section's heading is a small subtitle (source h4) */
+/* stylelint-disable-next-line no-descending-specificity -- default content, never inside a card */
+body.wknd-fly-theme main .section.subtitle .default-content-wrapper h2 {
+  margin: 14px 0 5px;
+  font-size: 18px;
+  line-height: 22.5px;
 }
 
 /* ---- 7. forms ---- */
@@ -529,7 +644,8 @@ body.wknd-fly-theme main .form button[type='submit'] {
   text-transform: uppercase;
 }
 
-/* "Form (join-us)": grey panel, small uppercase title, toggle consent, pill button */
+/* "Form (join-us)": grey panel, small uppercase title, toggle consent, pill button
+   (the toggle also serves the registration form's communication preferences) */
 body.wknd-fly-theme main .form.join-us {
   --form-input-padding: 5px 14px;
   --form-input-border-color: #ccc;
@@ -556,13 +672,13 @@ body.wknd-fly-theme main .form.join-us .plain-text-wrapper[class*='field-heading
   text-transform: uppercase;
 }
 
-body.wknd-fly-theme main .form.join-us .checkbox-wrapper {
+body.wknd-fly-theme main .form:is(.join-us, .registration) .checkbox-wrapper {
   flex-wrap: nowrap;
   align-items: flex-start;
   gap: 12px;
 }
 
-body.wknd-fly-theme main .form.join-us .checkbox-wrapper input {
+body.wknd-fly-theme main .form:is(.join-us, .registration) .checkbox-wrapper input {
   position: relative;
   flex: 0 0 44px;
   height: 24px;
@@ -574,7 +690,7 @@ body.wknd-fly-theme main .form.join-us .checkbox-wrapper input {
   transition: background 0.2s;
 }
 
-body.wknd-fly-theme main .form.join-us .checkbox-wrapper input::before {
+body.wknd-fly-theme main .form:is(.join-us, .registration) .checkbox-wrapper input::before {
   content: '';
   position: absolute;
   top: 2px;
@@ -587,15 +703,15 @@ body.wknd-fly-theme main .form.join-us .checkbox-wrapper input::before {
   transition: transform 0.2s;
 }
 
-body.wknd-fly-theme main .form.join-us .checkbox-wrapper input:checked {
+body.wknd-fly-theme main .form:is(.join-us, .registration) .checkbox-wrapper input:checked {
   background: var(--main-accent-color);
 }
 
-body.wknd-fly-theme main .form.join-us .checkbox-wrapper input:checked::before {
+body.wknd-fly-theme main .form:is(.join-us, .registration) .checkbox-wrapper input:checked::before {
   transform: translateX(20px);
 }
 
-body.wknd-fly-theme main .form.join-us .checkbox-wrapper label {
+body.wknd-fly-theme main .form:is(.join-us, .registration) .checkbox-wrapper label {
   flex: 1;
   color: #444;
   font-size: 13px;
@@ -610,18 +726,20 @@ body.wknd-fly-theme main .form.join-us button[type='submit'] {
   border-radius: 20px;
 }
 
-/* "Form (sign-in)": centred card, large light title, full-width button */
+/* "Form (sign-in)": centred shadowed card, bold title, full-width button, "OR" divider,
+   outlined "Create an account" button */
 body.wknd-fly-theme main .form.sign-in {
   --form-input-padding: 14px 16px;
 
   max-width: 480px;
-  margin: 0 auto;
+  margin: 69px auto;
   padding: 60px 40px;
   border-radius: 12px;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
 }
 
 body.wknd-fly-theme main .form.sign-in .plain-text-wrapper[class*='field-heading-'] :is(p, h2) {
-  font-family: 'Adobe Clean', sans-serif;
+  font-family: 'Adobe Clean Bold', sans-serif;
   font-size: 32px;
   font-weight: 400;
   text-align: center;
@@ -629,6 +747,45 @@ body.wknd-fly-theme main .form.sign-in .plain-text-wrapper[class*='field-heading
 
 body.wknd-fly-theme main .form.sign-in button[type='submit'] {
   width: 100%;
+  box-shadow: 0 2px 8px rgb(40 116 240 / 20%);
+}
+
+body.wknd-fly-theme main .form.sign-in .field-alt-link p {
+  margin: 0;
+}
+
+body.wknd-fly-theme main .form.sign-in .field-alt-link p:not(:has(a)) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-block: 8px 16px;
+  color: rgb(100 116 139);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+body.wknd-fly-theme main .form.sign-in .field-alt-link p:not(:has(a))::before,
+body.wknd-fly-theme main .form.sign-in .field-alt-link p:not(:has(a))::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid rgb(226 232 240);
+}
+
+body.wknd-fly-theme main .form.sign-in .field-alt-link a {
+  display: block;
+  padding: 14px 32px;
+  border: 1.6px solid rgb(40 116 240);
+  border-radius: 6px;
+  color: rgb(40 116 240);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body.wknd-fly-theme main .form.sign-in .field-alt-link a::after {
+  content: none;
 }
 
 /* "Form (registration)": wide form, bold left title, two columns from the form's own col-6 */

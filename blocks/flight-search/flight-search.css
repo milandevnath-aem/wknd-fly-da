@@ -1,10 +1,9 @@
 main .flight-search form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 868px;
+  gap: 8px;
+  max-width: 805px;
   margin: 0 auto;
-  padding: 32px 0;
 }
 
 main .flight-search .flight-search-fields {
@@ -33,7 +32,7 @@ main .flight-search input[type='date'] {
   padding: 7px 16px;
   border: 0;
   border-radius: 8px;
-  background: var(--light-color, #f6f6f6);
+  background: #fff;
   color: var(--text-color, #131313);
   font: inherit;
   font-size: 16px;
@@ -49,8 +48,8 @@ main .flight-search button.button.primary {
 
 main .flight-search .flight-search-options {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
+  flex-direction: column;
+  gap: 16px 32px;
 }
 
 main .flight-search .flight-search-option {
@@ -69,6 +68,11 @@ main .flight-search .flight-search-option input {
 @media (width >= 600px) {
   main .flight-search .flight-search-fields {
     grid-template-columns: 1fr 1fr;
+  }
+
+  main .flight-search .flight-search-options {
+    flex-flow: row wrap;
+    row-gap: 8px;
   }
 }
 
