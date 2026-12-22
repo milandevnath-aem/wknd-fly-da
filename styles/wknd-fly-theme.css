@@ -265,6 +265,17 @@ html body.wknd-fly-theme {
   perspective: none;
 }
 
+/* Footer at the bottom on short pages: body fills the viewport, main takes the free space. */
+html body.wknd-fly-theme.appear {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.wknd-fly-theme > main {
+  flex: 1 0 auto;
+}
+
 /* hero: "Hero (left)" boxed text, "Hero (right)" plain text; "short" = 500px (home) */
 body.wknd-fly-theme .hero.image-background-text-left,
 body.wknd-fly-theme .hero.image-background-text-right {
