@@ -1,4 +1,6 @@
-import { buildDataLayerUpdatesFromData } from '../../scripts/form-data-layer.js';
+import {
+  buildDataLayerUpdatesFromData, cartFromTrip, flightVars, readTrip,
+} from '../../scripts/form-data-layer.js';
 import { dispatchCustomEvent } from '../../scripts/custom-events.js';
 
 /**
@@ -280,6 +282,78 @@ function setCreateAccountConsent(eventName, globals) {
 }
 
 /**
+ * The exported form data as one level of dotted names, whatever panels nest it in.
+ * @private
+ */
+function flatData(data, prefix = '', out = {}) {
+  Object.entries(data || {}).forEach(([key, value]) => {
+    const name = prefix ? `${prefix}.${key}` : key;
+    if (value && typeof value === 'object' && !Array.isArray(value)) flatData(value, name, out);
+    else out[name] = value;
+  });
+  return out;
+}
+
+/** @private */
+function randomId(chars, length, prefix = '') {
+  let id = prefix;
+  for (let i = 0; i < length; i += 1) id += chars[Math.floor(Math.random() * chars.length)];
+  return id;
+}
+
+/**
+ * What the source site's custom form blocks add to the data layer on submit, in their formats,
+ * so the Launch rules and the XDM mapping read the same data on both sites.
+ * Our forms only send the ticked boxes, as "true"; the source sends y/n or "true"/"false".
+ * @private
+ */
+function sourceUpdates(eventName, data) {
+  const on = (name) => [true, 'true', 'on', '1'].includes(data[name]);
+  const yn = (name) => (on(name) ? 'y' : 'n');
+  if (eventName === 'registration') {
+    const isMember = String(data['person.wkndFlyMember'] || '').toLowerCase() === 'member';
+    return {
+      person: { isMember },
+      _demosystem4: {
+        identification: {
+          core: { email: data['personalEmail.address'] || null, isMember: isMember ? 'y' : 'n' },
+        },
+      },
+    };
+  }
+  if (eventName === 'join.wkndclub') return { loyaltyConsent: on('loyaltyConsent') ? 'true' : 'false' };
+  if (eventName !== 'flight.booking') return null;
+  const trip = readTrip();
+  const order = randomId('abcdefghjkmnpqrstuvwxyz23456789', 10);
+  const gender = data['person.gender'];
+  return {
+    emailConsent: on('consents.marketing.email.val'),
+    extraLuggage: on('extraLuggage'),
+    upgradeWithPoints: yn('upgradeWithPoints'),
+    smsConsent: yn('smsConsent'),
+    loyaltyConsent: yn('loyaltyConsent'),
+    consents: { marketing: { email: { val: yn('consents.marketing.email.val') } } },
+    travelPreferences: {
+      seat: data['travelPreferences.seat'] || 'noPreference',
+      seatSection: data['travelPreferences.seatSection'] || 'noPreference',
+      meal: data['travelPreferences.meal'] || 'regularMeal',
+    },
+    person: {
+      isMember: yn('loyaltyConsent'),
+      // the drop-down's placeholder "Not Specified" comes through as its value
+      gender: ['male', 'female'].includes(gender) ? gender : 'not_specified',
+    },
+    order,
+    commerce: { order: { purchaseOrderNumber: order } },
+    itineraryNumber: randomId('0123456789', 12),
+    bookingReference: randomId('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 5, 'B'),
+    ticketNumber: randomId('ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789', 11),
+    cart: cartFromTrip(trip),
+    ...(trip[0] ? flightVars(trip[0]) : {}),
+  };
+}
+
+/**
  * Pushes the data layer, sets the identity, fires the Launch event and submits the form.
  * @name trackSubmit Track and submit
  * @param {string} eventName
@@ -293,6 +367,8 @@ function trackSubmit(eventName, email, globals) {
   const errors = globals.functions.validate();
   if (Array.isArray(errors) && errors.length) return false;
   pushFormToDataLayer(globals);
+  const extra = sourceUpdates(eventName, flatData(globals.functions.exportData()));
+  if (extra && typeof window.updateDataLayer === 'function') window.updateDataLayer(extra);
   setCreateAccountConsent(eventName, globals);
   setLaunchIdentity(email);
   fireLaunchEvent(eventName);

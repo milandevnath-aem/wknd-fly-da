@@ -81,6 +81,9 @@ export function syncFormDataLayer(form, fieldMap) {
 // whatever the form calls them.
 const SENSITIVE_FIELD = /(^|\.)(pass(word|code|phrase)?|pwd|secret|cvv|cvc|cardnumber|cardexpiration|expiry|securitycode)$/i;
 
+// Buttons, and form fields the source site's forms never put in the data layer.
+const UNTRACKED_FIELD = /(^|\.)(\w*button|prefWhatsapp)$/i;
+
 /**
  * Builds a nested data layer update from the submitted form data
  * (e.g. the result of globals.functions.exportData()).
@@ -96,7 +99,8 @@ export function buildDataLayerUpdatesFromData(data) {
       return;
     }
     const normalized = normalizeValue(Array.isArray(value) ? value.join(',') : value);
-    if (!path || SENSITIVE_FIELD.test(path) || !hasData(normalized)) return;
+    if (!path || SENSITIVE_FIELD.test(path) || UNTRACKED_FIELD.test(path)) return;
+    if (!hasData(normalized)) return;
     setNestedValue(updates, path, normalized);
   };
   visit(data, '');
@@ -145,4 +149,51 @@ export function attachLiveFormSync(form, fieldMap) {
       field.addEventListener('input', handler);
     }
   });
+}
+
+/**
+ * The data layer cart for the selected flights, as the source site's flights block builds it.
+ * @param {object[]} trip flights as /data/flights/query-index.json rows
+ */
+export function cartFromTrip(trip) {
+  const products = {};
+  let subTotal = 0;
+  (trip || []).forEach((f) => {
+    const price = Number(f.price) || 0;
+    products[f.id] = {
+      id: f.id,
+      to: f.toCode || '',
+      from: f.fromCode || '',
+      name: `${f.from} (${f.fromCode}) to ${f.to} (${f.toCode})`,
+      image: f.image || '',
+      price,
+      arrival: f.arrivalTime || '',
+      category: 'flight',
+      departure: f.departureTime || '',
+      sku: f.id,
+      quantity: 1,
+    };
+    subTotal += price;
+  });
+  return {
+    products, productCount: (trip || []).length, subTotal, total: subTotal,
+  };
+}
+
+/** The flight variables the source site sets for a selected or booked flight. */
+export function flightVars(flight) {
+  return {
+    from: flight?.fromCode || '',
+    to: flight?.toCode || '',
+    flightNumber: flight?.id || '',
+    class: window.getDataLayerFlightClass(flight?.flightClass) || '',
+    date: window.getDataLayerDate(new Date().toISOString().slice(0, 10)),
+    // ponytail: our flight data has no duration, so 0 like the source when it is missing
+    flightLength: 0,
+  };
+}
+
+/** @returns {object[]} the selected flights, saved by the flights block */
+export function readTrip() {
+  try { return JSON.parse(localStorage.getItem('project_selected_flights')) || []; } catch { return []; }
 }

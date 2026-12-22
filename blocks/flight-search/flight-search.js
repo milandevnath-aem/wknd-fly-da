@@ -3,6 +3,7 @@ import {
   button, div, form, input, label, option, select,
 } from '../../scripts/dom-helpers.js';
 import { fetchAirports } from '../../scripts/flights.js';
+import { dispatchCustomEvent } from '../../scripts/custom-events.js';
 
 function field(name, text, control) {
   control.id = `flight-search-${name}`;
@@ -21,9 +22,25 @@ function checkbox(name, text) {
   return div({ class: 'flight-search-option' }, box, label({ for: box.id }, text));
 }
 
+/** The search as the source site puts it in the data layer: codes, ISO date, y/n options. */
+function pushSearch(el) {
+  const date = el.date.value || new Date().toISOString().slice(0, 10);
+  window.updateDataLayer?.({
+    from: el.from.value,
+    to: el.to.value,
+    date: window.getDataLayerDate(date),
+    options: {
+      businessTrip: window.getDataLayerYesNo(el.businessTrip.checked),
+      businessClass: window.getDataLayerYesNo(el.businessClass.checked),
+      familyTrip: window.getDataLayerYesNo(el.children.checked),
+    },
+  });
+}
+
 /**
  * Flight search: a GET form to the results page (default /en/flights), which the
- * flights block reads as ?from=&to=. Optional author row: `results | /path`.
+ * flights block reads as ?from=&to=. Optional author rows: `results | /path` and
+ * `event | <Launch event>` (default flight.search, as on the source site).
  * @param {Element} block
  */
 export default function decorate(block) {
@@ -35,14 +52,7 @@ export default function decorate(block) {
 
   // Not awaited: the form shows at once and the page's next sections (often the LCP
   // hero) don't wait for airports.json; the options arrive a moment later.
-  fetchAirports().then((list) => {
-    const airports = list.toSorted((x, y) => x.city.localeCompare(y.city));
-    // the source's defaults: Warsaw to Tulum until the visitor picks other airports
-    fillAirports(from, airports, params.get('from') || 'WAW');
-    fillAirports(to, airports, params.get('to') || 'TQO');
-  });
-
-  block.replaceChildren(form(
+  const searchForm = form(
     { action: results, method: 'get' },
     div(
       { class: 'flight-search-fields' },
@@ -57,5 +67,20 @@ export default function decorate(block) {
       checkbox('businessClass', 'Business Class'),
       checkbox('children', 'Travelling with children'),
     ),
-  ));
+  );
+  block.replaceChildren(searchForm);
+
+  fetchAirports().then((list) => {
+    const airports = list.toSorted((x, y) => x.city.localeCompare(y.city));
+    // the source's defaults: Warsaw to Tulum until the visitor picks other airports
+    fillAirports(from, airports, params.get('from') || 'WAW');
+    fillAirports(to, airports, params.get('to') || 'TQO');
+    pushSearch(searchForm.elements);
+  });
+  searchForm.addEventListener('change', () => pushSearch(searchForm.elements));
+  // The event is queued in sessionStorage and sent on the results page once Launch is there.
+  searchForm.addEventListener('submit', () => {
+    pushSearch(searchForm.elements);
+    dispatchCustomEvent(config.event || 'flight.search');
+  });
 }

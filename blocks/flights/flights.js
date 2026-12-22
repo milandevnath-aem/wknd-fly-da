@@ -5,6 +5,7 @@ import {
 import {
   fetchAirports, fetchFlights, filterFlights, destinationCodes,
 } from '../../scripts/flights.js';
+import { cartFromTrip, flightVars } from '../../scripts/form-data-layer.js';
 
 // same key as the source site, so a checkout form reading the trip keeps working
 const TRIP_KEY = 'project_selected_flights';
@@ -33,6 +34,8 @@ function selectFlight(flight) {
   try { trip = JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch { /* reset */ }
   trip.push(flight);
   localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
+  // the cart and flight variables Launch reads at checkout, as on the source site
+  window.updateDataLayer?.({ cart: cartFromTrip(trip), ...flightVars(flight) });
 }
 
 function card(flight) {
