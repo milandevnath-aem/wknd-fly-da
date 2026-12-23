@@ -315,6 +315,10 @@ function sourceUpdates(eventName, data) {
     const isMember = String(data['person.wkndFlyMember'] || '').toLowerCase() === 'member';
     return {
       person: { isMember },
+      // empty fields are not pushed, so a phone left from an earlier visitor in this browser would
+      // be sent as this profile's Phone identity and merge the two profiles in AEP. The source
+      // registration block writes the field even when it is empty.
+      mobilePhone: { number: data['mobilePhone.number'] || '' },
       _demosystem4: {
         identification: {
           core: { email: data['personalEmail.address'] || null, isMember: isMember ? 'y' : 'n' },
