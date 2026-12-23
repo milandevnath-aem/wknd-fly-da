@@ -2,6 +2,7 @@ import {
   buildDataLayerUpdatesFromData, cartFromTrip, flightVars, readTrip,
 } from '../../scripts/form-data-layer.js';
 import { dispatchCustomEvent } from '../../scripts/custom-events.js';
+import { SUBMIT_TO_AEM } from './constant.js';
 
 /**
  * Get Full Name
@@ -354,7 +355,8 @@ function sourceUpdates(eventName, data) {
 }
 
 /**
- * Pushes the data layer, sets the identity, fires the Launch event and submits the form.
+ * Pushes the data layer, sets the identity, fires the Launch event and submits the form
+ * (only posts to AEM Publish when SUBMIT_TO_AEM is true in constant.js).
  * @name trackSubmit Track and submit
  * @param {string} eventName
  * @param {string} email
@@ -372,7 +374,20 @@ function trackSubmit(eventName, email, globals) {
   setCreateAccountConsent(eventName, globals);
   setLaunchIdentity(email);
   fireLaunchEvent(eventName);
-  globals.functions.submitForm(globals.functions.exportData(), true, 'multipart/form-data');
+  if (SUBMIT_TO_AEM) {
+    globals.functions.submitForm(globals.functions.exportData(), true, 'multipart/form-data');
+  } else {
+    // no POST: finish as a successful submit would (redirect or thank-you message)
+    const form = typeof document !== 'undefined'
+      && document.getElementById(globals.field?.$id)?.form;
+    // submit.js needs the page (it reaches scripts/aem.js), so it is loaded here, not at the
+    // top: the rule engine's worker imports this file too and has no window.
+    if (form) {
+      // the values stay in the form, as on the reference site
+      import('./submit.js')
+        .then(({ submitSuccess }) => submitSuccess({ payload: { keepValues: true } }, form));
+    }
+  }
   return true;
 }
 
