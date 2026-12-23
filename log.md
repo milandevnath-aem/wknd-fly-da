@@ -9,6 +9,35 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 |---|---|---|---|
 | — | none open | | |
 
+## 2026-12-23 — Analytics events and emails vs the reference site
+
+### How
+- Same actions on both sites in the built-in browser: page load, flight search, flight select, join WKND Club, registration, checkout, sign-in. Custom events captured by wrapping `document.dispatchEvent`; Web SDK payloads with `window.__alloyMonitors` (`onBeforeNetworkRequest`); other calls from resource timing (the pane's network log misses cross-origin calls). Forms submitted on localhost:3000 with the test address `praffuls+558651@adobetest.com` (approved by the user); card fields left empty.
+- Launch on our site: property "WKND Fly EDS site (web) (DO NOT DELETE)", development library, datastream `1b30db50-…`, edge `ind1`, sandbox `public-wknd-fly`.
+
+### Result
+| Action | Reference | Ours | Match |
+|---|---|---|---|
+| Page load | `page-view` queued in sessionStorage, never sent (no Launch) | `page-view` → `web.webpagedetails.pageViews` + `commerce.productViews`; partner data `partnerData.update`; Target 403 (D43) | gap on the reference side |
+| Flight search | `flight.search` queued; data layer from/to/ISO date/y-n options; leaves after 2 s | same data; `flight.search` sent | yes, after the fix below |
+| Flight select | destination pages fire `flight.selected`, `/en/flights` none; leaves after 2 s (its flight list fails today: App Builder CORS) | fired nothing | fixed: `flight.selected` → `flight.selection` |
+| Join WKND Club | `join.wkndclub` queued, no call | profile streamed to `dcs.adobedc.net` (email consent y), then `loyaltyClub.join`, identity Email/Phone/loyaltyId/ECID | event same; ours reaches AEP |
+| Registration | no event (D42) | `registration` → profile stream + `account.registration` | kept different (D42) |
+| Checkout | `flight.booking` queued | `flight.booking` + `commerce.checkouts` + `loyaltyClub.join`, 2 profile streams; booking = first trip flight, as the source; no card data | event same; ours reaches AEP |
+| Sign-in | `signin` queued | `web.login`, identity Email/Phone/loyaltyId/ECID, no profile stream; password (test value from the user) not in the data layer; AEM Publish submit blocked in the page for this test | event same; ours reaches AEP |
+| Emails | none (nothing leaves the page) | AEM Publish submit answers 400 (no longer a CORS block); AJO emails can only come from the AEP events and profile streams above | to confirm in the inbox |
+
+### Changes
+- `blocks/flights/flights.js`: Select fires `config.event || 'flight.selected'`. If `dispatchCustomEvent` sent it (Launch on) and no Ctrl/Cmd/Shift key is held, the link waits 2 s; otherwise it opens at once (event queued, or a new tab keeps this page alive).
+- `blocks/flight-search/flight-search.js`: same for submit: with Launch the native GET is held 2 s, then `form.submit()` (same `?from=&to=&date=…` URL); without Launch it submits at once.
+- `scripts/custom-events.js` unchanged: same as migration-parent-repo, whose blocks also wait inline (`setTimeout(…, 2000)`). Better later: tick "Document will unload" on the Send event actions of the Launch rules Flight Search and Flight Selection (sendBeacon/keepalive), then drop the 2 s wait.
+- Checked on localhost: `flight.search` and `flight.selection` get their response before the page changes; Ctrl-click fires the event without holding the link.
+
+### Found, not changed
+- Launch data element "Search - Traveling with children" returns `familyTrip ? "y" : "n"`, so the "n" string counts as "y". Bug in the Launch property, and both sites push the same y/n values; fix it in the property.
+- The data layer is cached 30 days in localStorage (`project_dataLayer`, as on the source): a visitor cached before the `datalayer` seed gained `project` sends an empty `brandName` until the cache expires or is cleared.
+- Join WKND Club, Registration and Sign In XDM carry only `identityMap` and `brandName`: that is how the property defines them.
+
 ## 2026-12-21 — Task 5 (AEM Forms)
 
 ### Changes
@@ -52,6 +81,7 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - **D42** Form data layer matched to the source, form by form, by submitting the same input on both sites. Flight search pushes `from`/`to`/ISO `date`/y-n `options` on load and change and fires `flight.search`; Select on a flight writes `cart` and the flight variables; on submit `trackSubmit` adds what the source's custom blocks add, in their formats (registration: `person.isMember`, `_demosystem4.identification.core`; join: `loyaltyConsent` "true"/"false"; booking: y/n consents, seat/meal/gender defaults, order, booking reference, ticket, itinerary, cart, flight variables). Buttons and `prefWhatsapp` no longer reach the data layer. Kept different on purpose: card number, expiry and CVV never go in the data layer (the source sends them); `createAccountConsent` and the `registration` event stay (the source's registration fires none). Launch: the source's head loader ported as is (URL from the `launch` row of `/placeholders.json`); neither site has that row, so neither loads Launch today.
 - **D43** Launch on, as on Secur Financial DA: `/placeholders.json` row `launch` = the WKND Fly property `https://assets.adobedtm.com/59610d662d36/098ec00422ec/launch-009e1b337da5-development.min.js` (hard-coded in the head of wknd-fly.adobedemosystem.com, the UE site; Secur Financial's property has no WKND Fly rules). Row `datalayer` = `{"page":{},"product":{},"personalEmail":{}}`, because the property's "Profile - Email" element reads `dataLayer.personalEmail.address` unguarded. Gives Web SDK events to AEP, the property's profile viewer and consent banner. Target answers 403 "Unauthorized mbox host" for our hosts: the Target account (demosystem4) must allow them.
 - **D44** New block `hero-v2`: the source hero model (`migration-parent-repo/blocks/hero/_hero.json`) authored in DA as a two-column key/value table (left = field name or label, right = value), so every model field has a row and rows can come in any order. `hero` is unchanged. `hero-v2` rebuilds hero's image/text DOM, adds `.hero` and loads `hero.css`, so hero's look, the theme and the section rules apply; `hero-v2.css` holds only the fields hero lacks. Steps and mapping: `docs/hero-v2-key-value-block.md`.
+- **D45** Analytics events checked against the reference site, action by action. The reference loads no Launch (no `launch` row, no `js-files`) and has no webhooks authored, so its events only wait in sessionStorage and it sends no AEP call and no email. Ours sends them through the WKND Fly Launch property (D43). Fixed: Flights `Select` fired no event; it now fires `flight.selected` (`event` row overrides it), as the source's destination pages do. Flight search and Select left the page at once, which cancels the Web SDK fetch; with Launch on they now wait 2 s, as the source does, written inline in the two blocks like the source and migration-parent-repo, so the shared `scripts/custom-events.js` is unchanged. Ctrl/Cmd/Shift-click on Select still opens a new tab. Kept different: Select also fires on `/en/flights` (the source authors no event there; the UE site wknd-fly.adobedemosystem.com also defaults to `flight.selected`); without Launch neither block waits (the source always waits 2 s); the forms send their AEP events and so can trigger AJO emails (the source sends none). Details: entry 2026-12-23.
 
 ## 2026-12-22 — Form data layer working (all 4 forms)
 

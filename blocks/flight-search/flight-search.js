@@ -78,9 +78,12 @@ export default function decorate(block) {
     pushSearch(searchForm.elements);
   });
   searchForm.addEventListener('change', () => pushSearch(searchForm.elements));
-  // The event is queued in sessionStorage and sent on the results page once Launch is there.
-  searchForm.addEventListener('submit', () => {
+  searchForm.addEventListener('submit', (e) => {
     pushSearch(searchForm.elements);
-    dispatchCustomEvent(config.event || 'flight.search');
+    // Without Launch the event is queued and sent on the results page: submit at once.
+    if (!dispatchCustomEvent(config.event || 'flight.search')) return;
+    // With Launch, leaving the page would cancel the Web SDK call: wait 2 s, as the source does.
+    e.preventDefault();
+    setTimeout(() => searchForm.submit(), 2000);
   });
 }
