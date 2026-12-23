@@ -6,6 +6,7 @@ import {
   fetchAirports, fetchFlights, filterFlights, destinationCodes,
 } from '../../scripts/flights.js';
 import { cartFromTrip, flightVars } from '../../scripts/form-data-layer.js';
+import { dispatchCustomEvent } from '../../scripts/custom-events.js';
 
 // same key as the source site, so a checkout form reading the trip keeps working
 const TRIP_KEY = 'project_selected_flights';
@@ -38,11 +39,20 @@ function selectFlight(flight) {
   window.updateDataLayer?.({ cart: cartFromTrip(trip), ...flightVars(flight) });
 }
 
-function card(flight) {
+function card(flight, event) {
   const price = Number(flight.price) || 0;
   const image = flight.image ? new URL(flight.image).pathname : '';
   const select = a({ class: 'button primary', href: `${CHECKOUT}?flight=${encodeURIComponent(flight.id)}` }, 'Select');
-  select.addEventListener('click', () => selectFlight(flight));
+  select.addEventListener('click', (e) => {
+    selectFlight(flight);
+    // Ctrl/Cmd/Shift-click opens a new tab and keeps this page, and without Launch the event
+    // is queued for the next page: either way the link may go at once.
+    const sent = dispatchCustomEvent(event);
+    if (!sent || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    // With Launch, leaving the page would cancel the Web SDK call: wait 2 s, as the source does.
+    e.preventDefault();
+    setTimeout(() => { window.location.href = select.href; }, 2000);
+  });
   return li(
     { class: 'flights-card' },
     div({ class: 'flights-card-image' }, image ? createOptimizedPicture(image, `${flight.to}`, false, [{ width: '400' }]) : ''),
@@ -68,7 +78,8 @@ function card(flight) {
 
 /**
  * Flight list from /data/flights (DA structured content, see scripts/flights.js).
- * Optional author row: `destination | <country, city or airport codes>`.
+ * Optional author rows: `destination | <country, city or airport codes>` and
+ * `event | <Launch event>` fired on Select (default flight.selected, as on the source site).
  * @param {Element} block
  */
 export default async function decorate(block) {
@@ -102,6 +113,6 @@ export default async function decorate(block) {
   block.append(
     h2({ class: 'flights-title' }, title),
     p({ class: 'flights-disclaimer' }, 'Presented fares are per passenger, including fees and taxes. Additional services and amenities may vary per flight or change over time.'),
-    ul({ class: 'flights-list' }, ...list.map(card)),
+    ul({ class: 'flights-list' }, ...list.map((f) => card(f, config.event || 'flight.selected'))),
   );
 }
