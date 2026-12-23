@@ -1,13 +1,56 @@
 import { DEFAULT_THANK_YOU_MESSAGE, getSubmitBaseUrl } from './constant.js';
+import { runPostSubmit, showSuccessToast } from '../../scripts/form-post-submit.js';
 
 const ENABLE_SHEET_POST_SUBMIT = false;
 
-export function submitSuccess(e, form) {
+/**
+ * The submitted values by field name, read before the form is reset. The ids AEM puts in front
+ * of a radio group name (radiobutton-1a2b3c_paymentType) are removed so the names match the data
+ * layer.
+ */
+function readSubmittedValues(form) {
+  const values = {};
+  new FormData(form).forEach((value, name) => {
+    if (typeof value === 'string') values[name.replace(/^[a-z]+-[0-9a-f]+_/, '')] = value;
+  });
+  return values;
+}
+
+export async function submitSuccess(e, form) {
   const { payload } = e;
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
   const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
+  const message = form.dataset.successMessage || '';
+  // save the visitor, webhook, data sheet (scripts/form-post-submit.js). With a success-message
+  // row the message is shown as a toast and, when a redirect is set, the module opens the page
+  // after it.
+  // Without the row the redirect and the thank-you message stay below, as AEM sets them.
+  let redirectTo = '';
+  let settings = {};
+  try {
+    settings = JSON.parse(form.dataset.postSubmit || '{}');
+    ({ redirectTo } = await runPostSubmit({
+      config: message ? { ...settings, 'success-message': message, redirect: redirectUrl } : settings,
+      values: readSubmittedValues(form),
+    }));
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error('post submit failed', err);
+  }
+  showSuccessToast(message);
+  if (message && redirectTo) {
+    // the page changes once the message has been read
+    form.setAttribute('data-submitting', 'false');
+    return;
+  }
   if (redirectUrl) {
-    window.location.assign(encodeURI(redirectUrl));
+    // the authored redirect-delay applies without a message too
+    const delay = Number(settings['redirect-delay']) || 0;
+    const go = () => window.location.assign(encodeURI(redirectUrl));
+    if (delay > 0) setTimeout(go, delay);
+    else go();
+  } else if (message) {
+    if (!payload?.keepValues) form.reset();
   } else {
     let thankYouMessage = form.parentNode.querySelector('.form-message.success-message');
     if (!thankYouMessage) {

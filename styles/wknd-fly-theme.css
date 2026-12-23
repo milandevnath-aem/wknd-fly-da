@@ -838,3 +838,55 @@ body.wknd-fly-theme main .form.checkout .plain-text-wrapper[class*='field-headin
   font-size: 28px;
 }
 
+/* form success popup (success-message row of the Form block, scripts/form-post-submit.js) */
+body.wknd-fly-theme .form-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 35%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+body.wknd-fly-theme .form-success-overlay.visible {
+  opacity: 1;
+}
+
+body.wknd-fly-theme .form-success-popup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(90vw, 420px);
+  padding: 24px 28px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+body.wknd-fly-theme .form-success-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2e7d32;
+}
+
+body.wknd-fly-theme .form-success-icon::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 13px;
+  margin: 5px 0 0 10px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+body.wknd-fly-theme .form-success-text {
+  margin: 0;
+  color: var(--wknd-navy);
+  font-size: 18px;
+}

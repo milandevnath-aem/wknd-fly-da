@@ -1,6 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import transferRepeatableDOM, { insertAddButton, insertRemoveButton } from './components/repeat/repeat.js';
-import { emailPattern, getSubmitBaseUrl, SUBMISSION_SERVICE } from './constant.js';
+import { getSubmitBaseUrl, SUBMISSION_SERVICE } from './constant.js';
 import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
 // eslint-disable-next-line no-unused-vars
@@ -232,9 +232,6 @@ function inputDecorator(field, element) {
     if (field.default !== undefined) {
       input.setAttribute('value', field.default);
     }
-    if (input.type === 'email') {
-      input.pattern = emailPattern;
-    }
     setConstraintsMessage(element, field.constraintMessages);
     element.dataset.required = field.required;
   }
@@ -372,9 +369,14 @@ export async function createForm(formDef, data, source = 'aem') {
 
   form.addEventListener('reset', async () => {
     const response = await createForm(formDef);
-    if (response?.form) {
-      document.querySelector(`[data-action="${form?.dataset?.action}"]`)?.replaceWith(response?.form);
-    }
+    const current = document.querySelector(`[data-action="${form?.dataset?.action}"]`);
+    if (!response?.form || !current) return;
+    // the rebuilt form is bare: carry over what decorate() put on the first one
+    ['action', 'id', 'formpath', 'source', 'rules', 'redirectUrl', 'thankYouMsg', 'successMessage', 'postSubmit']
+      .forEach((key) => {
+        if (current.dataset[key] !== undefined) response.form.dataset[key] = current.dataset[key];
+      });
+    current.replaceWith(response.form);
   });
 
   form.addEventListener('submit', (e) => {
@@ -496,7 +498,53 @@ function addRequestContextToForm(formDef) {
   }
 }
 
+/**
+ * Reads and removes an optional key | value row of the block, for example
+ * redirect | /en/sign-in (the page to open after a successful submit, it wins over the redirect
+ * URL set in AEM) or success-message | Account created! (shown as a toast after a submit).
+ */
+function takeRow(block, key) {
+  const row = [...block.children].find((r) => r.children.length === 2
+    && r.children[0].textContent.trim().toLowerCase() === key);
+  if (!row) return '';
+  row.remove();
+  return row.children[1].textContent.trim();
+}
+
+/**
+ * Reads and removes the optional post-submit rows (form-type, webhook, webhook-form-id,
+ * button-data, redirect-delay), see scripts/form-post-submit.js.
+ */
+function takePostSubmitRows(block) {
+  const keys = ['form-type', 'webhook', 'webhook-form-id', 'button-data', 'redirect-delay'];
+  const config = {};
+  [...block.children].forEach((row) => {
+    const key = row.children.length === 2 ? row.children[0].textContent.trim().toLowerCase() : '';
+    if (!keys.includes(key)) return;
+    config[key] = row.children[1].textContent.trim();
+    row.remove();
+  });
+  return config;
+}
+
+/**
+ * Date fields without an authored display format show the runtime's short locale format (M/d/YY,
+ * 5/15/90). They show and take ISO dates instead, as the forms' labels ask (YYYY-MM-DD).
+ */
+function isoDates(node) {
+  if (!node || typeof node !== 'object') return;
+  if (node.fieldType === 'date-input' && !node.displayFormat) {
+    node.displayFormat = 'yyyy-MM-dd';
+    node.placeholder = node.placeholder || 'YYYY-MM-DD';
+  }
+  Object.values(node[':items'] || {}).forEach(isoDates);
+  (Array.isArray(node.items) ? node.items : []).forEach(isoDates);
+}
+
 export default async function decorate(block) {
+  const redirect = takeRow(block, 'redirect');
+  const successMessage = takeRow(block, 'success-message');
+  const postSubmit = takePostSubmitRows(block);
   let container = block.querySelector('a[href]');
   let formDef;
   let pathname;
@@ -513,6 +561,7 @@ export default async function decorate(block) {
   let rules = true;
   let form;
   if (formDef) {
+    isoDates(formDef);
     const submitProps = formDef?.properties?.['fd:submit'];
     const actionType = submitProps?.actionName || formDef?.properties?.actionType;
     const spreadsheetUrl = submitProps?.spreadsheet?.spreadsheetUrl
@@ -544,8 +593,13 @@ export default async function decorate(block) {
         form = await createFormForAuthoring(formDef);
       }
     }
-    form.dataset.redirectUrl = formDef.redirectUrl || '';
+    form.dataset.redirectUrl = redirect || formDef.redirectUrl || '';
     form.dataset.thankYouMsg = formDef.thankYouMsg || '';
+    form.dataset.successMessage = successMessage;
+    // the form title, or the last part of the form path, tells the type (create-account,
+    // sign-in, ...) unless form-type is authored
+    const formName = formDef.title || pathname?.split('/').filter(Boolean).pop() || '';
+    form.dataset.postSubmit = JSON.stringify({ ...postSubmit, 'form-id': formName });
     form.dataset.action = formDef.action || pathname?.split('.json')[0];
     form.dataset.source = source;
     form.dataset.rules = rules;
