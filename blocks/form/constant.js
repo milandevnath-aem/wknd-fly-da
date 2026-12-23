@@ -26,6 +26,11 @@ export const emailPattern = '([A-Za-z0-9][._]?)+[A-Za-z0-9]@[A-Za-z0-9]+(\.?[A-Z
 // POC: forms submit to AEM Publish (the aem.page origin only accepts GET).
 let submitBaseUrl = 'https://publish-p35437-e2207568.adobeaemcloud.com';
 
+// ponytail: false = AEM forms skip the POST to AEM Publish, as on Secur Financial DA (the
+// Publish endpoint rejects our hosts). The data layer, Launch event, redirect and thank-you
+// message still run. Set true to post again.
+export const SUBMIT_TO_AEM = false;
+
 export const SUBMISSION_SERVICE = 'https://forms.adobe.com/adobe/forms/af/submit/';
 
 export function setSubmitBaseUrl(url) {
