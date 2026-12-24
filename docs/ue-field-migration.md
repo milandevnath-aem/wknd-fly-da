@@ -124,7 +124,7 @@ On the source: 14 pages (`/en/destinations/chicago`, `/en/destinations/france`, 
 
 | Field | Parent | Source model | Set on source | Values seen | DA today | Proposed |
 | --- | --- | --- | --- | --- | --- | --- |
-| `itemAlignment` | yes | yes | 14/14 | content | - | Migrate |
+| `itemAlignment` | yes | yes | no cell (the crawl matched content cells; the source stores it as a hidden AEM property) |  | - | Skip (D66) |
 | `custom-class` | yes | - | no cell |  | - | Migrate (optional, unused on source) |
 | `mobilelayout` | yes | - | no cell |  | - | Skip (mobile app channel) |
 | `showBorder` | yes | - | no cell |  | - | Migrate (optional, unused on source) |
@@ -238,8 +238,7 @@ Order = source model order, then parent-only additions. Defaults from the parent
 | --- | --- | --- |
 | hero | `image`, `text`, `herolayout`, `ctastyle`, `backgroundstyle`, `backgroundcolor`, `alignment`, `verticalalignment`, `isfullwidth`, `height`, `color`, `link`, `buttoneventtype`, `custom-class`, `enableunderline`, `textoverlay` (16; alt text stays on the image) | `herolayout` overlay, `backgroundstyle` default, `isfullwidth` false, `enableunderline` true, `textoverlay` true; others `NA` |
 | cards, per card (columns) | `image`, `text`, `ctastyle`, `link`, `alignment`, `custom-class` (layout C, D61) | `NA`; `style` / `imagestyle` stay block variants (`compact`, `icons`); the other card fields are left out until needed |
-| columns, block | `columnWidths`, `custom-class` | `NA` |
-| columns, per column | `itemAlignment`, `custom-class` | `itemAlignment` vertical |
+| columns | none (D66): styling by block variants, e.g. `columns (offer)` | - |
 | flights | `destination`, `event` (= `buttoneventtype`), `checkoutpath`, `custom-class` | `destination` NA, `event` flight.selected, `checkoutpath` /en/checkout |
 | flight-search | `results`, `event` (= `buttoneventtype`), `custom-class` | `results` /en/flights, `event` flight.search |
 | search | `searchPath`, `searchstyle`, `custom-class` | `searchstyle` NA |

@@ -2,6 +2,8 @@ import {
   createOptimizedPicture,
   decorateIcons,
   fetchPlaceholders,
+  readBlockConfig,
+  toClassName,
 } from '../../scripts/aem.js';
 
 const searchParams = new URLSearchParams(window.location.search);
@@ -203,7 +205,9 @@ async function handleSearch(e, block, config) {
   }
   const searchTerms = searchValue.toLowerCase().split(/\s+/).filter((term) => !!term);
 
-  const data = await fetchData(config.source);
+  const prefix = (config.searchpath || '').replace(/\/$/, '');
+  const data = (await fetchData(config.source))
+    .filter((d) => !prefix || d.path === prefix || d.path.startsWith(`${prefix}/`));
   const filteredData = filterData(searchTerms, data);
   await renderResults(block, config, filteredData, searchTerms);
 }
@@ -251,11 +255,16 @@ function searchBox(block, config) {
 }
 
 export default async function decorate(block) {
+  const config = readBlockConfig(block);
+  // every row is always present for UE; "NA" means not set
+  Object.keys(config).forEach((k) => { if (/^na$/i.test(config[k])) delete config[k]; });
+  (config['custom-class'] || '').split(/[\s,]+/).map(toClassName).filter(Boolean)
+    .forEach((cls) => block.classList.add(cls));
   const placeholders = await fetchPlaceholders();
-  const source = block.querySelector('a[href]') ? block.querySelector('a[href]').href : '/query-index.json';
+  const source = '/query-index.json';
   block.innerHTML = '';
   block.append(
-    searchBox(block, { source, placeholders }),
+    searchBox(block, { source, placeholders, searchpath: config.searchpath }),
     searchResultsContainer(block),
   );
 

@@ -637,10 +637,28 @@
         {
           "title": "Search",
           "id": "search",
+          "model": "search",
           "plugins": {
             "da": {
-              "rows": 1,
-              "columns": 1
+              "unsafeHTML": "<div class=\"search\"><div><div><p>searchpath</p></div><div><p>NA</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div></div>",
+              "fields": [
+                {
+                  "name": "searchpath",
+                  "selector": "div:nth-child(1)>div:nth-child(2)>p"
+                },
+                {
+                  "name": "customclass",
+                  "selector": "div:nth-child(2)>div:nth-child(2)>p"
+                },
+                {
+                  "name": "key_searchpath",
+                  "selector": "div:nth-child(1)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_customclass",
+                  "selector": "div:nth-child(2)>div:nth-child(1)>p"
+                }
+              ]
             }
           }
         },

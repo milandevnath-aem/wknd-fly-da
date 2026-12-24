@@ -1165,15 +1165,41 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "div:nth-child(1)>div:nth-child(1)>p:nth-child(1)>a:nth-child(1)[href]",
-        "label": "Search URL",
-        "required": true
+        "name": "searchpath",
+        "label": "Search path",
+        "description": "Only pages under this path, e.g. /en/destinations (NA = whole site).",
+        "required": true,
+        "value": "NA"
       },
       {
         "component": "text",
-        "name": "div:nth-child(1)>div:nth-child(1)>p:nth-child(1)>a:nth-child(1)",
-        "label": "Search URL Text",
-        "valueType": "string"
+        "valueType": "string",
+        "name": "customclass",
+        "label": "Custom class",
+        "description": "Space-separated CSS classes for the block (NA = none).",
+        "required": true,
+        "value": "NA"
+      },
+      {
+        "component": "tab",
+        "name": "rowKeys",
+        "label": "Row keys"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_searchpath",
+        "label": "searchpath",
+        "value": "searchpath",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_customclass",
+        "label": "custom-class",
+        "value": "custom-class",
+        "readOnly": true
       }
     ]
   },
