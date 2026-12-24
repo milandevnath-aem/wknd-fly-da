@@ -437,7 +437,7 @@
               "fields": [
                 {
                   "name": "fragment",
-                  "selector": "div>div>a[href]"
+                  "selector": "div>div>p>a[href]"
                 }
               ]
             }
