@@ -419,6 +419,304 @@
     ]
   },
   {
+    "id": "hero-v2",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "label": "Image",
+        "name": "image"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Image alt",
+        "name": "imageAlt"
+      },
+      {
+        "component": "richtext",
+        "label": "Text",
+        "name": "text"
+      },
+      {
+        "component": "select",
+        "label": "Hero layout style",
+        "value": "overlay",
+        "options": [
+          {
+            "name": "Overlay",
+            "value": "overlay"
+          },
+          {
+            "name": "Image Left",
+            "value": "image-left"
+          },
+          {
+            "name": "Image Right",
+            "value": "image-right"
+          },
+          {
+            "name": "Image Top",
+            "value": "image-top"
+          },
+          {
+            "name": "Image Bottom",
+            "value": "image-bottom"
+          },
+          {
+            "name": "Image Background Text Left",
+            "value": "image-background-text-left"
+          },
+          {
+            "name": "Image Background Text Right",
+            "value": "image-background-text-right"
+          }
+        ],
+        "name": "herolayout"
+      },
+      {
+        "component": "select",
+        "label": "CTA style",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Button",
+            "value": "button"
+          },
+          {
+            "name": "Button Secondary",
+            "value": "button-secondary"
+          },
+          {
+            "name": "Link",
+            "value": "link"
+          }
+        ],
+        "name": "ctastyle"
+      },
+      {
+        "component": "select",
+        "label": "Background style",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Theme Dark",
+            "value": "theme-dark"
+          },
+          {
+            "name": "Theme Light",
+            "value": "theme-light"
+          }
+        ],
+        "name": "backgroundstyle"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Background color",
+        "description": "Hex, e.g. #f5f5f5",
+        "name": "backgroundcolor"
+      },
+      {
+        "component": "select",
+        "label": "Alignment",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Left",
+            "value": "left"
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          }
+        ],
+        "name": "alignment"
+      },
+      {
+        "component": "select",
+        "label": "Vertical alignment",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Top",
+            "value": "top"
+          },
+          {
+            "name": "Middle",
+            "value": "middle"
+          },
+          {
+            "name": "Bottom",
+            "value": "bottom"
+          }
+        ],
+        "name": "verticalalignment"
+      },
+      {
+        "component": "select",
+        "label": "Full width",
+        "value": "false",
+        "options": [
+          {
+            "name": "Yes",
+            "value": "true"
+          },
+          {
+            "name": "No",
+            "value": "false"
+          }
+        ],
+        "name": "isfullwidth"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Height",
+        "description": "500px, 60vh or auto",
+        "name": "height"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Text color",
+        "description": "Hex",
+        "name": "color"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Section link",
+        "description": "Makes the whole hero clickable",
+        "name": "link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Button event type",
+        "name": "buttoneventtype"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Custom class",
+        "name": "customClass"
+      },
+      {
+        "component": "select",
+        "label": "Enable underline in title",
+        "value": "true",
+        "options": [
+          {
+            "name": "Yes",
+            "value": "true"
+          },
+          {
+            "name": "No",
+            "value": "false"
+          }
+        ],
+        "name": "enableunderline"
+      },
+      {
+        "component": "select",
+        "label": "Text overlay",
+        "value": "true",
+        "options": [
+          {
+            "name": "Yes",
+            "value": "true"
+          },
+          {
+            "name": "No",
+            "value": "false"
+          }
+        ],
+        "name": "textoverlay"
+      },
+      {
+        "component": "select",
+        "label": "Mobile: card type",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Image Text One Line",
+            "value": "image-text-one-line"
+          },
+          {
+            "name": "Overlay",
+            "value": "overlay"
+          },
+          {
+            "name": "Stacked",
+            "value": "stacked"
+          },
+          {
+            "name": "Partial Overlay",
+            "value": "partial-overlay"
+          }
+        ],
+        "description": "Only with Image Left / Image Right, below 600px",
+        "name": "mobilecardstyle"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "label": "Mobile: overlay opacity",
+        "description": "0 to 1, e.g. 0.5",
+        "name": "mobileopacity"
+      },
+      {
+        "component": "select",
+        "label": "Mobile: text alignment",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Left",
+            "value": "left"
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          }
+        ],
+        "name": "mobilehorizontalalignment"
+      }
+    ]
+  },
+  {
     "id": "hero",
     "fields": [
       {

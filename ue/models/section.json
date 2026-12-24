@@ -54,7 +54,8 @@
         "flights",
         "flight-search",
         "trip-summary",
-        "structured-teaser"
+        "structured-teaser",
+        "hero-v2"
       ]
     }
   ]
