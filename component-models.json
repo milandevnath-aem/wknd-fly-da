@@ -318,14 +318,37 @@
         "valueType": "string",
         "name": "results",
         "label": "Results page",
-        "value": "/en/flights"
+        "value": "/en/flights",
+        "required": true
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "event",
         "label": "Launch event on search",
-        "value": "flight.search"
+        "value": "flight.search",
+        "required": true
+      },
+      {
+        "component": "tab",
+        "name": "rowKeys",
+        "label": "Row keys"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_results",
+        "label": "results",
+        "value": "results",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_event",
+        "label": "event",
+        "value": "event",
+        "readOnly": true
       }
     ]
   },
@@ -337,14 +360,38 @@
         "valueType": "string",
         "name": "destination",
         "label": "Destination",
-        "description": "Country, city or airport codes (comma separated). Empty: the destination page path, or ?from=&to= on the results page."
+        "description": "Country, city or airport codes (comma separated). NA: the destination page path, or ?from=&to= on the results page.",
+        "required": true,
+        "value": "NA"
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "event",
         "label": "Launch event on Select",
-        "value": "flight.selected"
+        "value": "flight.selected",
+        "required": true
+      },
+      {
+        "component": "tab",
+        "name": "rowKeys",
+        "label": "Row keys"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_destination",
+        "label": "destination",
+        "value": "destination",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_event",
+        "label": "event",
+        "value": "event",
+        "readOnly": true
       }
     ]
   },
