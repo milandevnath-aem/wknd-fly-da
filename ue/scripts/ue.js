@@ -10,7 +10,6 @@
  * governing permissions and limitations under the License.
  */
 
-import { showSlide } from '../../blocks/carousel/carousel.js';
 import { moveInstrumentation } from './ue-utils.js';
 
 const setupObservers = () => {
@@ -108,8 +107,9 @@ const setupUEEventHandlers = () => {
             element.open = true;
             break;
           case 'carousel':
+            // ponytail: our carousel is a scroll slider with no showSlide(), so scroll the slide in
             if (index) {
-              showSlide(blockEl, index);
+              blockEl.querySelectorAll('li')[index]?.scrollIntoView({ block: 'nearest', inline: 'start' });
             }
             break;
           case 'tabs':
