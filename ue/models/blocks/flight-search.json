@@ -1,0 +1,46 @@
+{
+  "definitions": [
+    {
+      "title": "Flight Search",
+      "id": "flight-search",
+      "model": "flight-search",
+      "plugins": {
+        "da": {
+          "unsafeHTML": "<div class=\"flight-search\"><div><div>results</div><div></div></div><div><div>event</div><div></div></div></div>",
+          "fields": [
+            {
+              "name": "results",
+              "selector": "div:nth-child(1)>div:nth-child(2)"
+            },
+            {
+              "name": "event",
+              "selector": "div:nth-child(2)>div:nth-child(2)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "flight-search",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "results",
+          "label": "Results page",
+          "value": "/en/flights"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "event",
+          "label": "Launch event on search",
+          "value": "flight.search"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

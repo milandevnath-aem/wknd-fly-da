@@ -25,7 +25,10 @@
       "video",
       "dynamicmedia-template",
       "teaser",
-      "promotion"
+      "flights",
+      "flight-search",
+      "trip-summary",
+      "structured-teaser"
     ]
   },
   {
@@ -64,6 +67,19 @@
       "text",
       "image"
     ]
+  },
+  {
+    "id": "table",
+    "rte": {
+      "toolbar": {
+        "insert": [
+          "table"
+        ],
+        "sections": [
+          "insert"
+        ]
+      }
+    }
   },
   {
     "id": "tabs",

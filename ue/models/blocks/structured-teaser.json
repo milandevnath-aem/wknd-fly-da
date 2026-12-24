@@ -1,0 +1,38 @@
+{
+  "definitions": [
+    {
+      "title": "Structured Teaser",
+      "id": "structured-teaser",
+      "model": "structured-teaser",
+      "plugins": {
+        "da": {
+          "name": "structured-teaser",
+          "rows": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "name": "fragment",
+              "selector": "div>div>a[href]"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "structured-teaser",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "fragment",
+          "label": "Structured content path",
+          "required": true,
+          "description": "For example /data/promotions/fragment-one"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

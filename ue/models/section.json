@@ -50,7 +50,11 @@
         "text",
         "video",
         "dynamicmedia-template",
-        "teaser"
+        "teaser",
+        "flights",
+        "flight-search",
+        "trip-summary",
+        "structured-teaser"
       ]
     }
   ]

@@ -299,6 +299,110 @@
     ]
   },
   {
+    "id": "embed",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "embedUrl",
+        "label": "URL (YouTube, Vimeo, Twitter)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "flight-search",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "results",
+        "label": "Results page",
+        "value": "/en/flights"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "event",
+        "label": "Launch event on search",
+        "value": "flight.search"
+      }
+    ]
+  },
+  {
+    "id": "flights",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "destination",
+        "label": "Destination",
+        "description": "Country, city or airport codes (comma separated). Empty: the destination page path, or ?from=&to= on the results page."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "event",
+        "label": "Launch event on Select",
+        "value": "flight.selected"
+      }
+    ]
+  },
+  {
+    "id": "form",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "formUrl",
+        "label": "Form URL",
+        "required": true,
+        "description": "https://main--aem-forms--harshal759.aem.page/forms/wknd-fly-forms/<form>"
+      },
+      {
+        "component": "select",
+        "name": "formType",
+        "label": "Form type",
+        "value": "",
+        "options": [
+          {
+            "name": "From the form name",
+            "value": ""
+          },
+          {
+            "name": "Registration",
+            "value": "registration"
+          },
+          {
+            "name": "Sign in",
+            "value": "sign-in"
+          },
+          {
+            "name": "Join",
+            "value": "join"
+          },
+          {
+            "name": "Checkout",
+            "value": "checkout"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "successMessage",
+        "label": "Success message"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "redirect",
+        "label": "Redirect after submit",
+        "description": "A path on this site, e.g. /en/sign-in"
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
@@ -453,6 +557,30 @@
         "name": "div:nth-child(1)>div:nth-child(1)>p:nth-child(1)>a:nth-child(1)",
         "label": "Search URL Text",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "structured-teaser",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "fragment",
+        "label": "Structured content path",
+        "required": true,
+        "description": "For example /data/promotions/fragment-one"
+      }
+    ]
+  },
+  {
+    "id": "table",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "table",
+        "value": "",
+        "label": "Table Content"
       }
     ]
   },

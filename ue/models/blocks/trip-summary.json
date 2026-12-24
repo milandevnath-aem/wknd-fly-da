@@ -1,0 +1,15 @@
+{
+  "definitions": [
+    {
+      "title": "Trip Summary",
+      "id": "trip-summary",
+      "plugins": {
+        "da": {
+          "unsafeHTML": "<div class=\"trip-summary\"><div><div></div></div></div>"
+        }
+      }
+    }
+  ],
+  "models": [],
+  "filters": []
+}
