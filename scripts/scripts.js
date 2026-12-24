@@ -416,7 +416,10 @@ async function loadPage() {
 // Universal Editor (the *.ue.da.live host): load its instrumentation before decorating the page
 if (/\.(stage-ue|ue)\.da\.live$/.test(window.location.hostname)) {
   // eslint-disable-next-line import/no-unresolved
-  await import(`${window.hlx.codeBasePath}/ue/scripts/ue.js`).then(({ default: ue }) => ue());
+  // a UE script error must never keep the page from rendering
+  await import(`${window.hlx.codeBasePath}/ue/scripts/ue.js`).then(({ default: ue }) => ue())
+    // eslint-disable-next-line no-console
+    .catch((e) => console.error('[ue] instrumentation failed', e));
 }
 
 loadPage();
