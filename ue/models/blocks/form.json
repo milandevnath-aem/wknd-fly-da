@@ -1,0 +1,89 @@
+{
+  "definitions": [
+    {
+      "title": "Form (AEM Forms)",
+      "id": "form",
+      "model": "form",
+      "plugins": {
+        "da": {
+          "unsafeHTML": "<div class=\"form\"><div><div><a href=\"\"></a></div></div><div><div>form-type</div><div></div></div><div><div>success-message</div><div></div></div><div><div>redirect</div><div></div></div></div>",
+          "fields": [
+            {
+              "name": "formUrl",
+              "selector": "div:nth-child(1)>div>a[href]"
+            },
+            {
+              "name": "formType",
+              "selector": "div:nth-child(2)>div:nth-child(2)"
+            },
+            {
+              "name": "successMessage",
+              "selector": "div:nth-child(3)>div:nth-child(2)"
+            },
+            {
+              "name": "redirect",
+              "selector": "div:nth-child(4)>div:nth-child(2)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "form",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "formUrl",
+          "label": "Form URL",
+          "required": true,
+          "description": "https://main--aem-forms--harshal759.aem.page/forms/wknd-fly-forms/<form>"
+        },
+        {
+          "component": "select",
+          "name": "formType",
+          "label": "Form type",
+          "value": "",
+          "options": [
+            {
+              "name": "From the form name",
+              "value": ""
+            },
+            {
+              "name": "Registration",
+              "value": "registration"
+            },
+            {
+              "name": "Sign in",
+              "value": "sign-in"
+            },
+            {
+              "name": "Join",
+              "value": "join"
+            },
+            {
+              "name": "Checkout",
+              "value": "checkout"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "successMessage",
+          "label": "Success message"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "redirect",
+          "label": "Redirect after submit",
+          "description": "A path on this site, e.g. /en/sign-in"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

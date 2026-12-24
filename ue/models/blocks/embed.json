@@ -1,0 +1,37 @@
+{
+  "definitions": [
+    {
+      "title": "Embed",
+      "id": "embed",
+      "model": "embed",
+      "plugins": {
+        "da": {
+          "name": "embed",
+          "rows": 1,
+          "columns": 1,
+          "fields": [
+            {
+              "name": "embedUrl",
+              "selector": "div>div>p>a[href]"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "embed",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "embedUrl",
+          "label": "URL (YouTube, Vimeo, Twitter)",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

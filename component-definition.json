@@ -230,6 +230,92 @@
           }
         },
         {
+          "title": "Embed",
+          "id": "embed",
+          "model": "embed",
+          "plugins": {
+            "da": {
+              "name": "embed",
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "embedUrl",
+                  "selector": "div>div>p>a[href]"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Flight Search",
+          "id": "flight-search",
+          "model": "flight-search",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div class=\"flight-search\"><div><div>results</div><div></div></div><div><div>event</div><div></div></div></div>",
+              "fields": [
+                {
+                  "name": "results",
+                  "selector": "div:nth-child(1)>div:nth-child(2)"
+                },
+                {
+                  "name": "event",
+                  "selector": "div:nth-child(2)>div:nth-child(2)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Flights",
+          "id": "flights",
+          "model": "flights",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div class=\"flights\"><div><div>destination</div><div></div></div><div><div>event</div><div></div></div></div>",
+              "fields": [
+                {
+                  "name": "destination",
+                  "selector": "div:nth-child(1)>div:nth-child(2)"
+                },
+                {
+                  "name": "event",
+                  "selector": "div:nth-child(2)>div:nth-child(2)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Form (AEM Forms)",
+          "id": "form",
+          "model": "form",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div class=\"form\"><div><div><a href=\"\"></a></div></div><div><div>form-type</div><div></div></div><div><div>success-message</div><div></div></div><div><div>redirect</div><div></div></div></div>",
+              "fields": [
+                {
+                  "name": "formUrl",
+                  "selector": "div:nth-child(1)>div>a[href]"
+                },
+                {
+                  "name": "formType",
+                  "selector": "div:nth-child(2)>div:nth-child(2)"
+                },
+                {
+                  "name": "successMessage",
+                  "selector": "div:nth-child(3)>div:nth-child(2)"
+                },
+                {
+                  "name": "redirect",
+                  "selector": "div:nth-child(4)>div:nth-child(2)"
+                }
+              ]
+            }
+          }
+        },
+        {
           "title": "Fragment",
           "id": "fragment",
           "model": "fragment",
@@ -340,6 +426,43 @@
           }
         },
         {
+          "title": "Structured Teaser",
+          "id": "structured-teaser",
+          "model": "structured-teaser",
+          "plugins": {
+            "da": {
+              "name": "structured-teaser",
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "fragment",
+                  "selector": "div>div>a[href]"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Table",
+          "id": "table",
+          "model": "table",
+          "filter": "table",
+          "plugins": {
+            "da": {
+              "name": "table",
+              "rows": 1,
+              "columns": 1,
+              "fields": [
+                {
+                  "name": "table",
+                  "selector": "div>div"
+                }
+              ]
+            }
+          }
+        },
+        {
           "title": "Tabs",
           "id": "tabs",
           "model": "tabs",
@@ -422,6 +545,15 @@
                   "selector": "div:nth-child(6)>div:nth-child(1)>a[href]"
                 }
               ]
+            }
+          }
+        },
+        {
+          "title": "Trip Summary",
+          "id": "trip-summary",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div class=\"trip-summary\"><div><div></div></div></div>"
             }
           }
         },

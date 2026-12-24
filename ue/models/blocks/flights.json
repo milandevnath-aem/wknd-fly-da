@@ -1,0 +1,46 @@
+{
+  "definitions": [
+    {
+      "title": "Flights",
+      "id": "flights",
+      "model": "flights",
+      "plugins": {
+        "da": {
+          "unsafeHTML": "<div class=\"flights\"><div><div>destination</div><div></div></div><div><div>event</div><div></div></div></div>",
+          "fields": [
+            {
+              "name": "destination",
+              "selector": "div:nth-child(1)>div:nth-child(2)"
+            },
+            {
+              "name": "event",
+              "selector": "div:nth-child(2)>div:nth-child(2)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "flights",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "destination",
+          "label": "Destination",
+          "description": "Country, city or airport codes (comma separated). Empty: the destination page path, or ?from=&to= on the results page."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "event",
+          "label": "Launch event on Select",
+          "value": "flight.selected"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
