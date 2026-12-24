@@ -344,11 +344,11 @@
           "model": "form",
           "plugins": {
             "da": {
-              "unsafeHTML": "<div class=\"form\"><div><div><a href=\"\"></a></div></div><div><div><p>form-type</p></div><div><p>NA</p></div></div><div><div><p>success-message</p></div><div><p>NA</p></div></div><div><div><p>redirect</p></div><div><p>NA</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div></div>",
+              "unsafeHTML": "<div class=\"form\"><div><div><p>https://main--aem-forms--harshal759.aem.page/forms/wknd-fly-forms/</p></div></div><div><div><p>form-type</p></div><div><p>NA</p></div></div><div><div><p>success-message</p></div><div><p>NA</p></div></div><div><div><p>redirect</p></div><div><p>NA</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div></div>",
               "fields": [
                 {
                   "name": "formUrl",
-                  "selector": "div:nth-child(1)>div>a[href]"
+                  "selector": "div:nth-child(1)>div>p"
                 },
                 {
                   "name": "formType",

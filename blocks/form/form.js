@@ -549,13 +549,17 @@ export default async function decorate(block) {
   const postSubmit = takePostSubmitRows(block);
   takeRow(block, 'custom-class').split(/[\s,]+/).map(toClassName).filter(Boolean)
     .forEach((cls) => block.classList.add(cls));
-  let container = block.querySelector('a[href]');
+  // the form URL: plain text in the first cell (what UE writes, kept as is) or a link
+  const firstCell = block.firstElementChild?.firstElementChild;
+  const urlText = /^https?:\/\/\S+$/.test(firstCell?.textContent.trim()) ? firstCell : null;
+  let container = urlText || block.querySelector('a[href]');
   let formDef;
   let pathname;
   if (container) {
     // Edge Delivery turns links to *.aem.page / *.aem.live into relative paths and keeps the
     // full address in the title, so the public form URL is read from there.
-    const formUrl = /^https?:\/\//.test(container.title || '') ? container.title : container.href;
+    const formUrl = urlText ? urlText.textContent.trim()
+      : (/^https?:\/\//.test(container.title || '') && container.title) || container.href;
     ({ pathname } = new URL(formUrl));
     formDef = await fetchForm(formUrl);
   } else {
