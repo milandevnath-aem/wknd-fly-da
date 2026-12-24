@@ -413,6 +413,12 @@ async function loadPage() {
   loadDelayed();
 }
 
+// Universal Editor (the *.ue.da.live host): load its instrumentation before decorating the page
+if (/\.(stage-ue|ue)\.da\.live$/.test(window.location.hostname)) {
+  // eslint-disable-next-line import/no-unresolved
+  await import(`${window.hlx.codeBasePath}/ue/scripts/ue.js`).then(({ default: ue }) => ue());
+}
+
 loadPage();
 
 (async function loadDa() {
