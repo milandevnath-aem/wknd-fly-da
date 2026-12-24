@@ -248,3 +248,18 @@ Order = source model order, then parent-only additions. Defaults from the parent
 | library-only blocks | `custom-class`; video also `started-event-type`, `ended-event-type`; teaser also `useSwoosh` | `NA` |
 
 Open for Phase 2: how block-level rows sit on top of item rows in cards and columns, and how per-item fields appear (extra columns per card or column).
+
+## Phase 2 spike: cards layout
+
+Test page: DA `drafts/cards-layout-spike` (three cards from `/en/destinations`, three layouts). UE model on branch `ue-field-migration` (commit 46b4b8d) maps layout A.
+
+| Layout | DA editor | UE | Round trip |
+| --- | --- | --- | --- |
+| **A**: one cell per field (image, text, then 11 setting cells), `limit` row on top | Poor: 13 columns squeeze the card text to one word per line; setting cells have no labels | Good: all 13 fields show with the right values (selects for style, image style, CTA style, alignment, booleans) | Clean: editing Background Color in UE changed only that cell; every other cell and block unchanged |
+| **B**: image, text, one settings cell with `key: value` lines | Good: readable, labelled | Not mappable: UE selectors are positional and would write bare values over the `key:` prefix | Not tested (no model) |
+| **C**: block variant for shared style + 4 cells (ctastyle, link, alignment, custom-class) | Fair: 6 columns, text still narrow, no labels | Would map like A with fewer fields | Not tested (same mechanism as A) |
+
+Not yet checked: how cards.js should treat the `limit` row (today it renders as a card) and whether UE's "add card" uses the 13-cell template.
+
+**Reading:** UE needs positional cells (A or C); DA authors need labels (B). No layout serves both. Options: (1) A, with DA authors editing card settings in UE (Open in UE); (2) C, keeping shared settings as block variants and only per-card fields as cells; (3) B for DA and no UE editing of card settings.
+
