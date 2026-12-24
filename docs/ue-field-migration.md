@@ -1,6 +1,6 @@
-# UE field migration: field inventory (Phase 0)
+# UE field migration: field inventory and decisions
 
-Every field of the parent repo's UE models, checked against what the source WKND Fly site actually authors and what our DA blocks do today. This is the input for Phase 1 (decide per field); the **Proposed** column is a first pass, not a decision.
+Every field of the parent repo's UE models, checked against what the source WKND Fly site actually authors and what our DA blocks do today. The field tables are the Phase 0 inventory; their **Proposed** column was a first pass. The decisions and the final rows per block are in **Phase 1 decisions** at the end.
 
 ## Sources
 
@@ -212,11 +212,39 @@ No migrated page uses these; their extra fields only matter for new content.
 | fragment | `custom-class` | - |
 | dynamicmedia-template | `custom-class` | - |
 
-## Decisions for Phase 1
+## Phase 1 decisions
 
-1. Which model to follow where they differ: the parent's latest or the source site's (the content's)?
-2. Fields never set on the source: migrate as optional rows with the parent default, or leave out until needed?
-3. `mobile*` fields: skip (mobile app channel), or keep as rows with no web effect?
-4. Webhook button fields (`buttonwebhookurl`, `buttonformid`, `buttondata`): keep, wired to the post-submit webhook code (D47), or drop? On the source they only hold sample values.
-5. Content fragment fields: map to the `/data` sheets (as today) and leave out of the rows?
-6. The three destination pages without a flights block: add it?
+Agreed on 2026-12-25 (the recommended answers):
+
+1. **Model:** follow the source site's model, since existing content matches it. Add a parent-only field only where it changes the web page.
+2. **Fields never set on the source:** keep them, as optional rows holding the parent default (or `NA`).
+3. **`mobile*` fields:** skip. They are for the mobile app. hero-v2's web use of `mobilecardstyle`, `mobileopacity` and `mobilehorizontalalignment` is removed.
+4. **Webhook button fields** (`buttonwebhookurl`, `buttonformid`, `buttondata`): left out. The source holds only sample values (`sample-webhook`); add them when a real webhook exists.
+5. **Content fragment fields:** no rows. They stay mapped to the `/data` sheets (`destination` / `results` rows as today).
+6. **Destination pages without flights:** add the flights block to `/en/destinations/adrenaline-rush`, `/en/destinations/culinary-passport` and `/en/destinations/europian-destination`.
+
+Also settled:
+
+- **One custom-class row.** The source's `customstyles` and the parent's `custom-class` do the same thing (extra CSS classes on the block or card): one `custom-class` row, also read under the label `customstyles`.
+- **`cards.classes`** (free CSS classes on the block) is DA's own block variant syntax (`cards (compact)`): no row.
+- **Left out as structural or app-only:** `columns.columns` / `columns.rows` (only size a new table in UE), `column.showBorder` (mobile app), `form.basic` (AEM Forms properties, set on the forms site).
+- **Variants stay working.** `cards compact` / `icons` and `hero left short` / `right` keep rendering; a row, when set, wins over the variant.
+
+### Final rows per block
+
+Order = source model order, then parent-only additions. Defaults from the parent model; `NA` = not set.
+
+| Block | Rows (in order) | Default when not authored |
+| --- | --- | --- |
+| hero | `image`, `text`, `herolayout`, `ctastyle`, `backgroundstyle`, `backgroundcolor`, `alignment`, `verticalalignment`, `isfullwidth`, `height`, `color`, `link`, `buttoneventtype`, `custom-class`, `enableunderline`, `textoverlay` (16; alt text stays on the image) | `herolayout` overlay, `backgroundstyle` default, `isfullwidth` false, `enableunderline` true, `textoverlay` true; others `NA` |
+| cards, per card (columns) | `image`, `text`, `style`, `imagestyle`, `ctastyle`, `link`, `selectable`, `alignment`, `backgroundcolor`, `buttoneventtype`, `custom-class`, `overlaybackground`, `textcolor` (13) | `selectable` false, `overlaybackground` true; others `NA` |
+| cards, block (key / value rows on top) | `limit` | `0` (all) |
+| columns, block | `columnWidths`, `custom-class` | `NA` |
+| columns, per column | `itemAlignment`, `custom-class` | `itemAlignment` vertical |
+| flights | `destination`, `event` (= `buttoneventtype`), `checkoutpath`, `custom-class` | `destination` NA, `event` flight.selected, `checkoutpath` /en/checkout |
+| flight-search | `results`, `event` (= `buttoneventtype`), `custom-class` | `results` /en/flights, `event` flight.search |
+| search | `searchPath`, `searchstyle`, `custom-class` | `searchstyle` NA |
+| form | link, `form-type`, `success-message`, `redirect` (as today), `custom-class` | `NA` |
+| library-only blocks | `custom-class`; video also `started-event-type`, `ended-event-type`; teaser also `useSwoosh` | `NA` |
+
+Open for Phase 2: how block-level rows sit on top of item rows in cards and columns, and how per-item fields appear (extra columns per card or column).
