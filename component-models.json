@@ -1772,6 +1772,62 @@
         "label": "Video URL",
         "valueType": "string",
         "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "startedeventtype",
+        "label": "Started event type",
+        "description": "Analytics event when the video starts (.mp4 only; NA = none)",
+        "required": true,
+        "value": "NA"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "endedeventtype",
+        "label": "Ended event type",
+        "description": "Analytics event when the video ends (.mp4 only; NA = none)",
+        "required": true,
+        "value": "NA"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "customclass",
+        "label": "Custom class",
+        "description": "Space-separated CSS classes for the block (NA = none).",
+        "required": true,
+        "value": "NA"
+      },
+      {
+        "component": "tab",
+        "name": "rowKeys",
+        "label": "Row keys"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_startedeventtype",
+        "label": "started-event-type",
+        "value": "started-event-type",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_endedeventtype",
+        "label": "ended-event-type",
+        "value": "ended-event-type",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_customclass",
+        "label": "custom-class",
+        "value": "custom-class",
+        "readOnly": true
       }
     ]
   }

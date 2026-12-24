@@ -4,6 +4,9 @@
  * https://www.hlx.live/developer/block-collection/video
  */
 
+import { toClassName } from '../../scripts/aem.js';
+import { dispatchCustomEvent } from '../../scripts/custom-events.js';
+
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function embedYoutube(url, autoplay, background) {
@@ -99,6 +102,10 @@ const loadVideoEmbed = (block, container, link, autoplay, background) => {
     });
   } else {
     const videoEl = getVideoElement(link, autoplay, background);
+    // analytics events (rows started-event-type / ended-event-type); .mp4 only, not embeds
+    const { startedEvent, endedEvent } = block.dataset;
+    if (startedEvent) videoEl.addEventListener('play', () => dispatchCustomEvent(startedEvent), { once: true });
+    if (endedEvent) videoEl.addEventListener('ended', () => dispatchCustomEvent(endedEvent));
     container.append(videoEl);
     videoEl.addEventListener('canplay', () => {
       block.dataset.embedLoaded = true;
@@ -106,7 +113,28 @@ const loadVideoEmbed = (block, container, link, autoplay, background) => {
   }
 };
 
+/**
+ * Rows after the first (the video link) are key | value, NA = not set. Reads and removes them.
+ * @param {Element} block
+ */
+function takeConfig(block) {
+  const config = {};
+  [...block.children].slice(1).forEach((row) => {
+    const [key, value] = row.children;
+    if (!value) return;
+    const text = value.textContent.trim();
+    if (!/^na$/i.test(text)) config[toClassName(key.textContent)] = text;
+    row.remove();
+  });
+  return config;
+}
+
 export default async function decorate(block) {
+  const config = takeConfig(block);
+  if (config['started-event-type']) block.dataset.startedEvent = config['started-event-type'];
+  if (config['ended-event-type']) block.dataset.endedEvent = config['ended-event-type'];
+  (config['custom-class'] || '').split(/[\s,]+/).map(toClassName).filter(Boolean)
+    .forEach((cls) => block.classList.add(cls));
   const placeholder = block.querySelector('picture');
   const anchor = block.querySelector('a');
   const link = anchor?.href ?? anchor?.textContent?.trim() ?? '';
