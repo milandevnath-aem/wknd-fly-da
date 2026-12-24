@@ -84,6 +84,8 @@ function card(flight, event) {
  */
 export default async function decorate(block) {
   const config = readBlockConfig(block);
+  // every row is always present for UE; "NA" means not set
+  Object.keys(config).forEach((k) => { if (/^na$/i.test(config[k])) delete config[k]; });
   block.textContent = '';
   const [flights, airports] = await Promise.all([fetchFlights(), fetchAirports()]);
   const city = (code) => airports.find((x) => x.code === code.toUpperCase())?.city || code;

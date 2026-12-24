@@ -45,6 +45,8 @@ function pushSearch(el) {
  */
 export default function decorate(block) {
   const config = readBlockConfig(block);
+  // every row is always present for UE; "NA" means not set
+  Object.keys(config).forEach((k) => { if (/^na$/i.test(config[k])) delete config[k]; });
   const params = new URLSearchParams(window.location.search);
   const results = config.results || '/en/flights';
   const from = select({ required: '' }, option({ value: '' }, 'From'));

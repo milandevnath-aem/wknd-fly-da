@@ -6,15 +6,23 @@
       "model": "flight-search",
       "plugins": {
         "da": {
-          "unsafeHTML": "<div class=\"flight-search\"><div><div>results</div><div></div></div><div><div>event</div><div></div></div></div>",
+          "unsafeHTML": "<div class=\"flight-search\"><div><div><p>results</p></div><div><p>/en/flights</p></div></div><div><div><p>event</p></div><div><p>flight.search</p></div></div></div>",
           "fields": [
             {
               "name": "results",
-              "selector": "div:nth-child(1)>div:nth-child(2)"
+              "selector": "div:nth-child(1)>div:nth-child(2)>p"
             },
             {
               "name": "event",
-              "selector": "div:nth-child(2)>div:nth-child(2)"
+              "selector": "div:nth-child(2)>div:nth-child(2)>p"
+            },
+            {
+              "name": "key_results",
+              "selector": "div:nth-child(1)>div:nth-child(1)>p"
+            },
+            {
+              "name": "key_event",
+              "selector": "div:nth-child(2)>div:nth-child(1)>p"
             }
           ]
         }
@@ -30,14 +38,37 @@
           "valueType": "string",
           "name": "results",
           "label": "Results page",
-          "value": "/en/flights"
+          "value": "/en/flights",
+          "required": true
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "event",
           "label": "Launch event on search",
-          "value": "flight.search"
+          "value": "flight.search",
+          "required": true
+        },
+        {
+          "component": "tab",
+          "name": "rowKeys",
+          "label": "Row keys"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_results",
+          "label": "results",
+          "value": "results",
+          "readOnly": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_event",
+          "label": "event",
+          "value": "event",
+          "readOnly": true
         }
       ]
     }

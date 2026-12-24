@@ -6,15 +6,23 @@
       "model": "flights",
       "plugins": {
         "da": {
-          "unsafeHTML": "<div class=\"flights\"><div><div>destination</div><div></div></div><div><div>event</div><div></div></div></div>",
+          "unsafeHTML": "<div class=\"flights\"><div><div><p>destination</p></div><div><p>NA</p></div></div><div><div><p>event</p></div><div><p>flight.selected</p></div></div></div>",
           "fields": [
             {
               "name": "destination",
-              "selector": "div:nth-child(1)>div:nth-child(2)"
+              "selector": "div:nth-child(1)>div:nth-child(2)>p"
             },
             {
               "name": "event",
-              "selector": "div:nth-child(2)>div:nth-child(2)"
+              "selector": "div:nth-child(2)>div:nth-child(2)>p"
+            },
+            {
+              "name": "key_destination",
+              "selector": "div:nth-child(1)>div:nth-child(1)>p"
+            },
+            {
+              "name": "key_event",
+              "selector": "div:nth-child(2)>div:nth-child(1)>p"
             }
           ]
         }
@@ -30,14 +38,38 @@
           "valueType": "string",
           "name": "destination",
           "label": "Destination",
-          "description": "Country, city or airport codes (comma separated). Empty: the destination page path, or ?from=&to= on the results page."
+          "description": "Country, city or airport codes (comma separated). NA: the destination page path, or ?from=&to= on the results page.",
+          "required": true,
+          "value": "NA"
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "event",
           "label": "Launch event on Select",
-          "value": "flight.selected"
+          "value": "flight.selected",
+          "required": true
+        },
+        {
+          "component": "tab",
+          "name": "rowKeys",
+          "label": "Row keys"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_destination",
+          "label": "destination",
+          "value": "destination",
+          "readOnly": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_event",
+          "label": "event",
+          "value": "event",
+          "readOnly": true
         }
       ]
     }
