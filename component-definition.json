@@ -292,7 +292,7 @@
           "model": "flights",
           "plugins": {
             "da": {
-              "unsafeHTML": "<div class=\"flights\"><div><div><p>destination</p></div><div><p>NA</p></div></div><div><div><p>event</p></div><div><p>flight.selected</p></div></div></div>",
+              "unsafeHTML": "<div class=\"flights\"><div><div><p>destination</p></div><div><p>NA</p></div></div><div><div><p>event</p></div><div><p>flight.selected</p></div></div><div><div><p>checkoutpath</p></div><div><p>/en/checkout</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div></div>",
               "fields": [
                 {
                   "name": "destination",
@@ -303,12 +303,28 @@
                   "selector": "div:nth-child(2)>div:nth-child(2)>p"
                 },
                 {
+                  "name": "checkoutpath",
+                  "selector": "div:nth-child(3)>div:nth-child(2)>p"
+                },
+                {
+                  "name": "customclass",
+                  "selector": "div:nth-child(4)>div:nth-child(2)>p"
+                },
+                {
                   "name": "key_destination",
                   "selector": "div:nth-child(1)>div:nth-child(1)>p"
                 },
                 {
                   "name": "key_event",
                   "selector": "div:nth-child(2)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_checkoutpath",
+                  "selector": "div:nth-child(3)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_customclass",
+                  "selector": "div:nth-child(4)>div:nth-child(1)>p"
                 }
               ]
             }

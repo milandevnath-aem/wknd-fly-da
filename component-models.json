@@ -409,6 +409,24 @@
         "required": true
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "checkoutpath",
+        "label": "Checkout page",
+        "description": "Page Select goes to. Default /en/checkout.",
+        "required": true,
+        "value": "/en/checkout"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "customclass",
+        "label": "Custom class",
+        "description": "Space-separated CSS classes for the block (NA = none).",
+        "required": true,
+        "value": "NA"
+      },
+      {
         "component": "tab",
         "name": "rowKeys",
         "label": "Row keys"
@@ -427,6 +445,22 @@
         "name": "key_event",
         "label": "event",
         "value": "event",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_checkoutpath",
+        "label": "checkoutpath",
+        "value": "checkoutpath",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_customclass",
+        "label": "custom-class",
+        "value": "custom-class",
         "readOnly": true
       }
     ]

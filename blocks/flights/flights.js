@@ -1,4 +1,4 @@
-import { createOptimizedPicture, readBlockConfig } from '../../scripts/aem.js';
+import { createOptimizedPicture, readBlockConfig, toClassName } from '../../scripts/aem.js';
 import {
   a, div, h2, li, p, span, ul,
 } from '../../scripts/dom-helpers.js';
@@ -39,10 +39,10 @@ function selectFlight(flight) {
   window.updateDataLayer?.({ cart: cartFromTrip(trip), ...flightVars(flight) });
 }
 
-function card(flight, event) {
+function card(flight, event, checkout) {
   const price = Number(flight.price) || 0;
   const image = flight.image ? new URL(flight.image).pathname : '';
-  const select = a({ class: 'button primary', href: `${CHECKOUT}?flight=${encodeURIComponent(flight.id)}` }, 'Select');
+  const select = a({ class: 'button primary', href: `${checkout}?flight=${encodeURIComponent(flight.id)}` }, 'Select');
   select.addEventListener('click', (e) => {
     selectFlight(flight);
     // Ctrl/Cmd/Shift-click opens a new tab and keeps this page, and without Launch the event
@@ -79,13 +79,16 @@ function card(flight, event) {
 /**
  * Flight list from /data/flights (DA structured content, see scripts/flights.js).
  * Optional author rows: `destination | <country, city or airport codes>` and
- * `event | <Launch event>` fired on Select (default flight.selected, as on the source site).
+ * `event | <Launch event>` fired on Select (default flight.selected, as on the source site),
+ * `checkoutpath | <page>` Select goes to (default /en/checkout), `custom-class | <classes>`.
  * @param {Element} block
  */
 export default async function decorate(block) {
   const config = readBlockConfig(block);
   // every row is always present for UE; "NA" means not set
   Object.keys(config).forEach((k) => { if (/^na$/i.test(config[k])) delete config[k]; });
+  (config['custom-class'] || '').split(/[\s,]+/).map(toClassName).filter(Boolean)
+    .forEach((cls) => block.classList.add(cls));
   block.textContent = '';
   const [flights, airports] = await Promise.all([fetchFlights(), fetchAirports()]);
   const city = (code) => airports.find((x) => x.code === code.toUpperCase())?.city || code;
@@ -115,6 +118,6 @@ export default async function decorate(block) {
   block.append(
     h2({ class: 'flights-title' }, title),
     p({ class: 'flights-disclaimer' }, 'Presented fares are per passenger, including fees and taxes. Additional services and amenities may vary per flight or change over time.'),
-    ul({ class: 'flights-list' }, ...list.map((f) => card(f, config.event || 'flight.selected'))),
+    ul({ class: 'flights-list' }, ...list.map((f) => card(f, config.event || 'flight.selected', config.checkoutpath || CHECKOUT))),
   );
 }
