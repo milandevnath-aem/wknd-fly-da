@@ -6,7 +6,7 @@
       "model": "form",
       "plugins": {
         "da": {
-          "unsafeHTML": "<div class=\"form\"><div><div><a href=\"\"></a></div></div><div><div>form-type</div><div></div></div><div><div>success-message</div><div></div></div><div><div>redirect</div><div></div></div></div>",
+          "unsafeHTML": "<div class=\"form\"><div><div><a href=\"\"></a></div></div><div><div><p>form-type</p></div><div><p>NA</p></div></div><div><div><p>success-message</p></div><div><p>NA</p></div></div><div><div><p>redirect</p></div><div><p>NA</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div></div>",
           "fields": [
             {
               "name": "formUrl",
@@ -14,15 +14,35 @@
             },
             {
               "name": "formType",
-              "selector": "div:nth-child(2)>div:nth-child(2)"
+              "selector": "div:nth-child(2)>div:nth-child(2)>p"
             },
             {
               "name": "successMessage",
-              "selector": "div:nth-child(3)>div:nth-child(2)"
+              "selector": "div:nth-child(3)>div:nth-child(2)>p"
             },
             {
               "name": "redirect",
-              "selector": "div:nth-child(4)>div:nth-child(2)"
+              "selector": "div:nth-child(4)>div:nth-child(2)>p"
+            },
+            {
+              "name": "customclass",
+              "selector": "div:nth-child(5)>div:nth-child(2)>p"
+            },
+            {
+              "name": "key_formType",
+              "selector": "div:nth-child(2)>div:nth-child(1)>p"
+            },
+            {
+              "name": "key_successMessage",
+              "selector": "div:nth-child(3)>div:nth-child(1)>p"
+            },
+            {
+              "name": "key_redirect",
+              "selector": "div:nth-child(4)>div:nth-child(1)>p"
+            },
+            {
+              "name": "key_customclass",
+              "selector": "div:nth-child(5)>div:nth-child(1)>p"
             }
           ]
         }
@@ -45,11 +65,11 @@
           "component": "select",
           "name": "formType",
           "label": "Form type",
-          "value": "",
+          "value": "NA",
           "options": [
             {
               "name": "From the form name",
-              "value": ""
+              "value": "NA"
             },
             {
               "name": "Registration",
@@ -67,20 +87,72 @@
               "name": "Checkout",
               "value": "checkout"
             }
-          ]
+          ],
+          "required": true
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "successMessage",
-          "label": "Success message"
+          "label": "Success message",
+          "value": "NA",
+          "required": true,
+          "description": "(NA = not set)"
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "redirect",
           "label": "Redirect after submit",
-          "description": "A path on this site, e.g. /en/sign-in"
+          "description": "A path on this site, e.g. /en/sign-in (NA = not set)",
+          "value": "NA",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "customclass",
+          "label": "Custom class",
+          "description": "Space-separated CSS classes for the block (NA = none).",
+          "required": true,
+          "value": "NA"
+        },
+        {
+          "component": "tab",
+          "name": "rowKeys",
+          "label": "Row keys"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_formType",
+          "label": "form-type",
+          "value": "form-type",
+          "readOnly": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_successMessage",
+          "label": "success-message",
+          "value": "success-message",
+          "readOnly": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_redirect",
+          "label": "redirect",
+          "value": "redirect",
+          "readOnly": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "key_customclass",
+          "label": "custom-class",
+          "value": "custom-class",
+          "readOnly": true
         }
       ]
     }

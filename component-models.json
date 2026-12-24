@@ -497,11 +497,11 @@
         "component": "select",
         "name": "formType",
         "label": "Form type",
-        "value": "",
+        "value": "NA",
         "options": [
           {
             "name": "From the form name",
-            "value": ""
+            "value": "NA"
           },
           {
             "name": "Registration",
@@ -519,20 +519,72 @@
             "name": "Checkout",
             "value": "checkout"
           }
-        ]
+        ],
+        "required": true
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "successMessage",
-        "label": "Success message"
+        "label": "Success message",
+        "value": "NA",
+        "required": true,
+        "description": "(NA = not set)"
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "redirect",
         "label": "Redirect after submit",
-        "description": "A path on this site, e.g. /en/sign-in"
+        "description": "A path on this site, e.g. /en/sign-in (NA = not set)",
+        "value": "NA",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "customclass",
+        "label": "Custom class",
+        "description": "Space-separated CSS classes for the block (NA = none).",
+        "required": true,
+        "value": "NA"
+      },
+      {
+        "component": "tab",
+        "name": "rowKeys",
+        "label": "Row keys"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_formType",
+        "label": "form-type",
+        "value": "form-type",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_successMessage",
+        "label": "success-message",
+        "value": "success-message",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_redirect",
+        "label": "redirect",
+        "value": "redirect",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_customclass",
+        "label": "custom-class",
+        "value": "custom-class",
+        "readOnly": true
       }
     ]
   },

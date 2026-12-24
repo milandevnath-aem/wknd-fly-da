@@ -1,4 +1,4 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, toClassName } from '../../scripts/aem.js';
 import transferRepeatableDOM, { insertAddButton, insertRemoveButton } from './components/repeat/repeat.js';
 import { getSubmitBaseUrl, SUBMISSION_SERVICE } from './constant.js';
 import GoogleReCaptcha from './integrations/recaptcha.js';
@@ -508,7 +508,8 @@ function takeRow(block, key) {
     && r.children[0].textContent.trim().toLowerCase() === key);
   if (!row) return '';
   row.remove();
-  return row.children[1].textContent.trim();
+  const value = row.children[1].textContent.trim();
+  return /^na$/i.test(value) ? '' : value; // every row is always present for UE; NA = not set
 }
 
 /**
@@ -521,7 +522,8 @@ function takePostSubmitRows(block) {
   [...block.children].forEach((row) => {
     const key = row.children.length === 2 ? row.children[0].textContent.trim().toLowerCase() : '';
     if (!keys.includes(key)) return;
-    config[key] = row.children[1].textContent.trim();
+    const value = row.children[1].textContent.trim();
+    if (!/^na$/i.test(value)) config[key] = value;
     row.remove();
   });
   return config;
@@ -545,6 +547,8 @@ export default async function decorate(block) {
   const redirect = takeRow(block, 'redirect');
   const successMessage = takeRow(block, 'success-message');
   const postSubmit = takePostSubmitRows(block);
+  takeRow(block, 'custom-class').split(/[\s,]+/).map(toClassName).filter(Boolean)
+    .forEach((cls) => block.classList.add(cls));
   let container = block.querySelector('a[href]');
   let formDef;
   let pathname;
