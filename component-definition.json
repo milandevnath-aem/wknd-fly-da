@@ -342,7 +342,7 @@
           "model": "hero-v2",
           "plugins": {
             "da": {
-              "unsafeHTML": "<div class=\"hero-v2\"><div><div>image</div><div></div></div><div><div>text</div><div></div></div><div><div>herolayout</div><div></div></div><div><div>ctastyle</div><div></div></div><div><div>backgroundstyle</div><div></div></div><div><div>backgroundcolor</div><div></div></div><div><div>alignment</div><div></div></div><div><div>verticalalignment</div><div></div></div><div><div>isfullwidth</div><div></div></div><div><div>height</div><div></div></div><div><div>color</div><div></div></div><div><div>link</div><div></div></div><div><div>buttoneventtype</div><div></div></div><div><div>custom-class</div><div></div></div><div><div>enableunderline</div><div></div></div><div><div>textoverlay</div><div></div></div><div><div>mobilecardstyle</div><div></div></div><div><div>mobileopacity</div><div></div></div><div><div>mobilehorizontalalignment</div><div></div></div></div>",
+              "unsafeHTML": "<div class=\"hero-v2\"><div><div><p>image</p></div><div></div></div><div><div><p>text</p></div><div><p>Heading</p></div></div><div><div><p>herolayout</p></div><div><p>overlay</p></div></div><div><div><p>ctastyle</p></div><div><p>NA</p></div></div><div><div><p>backgroundstyle</p></div><div><p>default</p></div></div><div><div><p>backgroundcolor</p></div><div><p>NA</p></div></div><div><div><p>alignment</p></div><div><p>NA</p></div></div><div><div><p>verticalalignment</p></div><div><p>NA</p></div></div><div><div><p>isfullwidth</p></div><div><p>false</p></div></div><div><div><p>height</p></div><div><p>NA</p></div></div><div><div><p>color</p></div><div><p>NA</p></div></div><div><div><p>link</p></div><div><p>NA</p></div></div><div><div><p>buttoneventtype</p></div><div><p>NA</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div><div><div><p>enableunderline</p></div><div><p>true</p></div></div><div><div><p>textoverlay</p></div><div><p>true</p></div></div><div><div><p>mobilecardstyle</p></div><div><p>overlay</p></div></div><div><div><p>mobileopacity</p></div><div><p>NA</p></div></div><div><div><p>mobilehorizontalalignment</p></div><div><p>NA</p></div></div></div>",
               "fields": [
                 {
                   "name": "image",
@@ -423,6 +423,82 @@
                 {
                   "name": "mobilehorizontalalignment",
                   "selector": "div:nth-child(19)>div:nth-child(2)>p"
+                },
+                {
+                  "name": "key_image",
+                  "selector": "div:nth-child(1)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_text",
+                  "selector": "div:nth-child(2)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_herolayout",
+                  "selector": "div:nth-child(3)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_ctastyle",
+                  "selector": "div:nth-child(4)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_backgroundstyle",
+                  "selector": "div:nth-child(5)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_backgroundcolor",
+                  "selector": "div:nth-child(6)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_alignment",
+                  "selector": "div:nth-child(7)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_verticalalignment",
+                  "selector": "div:nth-child(8)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_isfullwidth",
+                  "selector": "div:nth-child(9)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_height",
+                  "selector": "div:nth-child(10)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_color",
+                  "selector": "div:nth-child(11)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_link",
+                  "selector": "div:nth-child(12)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_buttoneventtype",
+                  "selector": "div:nth-child(13)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_custom-class",
+                  "selector": "div:nth-child(14)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_enableunderline",
+                  "selector": "div:nth-child(15)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_textoverlay",
+                  "selector": "div:nth-child(16)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_mobilecardstyle",
+                  "selector": "div:nth-child(17)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_mobileopacity",
+                  "selector": "div:nth-child(18)>div:nth-child(1)>p"
+                },
+                {
+                  "name": "key_mobilehorizontalalignment",
+                  "selector": "div:nth-child(19)>div:nth-child(1)>p"
                 }
               ]
             }

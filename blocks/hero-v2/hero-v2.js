@@ -84,7 +84,8 @@ export default async function decorate(block) {
   const css = loadCSS(`${window.hlx.codeBasePath}/blocks/hero/hero.css`);
 
   const props = readRows(block);
-  const val = (name) => props[name]?.text || '';
+  // "NA" marks a row that is present but not set (every row exists so UE can map it by position)
+  const val = (name) => (/^na$/i.test(props[name]?.text || '') ? '' : props[name]?.text || '');
 
   // rebuild into hero's DOM contract: row 1 = picture, row 2 = text
   const rows = [];
