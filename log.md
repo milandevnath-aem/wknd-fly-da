@@ -105,6 +105,7 @@ Plan: [docs/superpowers/plans/2026-12-21-wknd-fly-da-migration.md](docs/superpow
 - **D51** (branch only, like D44) UE model for `hero-v2`: a key | value template with all 19 keys pre-filled (`image`, `text`, `herolayout` … `mobilehorizontalalignment`), image alt from the `img[alt]`; select fields for the layouts and true/false options. Added to the section filter. Not on `main`, which has no `hero-v2` block.
 - **D52** UE no longer opens by default: the `editor.path` UE row (D49) is removed from the DA org config, so DA documents open in the DA editor again. Instead, the DA library plugin "Open in UE" (`tools/open-in-ue/`) gives links to the current document in UE on `main` and `wknd-fly-migration`.
 - **D53** UE canvas was blank: `ue/scripts/ue.js` (copied from the boilerplate) imports `showSlide` from `blocks/carousel/carousel.js`, which our slider carousel does not export, so the module failed to link, the top-level `await import()` in `scripts.js` threw and `loadPage()` never ran (body stayed hidden). Dropped the import (the carousel case scrolls the slide into view) and the UE import now catches errors so it can never block rendering.
+- **D54** Structured teaser in UE: the model selector is now `div>div>p>a[href]` (DA source wraps the link in a `<p>`; the old `div>div>a[href]` left the path field empty), and `currentSite()` also accepts the `*.ue.da.live` host (as preview), so the block loads its structured content inside UE instead of showing "Structured content unavailable".
 
 ## 2026-12-22 — Form data layer working (all 4 forms)
 
