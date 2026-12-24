@@ -1,4 +1,4 @@
-import { readBlockConfig } from '../../scripts/aem.js';
+import { readBlockConfig, toClassName } from '../../scripts/aem.js';
 import {
   button, div, form, input, label, option, select,
 } from '../../scripts/dom-helpers.js';
@@ -47,6 +47,8 @@ export default function decorate(block) {
   const config = readBlockConfig(block);
   // every row is always present for UE; "NA" means not set
   Object.keys(config).forEach((k) => { if (/^na$/i.test(config[k])) delete config[k]; });
+  (config['custom-class'] || '').split(/[\s,]+/).map(toClassName).filter(Boolean)
+    .forEach((cls) => block.classList.add(cls));
   const params = new URLSearchParams(window.location.search);
   const results = config.results || '/en/flights';
   const from = select({ required: '' }, option({ value: '' }, 'From'));

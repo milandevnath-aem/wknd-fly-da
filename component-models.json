@@ -366,6 +366,15 @@
         "required": true
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "customclass",
+        "label": "Custom class",
+        "description": "Space-separated CSS classes for the block (NA = none).",
+        "required": true,
+        "value": "NA"
+      },
+      {
         "component": "tab",
         "name": "rowKeys",
         "label": "Row keys"
@@ -384,6 +393,14 @@
         "name": "key_event",
         "label": "event",
         "value": "event",
+        "readOnly": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "key_customclass",
+        "label": "custom-class",
+        "value": "custom-class",
         "readOnly": true
       }
     ]

@@ -45,6 +45,10 @@ def add_rows(s, block, rows, insert=False):
     keys = [k for k, _ in rows]
     for start in reversed(starts):
         present = [key_of(s, r) for r in children(s, start, end_of_div(s, start))]
+        if present == ['']:  # empty placeholder block: replace its one empty row
+            row_start, row_end = children(s, start, end_of_div(s, start))[0]
+            s = s[:row_start] + ''.join(row(k, v) for k, v in rows) + s[row_end:]
+            continue
         assert present == keys[:len(present)], f'rows out of model order: {present}'
         at = end_of_div(s, start) - len('</div>')
         s = s[:at] + ''.join(row(k, v) for k, v in rows[len(present):]) + s[at:]
