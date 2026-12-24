@@ -358,71 +358,71 @@
                 },
                 {
                   "name": "herolayout",
-                  "selector": "div:nth-child(3)>div:nth-child(2)"
+                  "selector": "div:nth-child(3)>div:nth-child(2)>p"
                 },
                 {
                   "name": "ctastyle",
-                  "selector": "div:nth-child(4)>div:nth-child(2)"
+                  "selector": "div:nth-child(4)>div:nth-child(2)>p"
                 },
                 {
                   "name": "backgroundstyle",
-                  "selector": "div:nth-child(5)>div:nth-child(2)"
+                  "selector": "div:nth-child(5)>div:nth-child(2)>p"
                 },
                 {
                   "name": "backgroundcolor",
-                  "selector": "div:nth-child(6)>div:nth-child(2)"
+                  "selector": "div:nth-child(6)>div:nth-child(2)>p"
                 },
                 {
                   "name": "alignment",
-                  "selector": "div:nth-child(7)>div:nth-child(2)"
+                  "selector": "div:nth-child(7)>div:nth-child(2)>p"
                 },
                 {
                   "name": "verticalalignment",
-                  "selector": "div:nth-child(8)>div:nth-child(2)"
+                  "selector": "div:nth-child(8)>div:nth-child(2)>p"
                 },
                 {
                   "name": "isfullwidth",
-                  "selector": "div:nth-child(9)>div:nth-child(2)"
+                  "selector": "div:nth-child(9)>div:nth-child(2)>p"
                 },
                 {
                   "name": "height",
-                  "selector": "div:nth-child(10)>div:nth-child(2)"
+                  "selector": "div:nth-child(10)>div:nth-child(2)>p"
                 },
                 {
                   "name": "color",
-                  "selector": "div:nth-child(11)>div:nth-child(2)"
+                  "selector": "div:nth-child(11)>div:nth-child(2)>p"
                 },
                 {
                   "name": "link",
-                  "selector": "div:nth-child(12)>div:nth-child(2)"
+                  "selector": "div:nth-child(12)>div:nth-child(2)>p"
                 },
                 {
                   "name": "buttoneventtype",
-                  "selector": "div:nth-child(13)>div:nth-child(2)"
+                  "selector": "div:nth-child(13)>div:nth-child(2)>p"
                 },
                 {
                   "name": "customClass",
-                  "selector": "div:nth-child(14)>div:nth-child(2)"
+                  "selector": "div:nth-child(14)>div:nth-child(2)>p"
                 },
                 {
                   "name": "enableunderline",
-                  "selector": "div:nth-child(15)>div:nth-child(2)"
+                  "selector": "div:nth-child(15)>div:nth-child(2)>p"
                 },
                 {
                   "name": "textoverlay",
-                  "selector": "div:nth-child(16)>div:nth-child(2)"
+                  "selector": "div:nth-child(16)>div:nth-child(2)>p"
                 },
                 {
                   "name": "mobilecardstyle",
-                  "selector": "div:nth-child(17)>div:nth-child(2)"
+                  "selector": "div:nth-child(17)>div:nth-child(2)>p"
                 },
                 {
                   "name": "mobileopacity",
-                  "selector": "div:nth-child(18)>div:nth-child(2)"
+                  "selector": "div:nth-child(18)>div:nth-child(2)>p"
                 },
                 {
                   "name": "mobilehorizontalalignment",
-                  "selector": "div:nth-child(19)>div:nth-child(2)"
+                  "selector": "div:nth-child(19)>div:nth-child(2)>p"
                 }
               ]
             }
