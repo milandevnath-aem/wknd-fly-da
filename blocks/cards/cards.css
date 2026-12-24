@@ -499,3 +499,10 @@
   }
   
 }
+
+/* per-card fields (ue-field-migration) */
+.cards > ul > li.cards-card-align-left .cards-card-body { text-align: left; }
+.cards > ul > li.cards-card-align-center .cards-card-body { text-align: center; }
+.cards > ul > li.cards-card-align-right .cards-card-body { text-align: right; }
+.cards > ul > li.cards-card-linked { cursor: pointer; }
+.cards > ul > li.hide-div { display: none; }

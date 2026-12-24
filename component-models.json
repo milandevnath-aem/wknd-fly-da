@@ -91,28 +91,6 @@
     ]
   },
   {
-    "id": "cards",
-    "fields": [
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "limit",
-        "label": "Item limit",
-        "value": "0",
-        "required": true,
-        "description": "Most cards to show; 0 = all"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "key_limit",
-        "label": "limit (row key)",
-        "value": "limit",
-        "readOnly": true
-      }
-    ]
-  },
-  {
     "id": "card",
     "fields": [
       {
@@ -138,82 +116,6 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "style",
-        "label": "Style",
-        "required": true,
-        "value": "NA",
-        "options": [
-          {
-            "name": "Not set",
-            "value": "NA"
-          },
-          {
-            "name": "Image Top",
-            "value": "image-top"
-          },
-          {
-            "name": "Image Bottom",
-            "value": "image-bottom"
-          },
-          {
-            "name": "Image Left",
-            "value": "image-left"
-          },
-          {
-            "name": "Image Right",
-            "value": "image-right"
-          },
-          {
-            "name": "Teaser Overlay",
-            "value": "teaser-overlay"
-          },
-          {
-            "name": "Teaser Card",
-            "value": "teaser-card"
-          },
-          {
-            "name": "Icon Cards",
-            "value": "icon-cards"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "imagestyle",
-        "label": "Image Style",
-        "required": true,
-        "value": "NA",
-        "options": [
-          {
-            "name": "Not set",
-            "value": "NA"
-          },
-          {
-            "name": "Contain",
-            "value": "contain"
-          },
-          {
-            "name": "Fill",
-            "value": "fill"
-          },
-          {
-            "name": "None",
-            "value": "none"
-          },
-          {
-            "name": "Scale Down",
-            "value": "scale-down"
-          },
-          {
-            "name": "Compact Style",
-            "value": "compact-style"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
         "name": "ctastyle",
         "label": "CTA Style",
         "required": true,
@@ -234,10 +136,6 @@
           {
             "name": "Secondary Button",
             "value": "cta-button-secondary"
-          },
-          {
-            "name": "Dark Button",
-            "value": "cta-button-dark"
           }
         ]
       },
@@ -248,25 +146,7 @@
         "label": "Section Link",
         "required": true,
         "value": "NA",
-        "description": "Optional link for entire card (NA = not set)"
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "selectable",
-        "label": "Selectable",
-        "required": true,
-        "value": "false",
-        "options": [
-          {
-            "name": "Yes",
-            "value": "true"
-          },
-          {
-            "name": "No",
-            "value": "false"
-          }
-        ]
+        "description": "Page the whole card links to (NA = not set)"
       },
       {
         "component": "select",
@@ -297,56 +177,11 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "backgroundcolor",
-        "label": "Background Color",
-        "required": true,
-        "value": "NA",
-        "description": "Hex value, e.g. #ffffff or f5f5f5 (NA = not set)"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "buttoneventtype",
-        "label": "Button Event Type",
-        "required": true,
-        "value": "NA",
-        "description": " (NA = not set)"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
         "name": "customclass",
-        "label": "Custom Styles",
+        "label": "Custom class",
         "required": true,
         "value": "NA",
-        "description": "Custom styles for the card (NA = not set)"
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "overlaybackground",
-        "label": "Overlay Background",
-        "required": true,
-        "value": "true",
-        "options": [
-          {
-            "name": "Yes",
-            "value": "true"
-          },
-          {
-            "name": "No",
-            "value": "false"
-          }
-        ]
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "textcolor",
-        "label": "Text color",
-        "required": true,
-        "value": "NA",
-        "description": "Optional hex color for card text (e.g. #fff, #000000, or 333). Leave empty for default. (NA = not set)"
+        "description": "Space-separated CSS classes for this card, e.g. hide-div (NA = not set)"
       }
     ]
   },

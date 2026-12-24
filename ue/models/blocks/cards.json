@@ -7,17 +7,8 @@
       "filter": "cards",
       "plugins": {
         "da": {
-          "unsafeHTML": "<div class=\"cards\"><div><div><p>limit</p></div><div><p>0</p></div></div></div>",
-          "fields": [
-            {
-              "name": "limit",
-              "selector": "div:nth-child(1)>div:nth-child(2)>p"
-            },
-            {
-              "name": "key_limit",
-              "selector": "div:nth-child(1)>div:nth-child(1)>p"
-            }
-          ]
+          "rows": 0,
+          "columns": 0
         }
       }
     },
@@ -27,7 +18,7 @@
       "model": "card",
       "plugins": {
         "da": {
-          "unsafeHTML": "<div><div></div><div><p>Card text</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>false</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>true</p></div><div><p>NA</p></div></div>",
+          "unsafeHTML": "<div><div></div><div><p>Card text</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div></div>",
           "fields": [
             {
               "name": "image",
@@ -42,48 +33,20 @@
               "selector": "div:nth-child(2)"
             },
             {
-              "name": "style",
+              "name": "ctastyle",
               "selector": "div:nth-child(3)>p"
             },
             {
-              "name": "imagestyle",
+              "name": "link",
               "selector": "div:nth-child(4)>p"
             },
             {
-              "name": "ctastyle",
+              "name": "alignment",
               "selector": "div:nth-child(5)>p"
             },
             {
-              "name": "link",
-              "selector": "div:nth-child(6)>p"
-            },
-            {
-              "name": "selectable",
-              "selector": "div:nth-child(7)>p"
-            },
-            {
-              "name": "alignment",
-              "selector": "div:nth-child(8)>p"
-            },
-            {
-              "name": "backgroundcolor",
-              "selector": "div:nth-child(9)>p"
-            },
-            {
-              "name": "buttoneventtype",
-              "selector": "div:nth-child(10)>p"
-            },
-            {
               "name": "customclass",
-              "selector": "div:nth-child(11)>p"
-            },
-            {
-              "name": "overlaybackground",
-              "selector": "div:nth-child(12)>p"
-            },
-            {
-              "name": "textcolor",
-              "selector": "div:nth-child(13)>p"
+              "selector": "div:nth-child(6)>p"
             }
           ]
         }
@@ -91,28 +54,6 @@
     }
   ],
   "models": [
-    {
-      "id": "cards",
-      "fields": [
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "limit",
-          "label": "Item limit",
-          "value": "0",
-          "required": true,
-          "description": "Most cards to show; 0 = all"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "key_limit",
-          "label": "limit (row key)",
-          "value": "limit",
-          "readOnly": true
-        }
-      ]
-    },
     {
       "id": "card",
       "fields": [
@@ -139,82 +80,6 @@
         {
           "component": "select",
           "valueType": "string",
-          "name": "style",
-          "label": "Style",
-          "required": true,
-          "value": "NA",
-          "options": [
-            {
-              "name": "Not set",
-              "value": "NA"
-            },
-            {
-              "name": "Image Top",
-              "value": "image-top"
-            },
-            {
-              "name": "Image Bottom",
-              "value": "image-bottom"
-            },
-            {
-              "name": "Image Left",
-              "value": "image-left"
-            },
-            {
-              "name": "Image Right",
-              "value": "image-right"
-            },
-            {
-              "name": "Teaser Overlay",
-              "value": "teaser-overlay"
-            },
-            {
-              "name": "Teaser Card",
-              "value": "teaser-card"
-            },
-            {
-              "name": "Icon Cards",
-              "value": "icon-cards"
-            }
-          ]
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "imagestyle",
-          "label": "Image Style",
-          "required": true,
-          "value": "NA",
-          "options": [
-            {
-              "name": "Not set",
-              "value": "NA"
-            },
-            {
-              "name": "Contain",
-              "value": "contain"
-            },
-            {
-              "name": "Fill",
-              "value": "fill"
-            },
-            {
-              "name": "None",
-              "value": "none"
-            },
-            {
-              "name": "Scale Down",
-              "value": "scale-down"
-            },
-            {
-              "name": "Compact Style",
-              "value": "compact-style"
-            }
-          ]
-        },
-        {
-          "component": "select",
-          "valueType": "string",
           "name": "ctastyle",
           "label": "CTA Style",
           "required": true,
@@ -235,10 +100,6 @@
             {
               "name": "Secondary Button",
               "value": "cta-button-secondary"
-            },
-            {
-              "name": "Dark Button",
-              "value": "cta-button-dark"
             }
           ]
         },
@@ -249,25 +110,7 @@
           "label": "Section Link",
           "required": true,
           "value": "NA",
-          "description": "Optional link for entire card (NA = not set)"
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "selectable",
-          "label": "Selectable",
-          "required": true,
-          "value": "false",
-          "options": [
-            {
-              "name": "Yes",
-              "value": "true"
-            },
-            {
-              "name": "No",
-              "value": "false"
-            }
-          ]
+          "description": "Page the whole card links to (NA = not set)"
         },
         {
           "component": "select",
@@ -298,56 +141,11 @@
         {
           "component": "text",
           "valueType": "string",
-          "name": "backgroundcolor",
-          "label": "Background Color",
-          "required": true,
-          "value": "NA",
-          "description": "Hex value, e.g. #ffffff or f5f5f5 (NA = not set)"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "buttoneventtype",
-          "label": "Button Event Type",
-          "required": true,
-          "value": "NA",
-          "description": " (NA = not set)"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
           "name": "customclass",
-          "label": "Custom Styles",
+          "label": "Custom class",
           "required": true,
           "value": "NA",
-          "description": "Custom styles for the card (NA = not set)"
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "overlaybackground",
-          "label": "Overlay Background",
-          "required": true,
-          "value": "true",
-          "options": [
-            {
-              "name": "Yes",
-              "value": "true"
-            },
-            {
-              "name": "No",
-              "value": "false"
-            }
-          ]
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "textcolor",
-          "label": "Text color",
-          "required": true,
-          "value": "NA",
-          "description": "Optional hex color for card text (e.g. #fff, #000000, or 333). Leave empty for default. (NA = not set)"
+          "description": "Space-separated CSS classes for this card, e.g. hide-div (NA = not set)"
         }
       ]
     }

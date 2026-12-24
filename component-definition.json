@@ -87,17 +87,8 @@
           "filter": "cards",
           "plugins": {
             "da": {
-              "unsafeHTML": "<div class=\"cards\"><div><div><p>limit</p></div><div><p>0</p></div></div></div>",
-              "fields": [
-                {
-                  "name": "limit",
-                  "selector": "div:nth-child(1)>div:nth-child(2)>p"
-                },
-                {
-                  "name": "key_limit",
-                  "selector": "div:nth-child(1)>div:nth-child(1)>p"
-                }
-              ]
+              "rows": 0,
+              "columns": 0
             }
           }
         },
@@ -107,7 +98,7 @@
           "model": "card",
           "plugins": {
             "da": {
-              "unsafeHTML": "<div><div></div><div><p>Card text</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>false</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>true</p></div><div><p>NA</p></div></div>",
+              "unsafeHTML": "<div><div></div><div><p>Card text</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div><div><p>NA</p></div></div>",
               "fields": [
                 {
                   "name": "image",
@@ -122,48 +113,20 @@
                   "selector": "div:nth-child(2)"
                 },
                 {
-                  "name": "style",
+                  "name": "ctastyle",
                   "selector": "div:nth-child(3)>p"
                 },
                 {
-                  "name": "imagestyle",
+                  "name": "link",
                   "selector": "div:nth-child(4)>p"
                 },
                 {
-                  "name": "ctastyle",
+                  "name": "alignment",
                   "selector": "div:nth-child(5)>p"
                 },
                 {
-                  "name": "link",
-                  "selector": "div:nth-child(6)>p"
-                },
-                {
-                  "name": "selectable",
-                  "selector": "div:nth-child(7)>p"
-                },
-                {
-                  "name": "alignment",
-                  "selector": "div:nth-child(8)>p"
-                },
-                {
-                  "name": "backgroundcolor",
-                  "selector": "div:nth-child(9)>p"
-                },
-                {
-                  "name": "buttoneventtype",
-                  "selector": "div:nth-child(10)>p"
-                },
-                {
                   "name": "customclass",
-                  "selector": "div:nth-child(11)>p"
-                },
-                {
-                  "name": "overlaybackground",
-                  "selector": "div:nth-child(12)>p"
-                },
-                {
-                  "name": "textcolor",
-                  "selector": "div:nth-child(13)>p"
+                  "selector": "div:nth-child(6)>p"
                 }
               ]
             }

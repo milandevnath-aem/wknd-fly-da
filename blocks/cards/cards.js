@@ -1,65 +1,60 @@
-/*
-import { patternDecorate } from '../../scripts/blockTemplate.js';
-
-export default async function decorate(block) {
-  patternDecorate(block);
-}
-*/
-
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, toClassName } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
+
+// cells after image and text, one per field (UE maps them by position); "NA" or empty = not set
+const FIELDS = ['ctastyle', 'link', 'alignment', 'custom-class'];
+const CTA = {
+  'cta-link': '',
+  'cta-button': 'button primary',
+  'cta-button-secondary': 'button secondary',
+};
+
+function readFields(row) {
+  const config = {};
+  FIELDS.forEach((name, i) => {
+    const value = row.children[i + 2]?.textContent.trim() || '';
+    if (value && !/^na$/i.test(value)) config[name] = value;
+  });
+  return config;
+}
+
+function applyCtaStyle(li, style) {
+  if (!(style in CTA)) return;
+  li.querySelectorAll('.cards-card-body p a[href]').forEach((a) => {
+    const p = a.closest('p');
+    if (p.textContent.trim() !== a.textContent.trim()) return; // inline link, not a CTA
+    p.className = CTA[style] ? 'button-wrapper' : '';
+    a.className = CTA[style];
+  });
+}
 
 export default function decorate(block) {
   const ul = document.createElement('ul');
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
-
-    // Read card style from the third div (index 2)
-    const styleDiv = row.children[2];
-    const styleParagraph = styleDiv?.querySelector('p');
-    const cardStyle = styleParagraph?.textContent?.trim() || 'default';
-    if (cardStyle && cardStyle !== 'default') {
-      li.className = cardStyle;
-    }
-
-    // Read CTA style from the fourth div (index 3)
-    const ctaDiv = row.children[3];
-    const ctaParagraph = ctaDiv?.querySelector('p');
-    const ctaStyle = ctaParagraph?.textContent?.trim() || 'default';
-
+    const config = readFields(row);
     moveInstrumentation(row, li);
     while (row.firstElementChild) li.append(row.firstElementChild);
 
-    // Process the li children to identify and style them correctly
-    [...li.children].forEach((div, index) => {
-      // First div (index 0) - Image
-      if (index === 0) {
-        div.className = 'cards-card-image';
-      } else if (index === 1) {
-        div.className = 'cards-card-body';
-      } else if (index === 2) {
+    [...li.children].forEach((div, i) => {
+      if (i === 0) div.className = 'cards-card-image';
+      else if (i === 1) div.className = 'cards-card-body';
+      else {
         div.className = 'cards-config';
-        const p = div.querySelector('p');
-        if (p) {
-          p.style.display = 'none';
-        }
-      } else if (index === 3) {
-        div.className = 'cards-config';
-        const p = div.querySelector('p');
-        if (p) {
-          p.style.display = 'none';
-        }
-      } else {
-        div.className = 'cards-card-body';
+        div.hidden = true;
       }
     });
 
-    // Apply CTA styles to button containers
-    const buttonContainers = li.querySelectorAll('p.button-container');
-    buttonContainers.forEach((buttonContainer) => {
-      buttonContainer.classList.remove('default', 'cta-button', 'cta-button-secondary', 'cta-button-dark', 'cta-default');
-      buttonContainer.classList.add(ctaStyle);
-    });
+    applyCtaStyle(li, config.ctastyle);
+    if (config.alignment) li.classList.add(`cards-card-align-${toClassName(config.alignment)}`);
+    (config['custom-class'] || '').split(/[\s,]+/).map(toClassName).filter(Boolean)
+      .forEach((cls) => li.classList.add(cls));
+    if (config.link) {
+      li.classList.add('cards-card-linked');
+      li.addEventListener('click', (e) => {
+        if (!e.target.closest('a')) window.location.href = config.link;
+      });
+    }
 
     ul.append(li);
   });
