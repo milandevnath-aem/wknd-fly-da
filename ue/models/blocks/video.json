@@ -6,11 +6,11 @@
       "model": "video",
       "plugins": {
         "da": {
-          "unsafeHTML": "<div class=\"video\"><div><div><p><a href=\"\"></a></p></div></div><div><div><p>started-event-type</p></div><div><p>NA</p></div></div><div><div><p>ended-event-type</p></div><div><p>NA</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div></div>",
+          "unsafeHTML": "<div class=\"video\"><div><div><p>https://</p></div></div><div><div><p>started-event-type</p></div><div><p>NA</p></div></div><div><div><p>ended-event-type</p></div><div><p>NA</p></div></div><div><div><p>custom-class</p></div><div><p>NA</p></div></div></div>",
           "fields": [
             {
               "name": "videoUrl",
-              "selector": "div:nth-child(1)>div>p>a[href]"
+              "selector": "div:nth-child(1)>div>p"
             },
             {
               "name": "startedeventtype",

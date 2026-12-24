@@ -136,8 +136,9 @@ export default async function decorate(block) {
   (config['custom-class'] || '').split(/[\s,]+/).map(toClassName).filter(Boolean)
     .forEach((cls) => block.classList.add(cls));
   const placeholder = block.querySelector('picture');
+  // the video URL: a link, or plain text in the first cell (what UE writes, kept as is)
   const anchor = block.querySelector('a');
-  const link = anchor?.href ?? anchor?.textContent?.trim() ?? '';
+  const link = anchor?.href || block.firstElementChild?.textContent.trim() || '';
   const row = block.querySelector(':scope > div');
   const col = row?.querySelector(':scope > div');
   const container = col || block;
