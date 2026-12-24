@@ -267,5 +267,5 @@ Not yet checked: how cards.js should treat the `limit` row (today it renders as 
 - Cells per card: image, text, then `ctastyle` (`cta-link` = plain link, `cta-button` = `button primary`, `cta-button-secondary` = `button secondary`, matching DA's bold / italic links), `link` (whole card clickable), `alignment` (left / center / right), `custom-class` (classes on the card, `hide-div` hides it). `NA` or empty = not set. No `limit` row.
 - Rendered on aem.page: all four fields apply; setting cells are hidden; existing 2-cell cards render as before.
 - UE: the four fields show with the right values; changing Text Alignment in UE wrote only that cell to DA.
-- **Ship code and content together.** A page that still has 2-cell cards makes UE fail on the whole page ("Failed to fetch details"). Every existing card (8 blocks on 6 pages plus the library) needs the four `NA` cells in the same release.
+- **Ship code and content together.** A page that still has 2-cell cards makes UE fail on the whole page ("Failed to fetch details"). Every existing card (28 cards on 5 pages plus the library) needs the four `NA` cells in the same release: `tools/ue-field-migration/add-card-cells.py`. Test copies: `/drafts/ue-field-migration/` (D63).
 - Not yet checked: adding a new card in UE.
