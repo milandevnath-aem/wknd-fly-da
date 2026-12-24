@@ -1,65 +1,174 @@
+import { toClassName } from '../../scripts/aem.js';
+
+/*
+ * Hero: authored as a two-column key/value table. Every block has the same 16 rows in
+ * SCHEMA order (the UE model maps fields by row position); a row that is not set holds
+ * "NA". Rows are read by their label when it has one, else by their position, so DA- and
+ * UE-authored blocks read the same. Older heroes (one picture row, one text row, no labels)
+ * still work, as do the DA variants left / right / short.
+ * Defaults mirror the source model: migration-parent-repo/blocks/hero/_hero.json
+ * The source's fields for the mobile app are not read (D69).
+ */
+
+const LAYOUTS = ['overlay', 'image-left', 'image-right', 'image-top', 'image-bottom',
+  'image-background-text-left', 'image-background-text-right'];
+const CTA_STYLES = ['button', 'button-secondary', 'link'];
+const BG_STYLES = ['default', 'theme-dark', 'theme-light'];
+const H_ALIGN = ['left', 'center', 'right'];
+const V_ALIGN = ['top', 'middle', 'bottom'];
+const BOOL = ['true', 'false'];
+
+// row order = ue/models/blocks/hero.json; aliases = labels authors may type instead
+export const SCHEMA = [
+  { key: 'image', aliases: [] },
+  { key: 'text', aliases: [] },
+  {
+    key: 'herolayout', options: LAYOUTS, default: 'overlay', aliases: ['herolayoutstyle', 'layout'],
+  },
+  { key: 'ctastyle', options: CTA_STYLES, aliases: [] },
+  {
+    key: 'backgroundstyle', options: BG_STYLES, default: 'default', aliases: [],
+  },
+  { key: 'backgroundcolor', aliases: [] },
+  { key: 'alignment', options: H_ALIGN, aliases: [] },
+  { key: 'verticalalignment', options: V_ALIGN, aliases: [] },
+  {
+    key: 'isfullwidth', options: BOOL, default: 'false', aliases: ['fullwidth'],
+  },
+  { key: 'height', aliases: [] },
+  { key: 'color', aliases: ['textcolor'] },
+  { key: 'link', aliases: ['sectionlink'] },
+  { key: 'buttoneventtype', aliases: [] },
+  { key: 'custom-class', aliases: ['customclass'] },
+  {
+    key: 'enableunderline', options: BOOL, default: 'true', aliases: ['enableunderlineintitle'],
+  },
+  {
+    key: 'textoverlay', options: BOOL, default: 'true', aliases: [],
+  },
+];
+
+const normKey = (k) => k.toLowerCase().replace(/[^a-z0-9]/g, '');
+const BY_LABEL = Object.fromEntries(SCHEMA.flatMap((f) => [f.key, ...f.aliases]
+  .map((label) => [normKey(label), f])));
+// older blocks may carry the alt text in its own row
+BY_LABEL.imagealt = { key: 'imageAlt' };
+BY_LABEL.alt = BY_LABEL.imagealt;
+
+const HEX = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i;
+const toHex = (v) => (HEX.test(v) ? `#${v.replace('#', '')}` : '');
+const UNSET = /^(na|n\/a|null|-|)$/i;
+
+/**
+ * Reads the rows into one config object: label first, row position when the label is
+ * empty. Unset ("NA") and invalid values fall back to the SCHEMA default.
+ * @param {Element} block
+ * @returns {{config: Object<string, string>, cells: Object<string, Element>}}
+ */
+export function readConfig(block) {
+  const config = {};
+  const cells = {};
+  [...block.children].forEach((row, i) => {
+    const [keyCell, valueCell] = row.children;
+    if (!valueCell) {
+      // older hero: row 1 = picture, row 2 = text, one cell each
+      if (i < 2 && keyCell) cells[SCHEMA[i].key] = keyCell;
+      return;
+    }
+    const label = keyCell.textContent.trim();
+    const field = label ? BY_LABEL[normKey(label)] : SCHEMA[i];
+    if (!field) return;
+    cells[field.key] = valueCell;
+    const text = valueCell.textContent.trim();
+    if (UNSET.test(text)) return;
+    if (!field.options) {
+      config[field.key] = text;
+      return;
+    }
+    // select values: accept the option value ("image-left") or its name ("Image Left")
+    const value = toClassName(text);
+    if (field.options.includes(value)) config[field.key] = value;
+  });
+  SCHEMA.forEach((f) => {
+    config[f.key] ??= f.default ?? '';
+  });
+  config.imageAlt ??= '';
+  return { config, cells };
+}
+
 export default function decorate(block) {
-  // DA variants: "Hero (left)" / "Hero (right)" = text box over the image on that side
+  const { config: cfg, cells } = readConfig(block);
+
+  // rebuild into hero's DOM contract: row 1 = picture, row 2 = text
+  const rows = [];
+  const picture = cells.image?.querySelector('picture') || cells.image?.querySelector('img');
+  if (picture) {
+    const img = picture.querySelector('img');
+    if (img && cfg.imageAlt) img.alt = cfg.imageAlt;
+    const row = document.createElement('div');
+    row.append(document.createElement('div'));
+    row.firstElementChild.append(picture);
+    rows.push(row);
+  }
+  if (cells.text) {
+    const row = document.createElement('div');
+    const cell = document.createElement('div');
+    cell.append(...cells.text.childNodes);
+    row.append(cell);
+    rows.push(row);
+  }
+  block.replaceChildren(...rows);
+
+  // DA variants "Hero (left)" / "(right)": text box over the image on that side, unless
+  // the herolayout row picks another layout.
+  // ponytail: the row's default "overlay" can't be told from an explicit "overlay"; variant wins
   ['left', 'right'].forEach((side) => {
-    if (block.classList.contains(side)) block.classList.add(`image-background-text-${side}`);
+    if (block.classList.contains(side) && cfg.herolayout === 'overlay') {
+      block.classList.add(`image-background-text-${side}`);
+    }
   });
 
-  // Get the enable underline setting from the block content (3rd div)
-  const enableUnderline = block.querySelector(':scope div:nth-child(3) > div')?.textContent?.trim() || 'true';
+  block.classList.add(cfg.herolayout);
+  block.classList.add(cfg.backgroundstyle);
+  if (cfg.enableunderline === 'false') block.classList.add('removeunderline');
+  if (cfg.textoverlay === 'false') block.classList.add('hero-text-overlay-off');
+  if (cfg.isfullwidth === 'true') block.classList.add('hero-fullwidth');
 
-  // Get the layout Style from the block content (4th div)
-  const layoutStyle = block.querySelector(':scope div:nth-child(4) > div')?.textContent?.trim() || 'overlay';
+  if (cfg.alignment) block.classList.add(`hero-alignment-${cfg.alignment}`);
+  if (cfg.verticalalignment) block.classList.add(`hero-verticalalignment-${cfg.verticalalignment}`);
 
-  // Get the CTA style from the block content (5th div)
-  const ctaStyle = block.querySelector(':scope div:nth-child(5) > div')?.textContent?.trim() || 'default';
+  const bgColor = toHex(cfg.backgroundcolor);
+  if (bgColor) block.style.backgroundColor = bgColor;
 
-  const backgroundStyle = block.querySelector(':scope div:nth-child(6) > div')?.textContent?.trim() || 'default';
-
-  if (layoutStyle) {
-    block.classList.add(`${layoutStyle}`);
+  const color = toHex(cfg.color);
+  if (color) {
+    block.style.setProperty('--hero-text-color', color);
+    block.classList.add('hero-custom-text-color');
   }
 
-  if (backgroundStyle) {
-    block.classList.add(`${backgroundStyle}`);
-  }
+  let { height } = cfg;
+  if (/^\d+$/.test(height)) height = `${height}px`;
+  if (height && CSS.supports('min-height', height)) block.style.minHeight = height;
 
-  // Add removeunderline class if underline is disabled
-  if (enableUnderline.toLowerCase() === 'false') {
-    block.classList.add('removeunderline');
-  }
+  cfg['custom-class'].split(/[\s,]+/).map(toClassName).filter(Boolean)
+    .forEach((c) => block.classList.add(c));
 
-  // Find the button container within the hero block
-  const buttonContainer = block.querySelector('p.button-container');
-
+  // CTA
+  // decorateButtons here emits p.button-wrapper; hero.css styles p.button-container
+  const buttonContainer = block.querySelector('p.button-wrapper, p.button-container');
   if (buttonContainer) {
-    // Add the CTA style class to the button container
-    buttonContainer.classList.add(`cta-${ctaStyle}`);
+    buttonContainer.classList.add('button-container', `cta-${cfg.ctastyle || 'default'}`);
+    const eventType = cfg.buttoneventtype;
+    if (eventType) buttonContainer.querySelector('a').dataset.buttonEventType = eventType;
   }
 
-  // Hide the CTA style configuration paragraph
-  const ctaStyleParagraph = block.querySelector('p[data-aue-prop="ctastyle"]');
-  if (ctaStyleParagraph) {
-    ctaStyleParagraph.style.display = 'none';
-  }
-
-  // Optional: Remove the configuration divs after reading them to keep the DOM clean
-  const underlineDiv = block.querySelector(':scope div:nth-child(3)');
-  if (underlineDiv) {
-    underlineDiv.style.display = 'none';
-  }
-
-  const layoutStyleDiv = block.querySelector(':scope div:nth-child(4)');
-  if (layoutStyleDiv) {
-    layoutStyleDiv.style.display = 'none';
-  }
-
-  const ctaStyleDiv = block.querySelector(':scope div:nth-child(5)');
-  if (ctaStyleDiv) {
-    ctaStyleDiv.style.display = 'none';
-  }
-
-  const backgroundStyleDiv = block.querySelector(':scope div:nth-child(6)');
-  if (backgroundStyleDiv) {
-    backgroundStyleDiv.style.display = 'none';
+  // whole-hero link; clicks on real links inside keep their own target
+  const rawLink = cells.link?.querySelector('a')?.href || cfg.link;
+  const link = rawLink && !HEX.test(rawLink) ? new URL(rawLink, window.location.href) : null;
+  if (link && /^https?:$/.test(link.protocol)) {
+    block.dataset.sectionLink = link.href;
+    block.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) window.location.href = link.href;
+    });
   }
 }

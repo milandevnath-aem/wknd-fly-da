@@ -518,3 +518,65 @@ picture {
 .hero.block.overlay .button-container.cta-link a.button::after  ,.hero.image-background-text-left .button-container.cta-link a.button::after,.hero.image-background-text-right .button-container.cta-link a.button::after  {
   color: var(--text-light);
 }
+
+/* row fields (D69, from hero-v2) */
+.hero[data-section-link] {
+  cursor: pointer;
+}
+
+/* Text color */
+.hero.hero-custom-text-color :is(h1, h2, h3, h4, h5, h6, p, .button-container a) {
+  color: var(--hero-text-color);
+}
+
+/* Text overlay off: transparent text box, darker image */
+.hero.hero-text-overlay-off > div:nth-child(2) {
+  background: transparent;
+}
+
+.hero.hero-text-overlay-off picture {
+  filter: brightness(0.65);
+}
+
+/* Horizontal alignment */
+.hero.hero-alignment-left :is(h1, h2, h3, h4, h5, h6, p) {
+  text-align: left;
+}
+
+.hero.hero-alignment-center :is(h1, h2, h3, h4, h5, h6, p) {
+  text-align: center;
+}
+
+.hero.hero-alignment-right :is(h1, h2, h3, h4, h5, h6, p) {
+  text-align: right;
+}
+
+.hero.hero-alignment-left h1::after {
+  margin-left: 0;
+}
+
+.hero.hero-alignment-right h1::after {
+  margin-right: 0;
+}
+
+/* Vertical alignment */
+.hero.hero-verticalalignment-top {
+  align-items: flex-start;
+}
+
+.hero.hero-verticalalignment-middle {
+  align-items: center;
+}
+
+.hero.hero-verticalalignment-bottom {
+  align-items: flex-end;
+}
+
+/* Full width */
+.hero.hero-fullwidth {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  box-sizing: border-box;
+}

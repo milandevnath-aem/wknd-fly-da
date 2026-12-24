@@ -2,6 +2,7 @@
 
 Usage: python add-rows.py <block> <in.html> <out.html> key=default [key=default ...] [--insert] [--skip=N]
 --skip=N: the first N rows have no key (form: the link row) and are left alone.
+--label: rows with one cell get the model key as their first cell (hero: picture, text rows).
 --url-text: in those rows, a link becomes its URL as plain text (UE drops link text on save).
 Cells holding bare text get a <p>, so UE's `>p` selectors find the value.
 --insert: if the page has no such block, add one (all defaults) before the page's metadata block.
@@ -46,7 +47,7 @@ def wrap_bare(s, start, end):
     return s[:start] + part + s[end:]
 
 
-def add_rows(s, block, rows, insert=False, skip=0, url_text=False):
+def add_rows(s, block, rows, insert=False, skip=0, url_text=False, label=False):
     starts = [m.start() for m in re.finditer(rf'<div class="{block}[ "]', s)]
     if not starts and insert:
         at = s.index('<div class="metadata"')
@@ -57,6 +58,11 @@ def add_rows(s, block, rows, insert=False, skip=0, url_text=False):
             lead_end = children(s, start, end_of_div(s, start))[skip - 1][1]
             lead = re.sub(r'<a href="(https?://[^"]+)"[^>]*>[^<]*</a>', r'<p>\1</p>', s[start:lead_end])
             s = s[:start] + lead + s[lead_end:]
+        if label:
+            for i, r in reversed(list(enumerate(children(s, start, end_of_div(s, start))[skip:]))):
+                if len(children(s, *r)) == 1:
+                    at = s.index('>', r[0]) + 1
+                    s = s[:at] + f'<div><p>{keys[i]}</p></div>' + s[at:]
         first = children(s, start, end_of_div(s, start))[skip:]
         if first:
             s = wrap_bare(s, first[0][0], end_of_div(s, start))
@@ -78,7 +84,8 @@ if __name__ == '__main__':
     pairs = [tuple(a.split('=', 1)) for a in args[3:]]
     src = open(src_path, encoding='utf-8').read()
     url_text = '--url-text' in sys.argv
-    out, n = add_rows(src, name, pairs, '--insert' in sys.argv, skip, url_text)
-    assert add_rows(out, name, pairs, skip=skip, url_text=url_text)[0] == out, 'not idempotent'
+    label = '--label' in sys.argv
+    out, n = add_rows(src, name, pairs, '--insert' in sys.argv, skip, url_text, label)
+    assert add_rows(out, name, pairs, skip=skip, url_text=url_text, label=label)[0] == out, 'not idempotent'
     open(out_path, 'w', encoding='utf-8', newline='').write(out)
     print(f'{n} {name} block(s)')
