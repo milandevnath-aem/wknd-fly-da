@@ -237,8 +237,7 @@ Order = source model order, then parent-only additions. Defaults from the parent
 | Block | Rows (in order) | Default when not authored |
 | --- | --- | --- |
 | hero | `image`, `text`, `herolayout`, `ctastyle`, `backgroundstyle`, `backgroundcolor`, `alignment`, `verticalalignment`, `isfullwidth`, `height`, `color`, `link`, `buttoneventtype`, `custom-class`, `enableunderline`, `textoverlay` (16; alt text stays on the image) | `herolayout` overlay, `backgroundstyle` default, `isfullwidth` false, `enableunderline` true, `textoverlay` true; others `NA` |
-| cards, per card (columns) | `image`, `text`, `style`, `imagestyle`, `ctastyle`, `link`, `selectable`, `alignment`, `backgroundcolor`, `buttoneventtype`, `custom-class`, `overlaybackground`, `textcolor` (13) | `selectable` false, `overlaybackground` true; others `NA` |
-| cards, block (key / value rows on top) | `limit` | `0` (all) |
+| cards, per card (columns) | `image`, `text`, `ctastyle`, `link`, `alignment`, `custom-class` (layout C, D61) | `NA`; `style` / `imagestyle` stay block variants (`compact`, `icons`); the other card fields are left out until needed |
 | columns, block | `columnWidths`, `custom-class` | `NA` |
 | columns, per column | `itemAlignment`, `custom-class` | `itemAlignment` vertical |
 | flights | `destination`, `event` (= `buttoneventtype`), `checkoutpath`, `custom-class` | `destination` NA, `event` flight.selected, `checkoutpath` /en/checkout |
@@ -263,3 +262,10 @@ Not yet checked: how cards.js should treat the `limit` row (today it renders as 
 
 **Reading:** UE needs positional cells (A or C); DA authors need labels (B). No layout serves both. Options: (1) A, with DA authors editing card settings in UE (Open in UE); (2) C, keeping shared settings as block variants and only per-card fields as cells; (3) B for DA and no UE editing of card settings.
 
+**Decision (D61): layout C.** Built and tested on the branch (commit 654be62):
+
+- Cells per card: image, text, then `ctastyle` (`cta-link` = plain link, `cta-button` = `button primary`, `cta-button-secondary` = `button secondary`, matching DA's bold / italic links), `link` (whole card clickable), `alignment` (left / center / right), `custom-class` (classes on the card, `hide-div` hides it). `NA` or empty = not set. No `limit` row.
+- Rendered on aem.page: all four fields apply; setting cells are hidden; existing 2-cell cards render as before.
+- UE: the four fields show with the right values; changing Text Alignment in UE wrote only that cell to DA.
+- **Ship code and content together.** A page that still has 2-cell cards makes UE fail on the whole page ("Failed to fetch details"). Every existing card (8 blocks on 6 pages plus the library) needs the four `NA` cells in the same release.
+- Not yet checked: adding a new card in UE.
