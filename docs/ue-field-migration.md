@@ -243,7 +243,8 @@ Order = source model order, then parent-only additions. Defaults from the parent
 | flight-search | `results`, `event` (= `buttoneventtype`), `custom-class` | `results` /en/flights, `event` flight.search |
 | search | `searchPath`, `searchstyle`, `custom-class` | `searchstyle` NA |
 | form | link, `form-type`, `success-message`, `redirect` (as today), `custom-class` | `NA` |
-| library-only blocks | `custom-class`; video also `started-event-type`, `ended-event-type`; teaser also `useSwoosh` | `NA` |
+| video | URL (plain text), `started-event-type`, `ended-event-type`, `custom-class` (D70) | `NA` |
+| other library-only blocks | none (D70): DA variants add classes; teaser always uses the swoosh | - |
 
 Open for Phase 2: how block-level rows sit on top of item rows in cards and columns, and how per-item fields appear (extra columns per card or column).
 
