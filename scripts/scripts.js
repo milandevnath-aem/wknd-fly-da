@@ -198,7 +198,7 @@ function setThemeVariables(theme) {
  * @returns {Promise<string|null>} The URL, or null when there is no theme to load
  */
 async function getThemeUrl() {
-  const match = window.location.hostname.match(/^.*?--([a-z0-9-]+)--([a-z0-9-]+)\.aem\.(?:page|live)$/i);
+  const match = window.location.hostname.match(/^.*?--([a-z0-9-]+)--([a-z0-9-]+)\.(?:aem\.(?:page|live)|(?:preview|(?:stage-)?ue)\.da\.live)$/i);
   if (!match) return null; // localhost or a custom domain
   const [, repo, org] = match;
   const config = await fetchPlaceholders('/config');
